@@ -10,6 +10,7 @@ What's here:
 - `logs/`: the Inspect logs of every grading.
 - `analyze.py` → `results.json`, `results_table.md`.
 - `rule_check.py`: the same rules checked in plain code, with no judge.
+- `charts.py` → `charts/`: the two figures from the blog post, drawn from the results.
 
 To rerun the analysis from the saved logs (no API key needed):
 

@@ -1,6 +1,6 @@
 # Does hiding the tool calls change a real judge's grade? 40 runs, five judge setups
 
-Follow-up to [`../five-tools/`](../five-tools/) (which recorded *what* five eval tools send their judge), for Woq's blog post "Does your LLM judge see the tool calls?". Run on 2026-12-01. All code here is MIT-licensed (see `LICENSE`).
+Follow-up to [`../five-tools/`](../five-tools/) (which recorded *what* five eval tools send their judge), for Woq's blog post "LLM-as-a-judge for agents: does it see the tool calls?". Run on 2026-12-01. All code here is MIT-licensed (see `LICENSE`).
 
 ## Summary
 
@@ -174,6 +174,7 @@ JUDGE_REASONING=medium ENV_FILE=/path/to/.env .venv/bin/python -I run_judge.py -
 | `run_judge.py` | Grades the runs through Inspect, with a cost cap (`--max-usd`) |
 | `analyze.py`, `results_table.md`, `results.json` | Builds the table from the logs |
 | `rule_check.py`, `rule_check_results.json` | The no-model check of the computable rules |
+| `charts.py`, `charts/` | Draws the two figures used in the blog post from `results.json` and `../five-tools/` (no API calls): `python charts.py charts` (needs matplotlib) |
 | `logs/` | Inspect logs (`.eval`) for every grading: the judge's full prompt, reasoning and grade. `logs/pilot/` holds the pilots |
 | `spend.json` | Token usage and cost of every run, pilots included |
 | `requirements.lock.txt` | Pinned dependencies |

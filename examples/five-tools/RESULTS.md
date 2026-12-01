@@ -1,6 +1,6 @@
 # Does the judge see the tool calls? Five eval tools, one agent run
 
-Experiment behind Woq's blog post "Does your LLM judge see the tool calls?". Run on 2026-11-13. All code here is MIT-licensed (see the repository's `LICENSE`). The fake judge and the checker used here are now the package's `judgeproof capture` and `judgeproof input` commands; their output is unchanged.
+Experiment behind Woq's blog post "LLM-as-a-judge for agents: does it see the tool calls?". Run on 2026-11-13. All code here is MIT-licensed (see the repository's `LICENSE`). The fake judge and the checker used here are now the package's `judgeproof capture` and `judgeproof input` commands; their output is unchanged.
 
 ## Summary
 
