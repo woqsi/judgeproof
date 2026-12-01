@@ -97,7 +97,7 @@ From `spend.json`, priced with OpenAI's published rates (checked 2026-12-01). Ca
 | Full, include_history, 1 epoch | gpt-5.4 | 40 | 116,660 | 9,725 | $0.875 |
 | **Total** | | | | | **$1.53** |
 
-- **Prices used:** gpt-5.4-mini $0.75 per million input tokens and $4.50 per million output tokens. gpt-5.4: sources disagree between $2.50/$15 and $5/$30, so we budgeted with $5/$30. At $2.50/$15 the total is about $1.01.
+- **Prices used:** gpt-5.4-mini $0.75 per million input tokens and $4.50 per million output tokens. For gpt-5.4 we budgeted with $5/$30 because sources disagreed, and `spend.json` and the table above use that rate. OpenAI's model page lists $2.50 per million input tokens and $15 per million output tokens, so the actual total is about **$1.01**.
 - **Budget guard:** `run_judge.py` refuses to start a full run if the pilot-based estimate would take total spend above $2.
 
 ## Limits

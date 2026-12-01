@@ -2,7 +2,7 @@
 
 [`../five-tools/`](../five-tools/) recorded *what* five eval tools send their judge. This experiment asks whether it matters. We built 40 support-bot runs: 16 correct replies and 24 deliberately wrong ones. A real OpenAI judge graded every run through Inspect's `model_graded_qa` twice: once on default settings (question and final reply only) and once with `include_history=True` (tool calls and results too).
 
-The findings, the judge's own words, the spend (about $1.50 in total) and the limits are in [`RESULTS.md`](RESULTS.md). The per-category table is in [`results_table.md`](results_table.md).
+The findings, the judge's own words, the spend (about $1 in total at OpenAI's listed prices) and the limits are in [`RESULTS.md`](RESULTS.md). The per-category table is in [`results_table.md`](results_table.md).
 
 What's here:
 - `build_runs.py` → `runs.json`: the 40 runs, built from templates around `article.txt`.
