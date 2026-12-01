@@ -1,6 +1,6 @@
 # Does hiding the tool calls change a real judge's grade? 40 runs, five judge setups
 
-Follow-up to [`../five-tools/`](../five-tools/) (which recorded *what* five eval tools send their judge), for Woq's blog post "LLM-as-a-judge for agents: does it see the tool calls?". Run on 2026-12-01. All code here is MIT-licensed (see `LICENSE`).
+Follow-up to [`../five-tools/`](../five-tools/) (which recorded *what* five eval tools send their judge), for Woq's blog post [LLM-as-a-judge for agents: does it see the tool calls?](https://woq.si/blog/llm-as-a-judge-tool-calls/). Run on 2026-12-01. All code here is MIT-licensed (see `LICENSE`).
 
 ## Summary
 

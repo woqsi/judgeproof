@@ -1,5 +1,7 @@
 # Does the judge see the tool calls? Five eval tools, one agent run
 
+Written up in the blog post [LLM-as-a-judge for agents: does it see the tool calls?](https://woq.si/blog/llm-as-a-judge-tool-calls/).
+
 We pushed one hand-written support-bot run through the agent-judging features of DeepEval, Inspect, promptfoo, Opik and Arize Phoenix. Each tool's judge was pointed at `judgeproof capture`, which records exactly what the judge received. The findings, tool by tool, are in [`RESULTS.md`](RESULTS.md).
 
 - [`captures/`](captures/): the exact judge requests (`*.request.json`), plus readable copies (`*.prompt.txt`).
