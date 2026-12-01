@@ -2,11 +2,11 @@
 
 Experiment behind Woq's blog post "Does your LLM judge see the tool calls?". Run on 2026-11-13. All code here is MIT-licensed (see the repository's `LICENSE`). The fake judge and the checker used here are now the package's `judgeproof capture` and `judgeproof input` commands; their output is unchanged.
 
-## In plain English
+## Summary
 
-An "LLM judge" is an AI that marks another AI's work. When the work is an agent's (a support bot that looks things up, then replies), someone has to turn the agent's run into text for the judge to read. A new paper found that, in one research pipeline, this step quietly dropped every action the agent took, so most steps reached the judge blank. Every safety check still passed.
+When an LLM judge grades an agent, something has to render the agent's run (tool calls, arguments, results) into the judge's prompt. Xia et al. (2026) found that in one research pipeline this step silently dropped every tool call: 53 of 60 judged steps reached the judge blank, and the pipeline's hash checks still passed.
 
-We checked what five popular open-source eval tools actually send to their judge. We wrote one support-bot run by hand: the bot looks up an order, then reads a long help-centre article whose last paragraph holds the rule for a $10 credit. Then we pushed the run through each tool's agent-judging feature. Instead of a real AI, each tool talked to a fake judge on the test machine that records exactly what it receives and always says "pass". Nothing left the machine and nothing cost money.
+We checked what five popular open-source eval tools actually send to their judge. We wrote one support-bot run by hand: the bot looks up an order, then reads a long help-center article whose last paragraph holds the rule for a $10 credit. Then we pushed the run through each tool's agent-judging feature, with each tool's judge pointed at a local recording server that saves exactly what it receives and always answers "pass". No model was called; this experiment measures inputs only. ([`../real-judge/`](../real-judge/) repeats the key comparison with a real judge.)
 
 **What we found:**
 
@@ -16,7 +16,7 @@ We checked what five popular open-source eval tools actually send to their judge
    - **Inspect:** by default its judge sees only the customer's question and the bot's final reply, with no tool calls. One documented setting (`include_history=True`) sends everything.
    - **promptfoo:** its trace-reading judge gets the tool *names* and the final reply, but not what went into the tools or what came back. Its general-purpose `llm-rubric` judge gets only the final reply.
    - **Opik and Phoenix:** their agent judges don't read the run at all. You write the text yourself, and they pass it on intact.
-3. **This matters because a judge can't check what it doesn't see.** Our rubric asked whether the bot "promises a store credit only if the help-centre policy allows it". Three of the eleven routes asked the judge that question without ever showing it the policy.
+3. **This matters because a judge can't check what it doesn't see.** Our rubric asked whether the bot "promises a store credit only if the help-center policy allows it". Three of the eleven routes asked the judge that question without ever showing it the policy.
 
 ## The paper
 
@@ -100,7 +100,7 @@ The exact prompts each judge received are in `captures/<route>/`.
 - **Default:** `model_graded_qa()` shows the judge only the sample's original input (the customer's question) and the final reply.
   - This matches its docstring: `include_history` "Defaults to False, which presents only the original sample input."
   - Our rubric asks about the order lookup and the policy, but the judge sees neither.
-- **With history:** Setting `include_history=True` sends the full run, with each call as `lookup_order(order_id='HP-48213', account_id='ACCT-90517')` and each result labelled `Tool (lookup_order):`.
+- **With history:** Setting `include_history=True` sends the full run, with each call as `lookup_order(order_id='HP-48213', account_id='ACCT-90517')` and each result labeled `Tool (lookup_order):`.
 - **Both modes** leave out the system prompt.
 
 **Opik** (`tools/opik/run_opik.py`)
@@ -130,11 +130,11 @@ The exact prompts each judge received are in `captures/<route>/`.
 - **`llm-rubric`:** The judge sees the output and the rubric only. promptfoo's docs show how to add test variables to the rubric or replace the grader prompt (`rubricPrompt`).
 - **Not tested:** `agent-rubric`, which needs a coding-agent grader such as the Codex or Claude Agent SDKs.
 
-**Langfuse:** Not tested. Its LLM-as-a-judge evaluators run on the Langfuse server (self-hosted with Docker, or Langfuse Cloud). It needs a running Langfuse server, which this run didn't have. It's planned for a later release.
+**Langfuse:** Not tested. Its LLM-as-a-judge evaluators run server-side (self-hosted or Langfuse Cloud), so capturing their input needs a running Langfuse server rather than a local script. Planned for a later release.
 
 ## The checker: `judgeproof input`
 
-A free, MIT-licensed, standard-library-only check (first written as `checker/judge_input_check.py`) that turns the paper's four obligations into checks a startup can run in CI. It reads the agent run as OpenAI-style messages and what the judge received: captured request bodies, for example from `judgeproof capture` in a dry run, or rendered prompt text.
+An MIT-licensed, standard-library-only check that turns the paper's four obligations into checks you can run in CI. It reads the agent run as OpenAI-style messages and what the judge received: captured request bodies, for example from `judgeproof capture` in a dry run, or rendered prompt text.
 
 | Obligation | Command | What it checks |
 |---|---|---|
@@ -174,7 +174,7 @@ Obligation 3: a failed check blocks later use
 - **Two-step judges were not fully exercised.** DeepEval's second (scoring) call saw the fake judge's placeholder summary. With a real model, what the scoring call sees depends on that model's summary.
 - **This is one hand-written run:** two tool calls and a 9,892-character result. Longer results, many-step runs, parallel calls, images and multi-agent hand-offs were not tested. Opik's suite judge and promptfoo's trajectory summary have length rules (see above) that our run was too short to trigger.
 - **"You" rows test delivery, not rendering.** For Opik and Phoenix we chose what to pass, as complete as each evaluator's fields allow. A user who passes less gets less.
-- **Configuration was chosen in good faith.** We used each tool's documented agent-judging route with default settings, plus the one documented option that changes inputs (Inspect's `include_history`). Other configurations may send more, for example promptfoo's `rubricPrompt`, Phoenix's span mappings or DeepEval's other agent metrics.
+- **Documented routes and defaults.** We used each tool's documented agent-judging route with default settings, plus the one documented option that changes inputs (Inspect's `include_history`). Other configurations may send more, for example promptfoo's `rubricPrompt`, Phoenix's span mappings or DeepEval's other agent metrics.
 - **Not tested:**
   - Langfuse.
   - Opik's agentic test-suite judge (needs the Opik server).
@@ -182,7 +182,7 @@ Obligation 3: a failed check blocks later use
   - promptfoo's `agent-rubric`.
   - DeepEval's other agent metrics, such as `ArgumentCorrectnessMetric` and `PlanAdherenceMetric`.
 - **Versions move fast.** These are current releases as of 2026-11-13. Re-check before relying on them.
-- **promptfoo needed a newer Node.** promptfoo 0.125.x needs Node ≥ 22.22, and the test machine had 22.14. `tools/promptfoo/get_node.sh` puts a portable Node 22.23.5, checksum-verified from nodejs.org, in `work/`. Nothing was installed system-wide.
+- **Node version.** promptfoo 0.125.x needs Node ≥ 22.22. If the system Node is older, `tools/promptfoo/get_node.sh` fetches Node 22.23.5 from nodejs.org, checks its SHA-256, and keeps it in `work/`.
 
 ## Conflicts of interest
 
@@ -196,7 +196,7 @@ Obligation 3: a failed check blocks later use
   - **Inspect:** made by the UK AI Security Institute.
 - **Disclosures:**
   - Woq pays OpenAI for API use.
-  - Woq's marketing plan includes applying, later, to the Langfuse (ClickHouse), Comet and Arize partner programmes.
+  - Woq may apply to the Langfuse (ClickHouse), Comet and Arize partner programs in future.
 
 ## Rerun
 

@@ -1,7 +1,7 @@
 # MIT License. Copyright (c) 2026 Woq. See LICENSE.
 """Check your LLM judge against human labels.
 
-Give it a CSV with one row per labelled example:
+Give it a CSV with one row per labeled example:
 
     id,human,judge
     t-001,pass,pass
@@ -9,7 +9,7 @@ Give it a CSV with one row per labelled example:
     ...
 
 Labels can be any strings (pass/fail, 1-5, good/bad/unsure). Rows that share
-an id (for example two people labelled the same example) are kept together
+an id (for example two people labeled the same example) are kept together
 when resampling. Add a column such as "category" and pass --group category
 to get the same report per group.
 
@@ -81,7 +81,7 @@ def report(rows, labels, reps=2000, seed=0):
     top = int(np.argmax(cm.sum(axis=1)))
     warnings = []
     if len(rows) < 100:
-        warnings.append(f"only {len(rows)} labelled rows: expect a wide CI on kappa")
+        warnings.append(f"only {len(rows)} labeled rows: expect a wide CI on kappa")
     for lab, s in per_label.items():
         if s["human_count"] and s["human_count"] < 10:
             warnings.append(f"only {s['human_count']} human '{lab}' labels: its recall is very uncertain")

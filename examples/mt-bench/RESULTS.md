@@ -53,7 +53,7 @@ What is in it:
 | GPT-4 vs expert majority | binary (ties dropped) | 984 | 984 | 87.4% (85.4% to 89.4%) | 0.75 (0.71 to 0.79) |
 | GPT-4 vs each expert vote | binary (ties dropped) | 1,723 | 1,111 | 84.6% (82.6% to 86.7%) | 0.69 (0.65 to 0.73) |
 
-Majority-vote numbers run 3–5 points higher than per-vote ones because a majority label is less noisy than one person's vote. A startup usually has **one** labeller per example, so the per-vote rows are the closer analogue.
+Majority-vote numbers run 3–5 points higher than per-vote ones because a majority label is less noisy than one person's vote. A startup usually has **one** labeler per example, so the per-vote rows are the closer analogue.
 
 **Confusion matrix, binary, vs majority** (rows: experts, columns: GPT-4), chart `charts/confusion_binary.png`:
 
@@ -100,7 +100,7 @@ These rows use only the 734 items with 2+ expert votes. Expert vs expert compare
 | 2 | GPT-4 vs expert majority | S1 | 67.7% (n=812) | 68% (n=812) | yes |
 | 2 | GPT-4 vs expert majority | S2 | 85.3% (n=557) | 85% (n=557) | yes |
 
-One mismatch came up along the way and is now resolved. FastChat's script has no code for the majority-vote ("Human-M") column. The paper says only that an evenly split item gets half credit. Our first S2 version (drop tie votes, then take the majority) got the percentages right but counts 4 too high (550 vs 546, 561 vs 557). The rule that reproduces both counts and percentages: **drop items whose expert majority is only "tie", then score GPT-4 against the majority of the remaining non-tie votes, with half credit for a split.** This rule is inferred from the numbers, not documented by the authors. Our own main analysis uses a stricter majority (items with no majority are dropped, not half-credited) and pools both turns, so its numbers differ slightly from this table by design.
+**The majority-vote column needed an inferred rule.** FastChat's script has no code for the majority-vote ("Human-M") column. The paper says only that an evenly split item gets half credit. Our first S2 version (drop tie votes, then take the majority) got the percentages right but counts 4 too high (550 vs 546, 561 vs 557). The rule that reproduces both counts and percentages: **drop items whose expert majority is only "tie", then score GPT-4 against the majority of the remaining non-tie votes, with half credit for a split.** This rule is inferred from the numbers, not documented by the authors. Our own main analysis uses a stricter majority (items with no majority are dropped, not half-credited) and pools both turns, so its numbers differ slightly from this table by design.
 
 The paper's headline, "GPT-4 agrees with humans as well as humans agree with each other", holds up. On binary items GPT-4 is 2.5 points higher than expert vs expert, but the paired CI includes zero.
 
@@ -108,7 +108,7 @@ The paper's headline, "GPT-4 agrees with humans as well as humans agree with eac
 
 **In the A/B labels used above**, A vs B is close to balanced (54% A among binary items). So a judge that always says the most common label scores only **54.1%** (binary) or **43.0%** (3 classes), both with kappa 0. The trap doesn't show here.
 
-**Relabelled as "did the stronger model win?"** This turns the pairwise data into something shaped like a pass/fail eval with a rare "fail". Models are ranked by their win rate in the expert votes (a tie counts as half a win): GPT-4 74.1%, Claude-v1 65.3%, GPT-3.5-turbo 64.6%, Vicuna-13B 48.3%, Alpaca-13B 29.8%, LLaMA-13B 16.1%. Each item becomes S (stronger model won), tie, or W (weaker model won, an "upset"). Agreement is identical to the A/B version, because only the label names change. Kappa is not, because it corrects for how common each label is.
+**Relabeled as "did the stronger model win?"** This turns the pairwise data into something shaped like a pass/fail eval with a rare "fail". Models are ranked by their win rate in the expert votes (a tie counts as half a win): GPT-4 74.1%, Claude-v1 65.3%, GPT-3.5-turbo 64.6%, Vicuna-13B 48.3%, Alpaca-13B 29.8%, LLaMA-13B 16.1%. Each item becomes S (stronger model won), tie, or W (weaker model won, an "upset"). Agreement is identical to the A/B version, because only the label names change. Kappa is not, because it corrects for how common each label is.
 
 | Binary items (n = 984) | Agreement | Kappa |
 |---|---|---|
@@ -151,7 +151,7 @@ Even without its own answer in the pair, GPT-4 picks the stronger model on 93.2%
 
 Method: take the 984 binary items. For each n, draw 400 random subsets of n items (without replacement). Bootstrap a 95% CI for kappa on each subset (2,000 resamples) and record its width. "All" is the full set (one CI). As a check, we also record how often a subset's CI contains the kappa of all 984 items. That should be about 95%.
 
-| Labelled items | A/B labels: median CI width (IQR) | CIs containing pool kappa | Stronger/weaker labels: median CI width (IQR) | CIs containing pool kappa |
+| Labeled items | A/B labels: median CI width (IQR) | CIs containing pool kappa | Stronger/weaker labels: median CI width (IQR) | CIs containing pool kappa |
 |---|---|---|---|---|
 | 25 | 0.55 (0.41 to 0.60) | 94.8% | 0.84 (0.16 to 1.00) | 68.0% |
 | 50 | 0.36 (0.33 to 0.42) | 96.2% | 0.70 (0.60 to 0.78) | 88.8% |
@@ -178,7 +178,7 @@ Caveats for the advice:
 
 ## 6. By category and by turn
 
-Majority vote, A/B labels. The flag rule is a judgement call:
+Majority vote, A/B labels. The flag rule is a judgment call:
 - **"too few to say anything":** under 30 items, or a CI wider than 0.5.
 - **"wide":** a CI wider than 0.25. That supports a rough level, not a ranking against neighbouring groups.
 - **No disagreements:** a zero-width CI from a sample with no disagreements is flagged rather than trusted.
@@ -237,12 +237,12 @@ The binary headline is stable: no-majority and inconsistent items can never be b
 ## Caveats
 
 1. **2023 models.** GPT-4 as of mid-2023 judging 2023 chat models (GPT-4, GPT-3.5-turbo, Claude-v1, Vicuna/Alpaca/LLaMA-13B) on 80 general questions. Today's judges, agents and tasks differ; treat the method as the takeaway, not the level.
-2. **Pairwise preference, not pass/fail.** The labels say which of two answers is better, not whether one answer is acceptable. The stronger/weaker relabelling is our construction to mimic an imbalanced pass/fail label. It is not a pass/fail benchmark. Its ranking comes from the same expert votes (in-sample). Claude-v1 and GPT-3.5-turbo are nearly tied (65.3% vs 64.6%), so for that one pair "stronger" is arbitrary.
+2. **Pairwise preference, not pass/fail.** The labels say which of two answers is better, not whether one answer is acceptable. The stronger/weaker relabeling is our construction to mimic an imbalanced pass/fail label. It is not a pass/fail benchmark. Its ranking comes from the same expert votes (in-sample). Claude-v1 and GPT-3.5-turbo are nearly tied (65.3% vs 64.6%), so for that one pair "stronger" is arbitrary.
 3. **Expert labels, not crowd or in-house labels.** 58 expert labelers (mostly graduate students, per the paper), each judging at least 20 questions. Crowd labels (e.g. Chatbot Arena) would be noisier. A startup's labels usually come from a few in-house people with a rubric, often one label per example, which is closer to the per-vote rows than to majority vote.
 4. **GPT-4's verdicts already include order-swapping** (two calls per item, disagreements made ties). A cheaper single-call judge would likely do worse.
 5. **Dropping ties flatters the judge**, most in the categories where it is least sure (see reasoning and math).
 6. **Bootstrap CIs** resample items with all their votes. For per-vote and expert-pair numbers, votes on the same item are correlated, and item-level resampling accounts for that. Percentile CIs are known to under-cover at small n with rare labels (section 5).
-7. **Inferred rule.** The paper's "Human-M" S2 filter is inferred from the published counts (section 3). Flag thresholds in section 6 are judgement calls, stated in `results.json`.
+7. **Inferred rule.** The paper's "Human-M" S2 filter is inferred from the published counts (section 3). Flag thresholds in section 6 are judgment calls, stated in `results.json`.
 
 ## What could not be computed
 
@@ -255,7 +255,7 @@ The binary headline is stable: no-majority and inconsistent items can never be b
 
 | File | What it is |
 |---|---|
-| `analysis.py` | Downloads the data (hash-checked), runs analyses 1–7 and the sensitivity checks, writes `results.json`, `example.csv` and `charts/`. MIT licence, author Woq |
+| `analysis.py` | Downloads the data (hash-checked), runs analyses 1–7 and the sensitivity checks, writes `results.json`, `example.csv` and `charts/`. MIT license, author Woq |
 | `judgeproof agreement` (in this repo's package) | Started as `judge_report.py` in this experiment: CSV with `id, human, judge` (+ optional `--group` column) → n, agreement, kappa with bootstrap CI, confusion matrix, per-label precision/recall, majority baseline, warnings. Needs only numpy |
 | `example.csv` | The 984 binary MT-Bench items in `judgeproof agreement` format (`id, human, judge, category, turn`; labels A/B) |
 | `results.json` | Every number above, plus CIs and confusion matrices not shown here |

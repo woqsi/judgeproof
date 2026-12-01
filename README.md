@@ -21,16 +21,17 @@ Python 3.10+. The only dependency is numpy.
 
 ## Why
 
-Two things we found when we tested this ourselves (full write-ups in [`examples/`](https://github.com/woqsi/judgeproof/tree/main/examples/)):
+What we found when we tested this ourselves (full write-ups in [`examples/`](https://github.com/woqsi/judgeproof/tree/main/examples/)):
 
 - **High agreement can hide a judge that misses what matters.** On 984 MT-Bench items, GPT-4 agreed with expert raters 87.4% of the time. When the question became "did the weaker model win?", a judge that *always* said "no" scored 85.0%. GPT-4 caught only 29% of the upsets the experts saw. Kappa and per-label recall show this; raw agreement doesn't. ([examples/mt-bench](https://github.com/woqsi/judgeproof/tree/main/examples/mt-bench/))
 - **Your judge may never see the tool calls.** We sent one agent run through five popular eval tools' agent-judging features. In three of eleven routes, the judge was asked whether the agent's promise matched the policy it looked up, without ever being shown that policy. ([examples/five-tools](https://github.com/woqsi/judgeproof/tree/main/examples/five-tools/))
+- **And it changes the grade.** We had a real OpenAI judge grade 40 support-bot runs through Inspect, with and without the tool calls. Without them, it failed every correct reply that promised a credit, because it couldn't check the policy. With them, the small judge still passed about a third of the wrong credit promises; a larger judge got all 40 right. ([examples/real-judge](https://github.com/woqsi/judgeproof/tree/main/examples/real-judge/))
 
 ## Quick start
 
 ### 1. Does the judge agree with your humans?
 
-Give it a CSV with one row per labelled example. Labels can be any strings: pass/fail, 1–5, good/ok/bad.
+Give it a CSV with one row per labeled example. Labels can be any strings: pass/fail, 1–5, good/ok/bad.
 
 ```csv
 id,human,judge
@@ -165,7 +166,7 @@ A full workflow is in [`examples/ci/judgeproof.yml`](https://github.com/woqsi/ju
 ## What it can't do
 
 - **`input check` searches for text.** It can tell that the judge was shown the policy. It can't tell whether the judge understood it.
-- **Agreement is only as good as your labels.** One labeller per item is noisier than a majority vote. Expect your numbers to sit closer to the per-vote figures in [examples/mt-bench](https://github.com/woqsi/judgeproof/blob/main/examples/mt-bench/RESULTS.md).
+- **Agreement is only as good as your labels.** One labeler per item is noisier than a majority vote. Expect your numbers to sit closer to the per-vote figures in [examples/mt-bench](https://github.com/woqsi/judgeproof/blob/main/examples/mt-bench/RESULTS.md).
 - **Small samples with a rare label give optimistic CIs.** Below about 100 labels with a label rarer than about 20%, a 95% CI covers the truth less often than 95% of the time. `labels-needed` warns you.
 
 ## Examples

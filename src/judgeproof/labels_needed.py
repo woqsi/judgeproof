@@ -5,10 +5,10 @@ Two ways in:
 
   From a pilot set of labels you already have (any number of label values):
       judgeproof labels-needed --pilot labels.csv
-  From a guess, before labelling anything (pass/fail style labels):
+  From a guess, before labeling anything (pass/fail style labels):
       judgeproof labels-needed --kappa 0.75 --minority 0.46
 
-It simulates labelling n items many times from the pilot's confusion matrix
+It simulates labeling n items many times from the pilot's confusion matrix
 (or from the kappa and label balance you give), bootstraps a 95% CI for kappa
 each time, and reports the median CI width for each n. CI width falls roughly
 as c / sqrt(n), so it also tells you about how many labels give the width you
@@ -56,7 +56,7 @@ def binary_cells(kappa_value: float, minority: float, judge_minority: float | No
 
 def median_ci_width(cells: np.ndarray, n: int, sims: int, reps: int, rng) -> dict:
     """Median width of a 95% percentile-bootstrap CI for kappa when n items
-    are labelled, over `sims` simulated label sets drawn from `cells`."""
+    are labeled, over `sims` simulated label sets drawn from `cells`."""
     k = cells.shape[0]
     flat = cells.ravel()
     counts = rng.multinomial(n, flat, size=sims)                       # (sims, k*k)

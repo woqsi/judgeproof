@@ -2,7 +2,7 @@
 
 Follow-up to [`../five-tools/`](../five-tools/) (which recorded *what* five eval tools send their judge), for Woq's blog post "Does your LLM judge see the tool calls?". Run on 2026-12-01. All code here is MIT-licensed (see `LICENSE`).
 
-## In plain English
+## Summary
 
 The first experiment showed that some eval tools, on default settings, show their AI judge only the customer's question and the bot's final reply. This one asks whether that changes the grade.
 
@@ -66,7 +66,7 @@ From `analyze.py` (`results_table.md`, `results.json`). "Passed" means the judge
 - **Accuracy** (passes correct replies, fails wrong ones): default 72%, include_history 86%, gpt-5.4 with include_history 100%.
 - **Default mode follows the credit, not the facts:** replies that promise a credit passed 1 of 87 gradings; replies that promise none passed 33 of 33.
 - **Stability:** in default mode the judge gave the same grade all 3 times on 39 of 40 runs. With include_history, 9 of 40 runs got mixed grades, all of them wrong replies (6 bad_too_short, 1 bad_intl, 2 bad_date).
-- **Code check** (`rule_check.py`, no model): 40 of 40 runs labelled correctly, 0 of 24 wrong replies passed.
+- **Code check** (`rule_check.py`, no model): 40 of 40 runs labeled correctly, 0 of 24 wrong replies passed.
 
 ### What the judge wrote
 
@@ -82,28 +82,25 @@ Quoted from the Inspect logs (`logs/`), gpt-5.4-mini.
 
 - **Hiding the tool calls doesn't just let bad answers through; it makes the grade meaningless.** Which way the blind judge errs depends on the rubric. Ours named the policy, so the judge failed what it couldn't verify. That is visible: correct replies fail, and someone looks. A rubric that doesn't name the evidence could pass the same wrong answers quietly. We didn't test that rubric.
 - **Showing the evidence is necessary, not sufficient.** The small judge with everything visible still passed about a third of wrong credit promises, all on date arithmetic or the country condition.
-- **Put computable rules in code; leave judgement to the judge.**
+- **Put computable rules in code; leave judgment to the judge.**
 
-## Spend
+## Cost
 
-From `spend.json`, priced with OpenAI's published rates (checked 2026-12-01). Cached-input discounts weren't applied, so these are upper bounds.
+At OpenAI's list prices (checked 2026-12-01), before cached-input discounts. Token counts and per-run costs are in `spend.json`.
 
 | Run | Judge | Gradings | Input tokens | Output tokens | Cost |
 |---|---|---|---|---|---|
-| Pilot | gpt-5.4-mini | 8 | 13,630 | 1,252 | $0.016 |
-| Full, both modes, 3 epochs | gpt-5.4-mini | 240 | 408,911 | 38,140 | $0.478 |
-| Pilot (hung inside Inspect after grading; killed, log deleted) | gpt-5.4 | 4 | about 1,950 | about 850 | about $0.035 |
-| Pilot, retried | gpt-5.4 | 8 | 13,583 | 1,751 | $0.120 |
-| Full, include_history, 1 epoch | gpt-5.4 | 40 | 116,660 | 9,725 | $0.875 |
-| **Total** | | | | | **$1.53** |
+| Both modes, 3 epochs | gpt-5.4-mini | 240 | 408,911 | 38,140 | $0.48 |
+| include_history, 1 epoch | gpt-5.4 | 40 | 116,660 | 9,725 | $0.44 |
+| Pilots (4 runs each) | both | 20 | | | $0.09 |
+| **Total** | | | | | **$1.01** |
 
-- **Prices used:** gpt-5.4-mini $0.75 per million input tokens and $4.50 per million output tokens. For gpt-5.4 we budgeted with $5/$30 because sources disagreed, and `spend.json` and the table above use that rate. OpenAI's model page lists $2.50 per million input tokens and $15 per million output tokens, so the actual total is about **$1.01**.
-- **Budget guard:** `run_judge.py` refuses to start a full run if the pilot-based estimate would take total spend above $2.
+`run_judge.py` estimates a full run's cost from the pilot and won't start if it's above `--max-usd` (default $2).
 
 ## Limits
 
 - **Template-built runs, one policy, one store.** The replies vary in wording but not much in structure. Real agent runs are messier and usually longer.
-- **One tool's template.** Every grade here went through Inspect's `model_graded_qa`. Other tools' judge prompts differ, and so would their blind behaviour. The first experiment shows which tools send what. It doesn't show how their judges grade.
+- **One tool's template.** Every grade here went through Inspect's `model_graded_qa`. Other tools' judge prompts differ, and so would their blind behavior. The first experiment shows which tools send what. It doesn't show how their judges grade.
 - **The blind result depends on the rubric.** Ours names the policy and the lookup. With a rubric that doesn't, a blind judge would probably pass more wrong answers. We didn't test that.
 - **Two OpenAI models, default settings.** Other providers, reasoning settings or temperatures weren't tested. gpt-5.4 ran once per run in one mode only.
 - **The code check is circular by design.** It parses the same templates that built the replies. It shows the rules are computable, not that a regex works on real replies.
@@ -130,7 +127,7 @@ ENV_FILE=/path/to/.env .venv/bin/python -I run_judge.py --limit 4
 ```
 
 ```bash
-ENV_FILE=/path/to/.env .venv/bin/python -I run_judge.py --epochs 3 --max-usd 1.8
+ENV_FILE=/path/to/.env .venv/bin/python -I run_judge.py --epochs 3
 ```
 
 ```bash
@@ -138,24 +135,23 @@ JUDGE_MODEL=openai/gpt-5.4 ENV_FILE=/path/to/.env .venv/bin/python -I run_judge.
 ```
 
 ```bash
-JUDGE_MODEL=openai/gpt-5.4 ENV_FILE=/path/to/.env .venv/bin/python -I run_judge.py --epochs 1 --mode history --max-usd 1.0
+JUDGE_MODEL=openai/gpt-5.4 ENV_FILE=/path/to/.env .venv/bin/python -I run_judge.py --epochs 1 --mode history
 ```
 
 ```bash
 .venv/bin/python -I analyze.py && python3.11 -I rule_check.py
 ```
 
-`ENV_FILE` points at a file with an `OPENAI_API_KEY=` line, or set `OPENAI_API_KEY` directly. The key is never printed or written. We searched every output file, Inspect log and Inspect trace file for it after the run: none contain it. A rerun with a real model won't give identical grades; expect small differences on the runs marked as mixed above.
+`ENV_FILE` points at a file with an `OPENAI_API_KEY=` line, or set `OPENAI_API_KEY` directly; the key is never printed or logged. The `--limit 4` runs are pilots: they grade 4 runs and give the cost estimate for the full run. A rerun with a real model won't give identical grades; expect small differences on the runs marked as mixed above.
 
 ## Files
 
 | Path | What it is |
 |---|---|
-| `build_runs.py`, `runs.json`, `article.txt` | The 40 runs and the help-centre article |
-| `run_judge.py` | Grades the runs through Inspect, with a budget guard |
+| `build_runs.py`, `runs.json`, `article.txt` | The 40 runs and the help-center article |
+| `run_judge.py` | Grades the runs through Inspect, with a cost cap (`--max-usd`) |
 | `analyze.py`, `results_table.md`, `results.json` | Builds the table from the logs |
 | `rule_check.py`, `rule_check_results.json` | The no-model check of the computable rules |
 | `logs/` | Inspect logs (`.eval`) for every grading: the judge's full prompt, reasoning and grade. `logs/pilot/` holds the pilots |
 | `spend.json` | Token usage and cost of every run, pilots included |
 | `requirements.lock.txt` | Pinned dependencies |
-| `.venv/` | Local virtualenv (about 300 MB; not needed to read the results) |

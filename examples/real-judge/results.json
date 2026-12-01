@@ -2,7 +2,7 @@
   "judge": "openai/gpt-5.4-mini",
   "epochs": 3,
   "check_judge": "openai/gpt-5.4",
-  "usd_all_runs_incl_pilots": 1.525,
+  "usd_all_runs_incl_pilots": 1.0096,
   "by_group": {
     "good_credit": {
       "default": {

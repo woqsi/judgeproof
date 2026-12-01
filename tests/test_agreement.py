@@ -75,7 +75,7 @@ def test_empty_labels_skipped_and_warnings(cli, tmp_path):
     assert code == 0
     assert "skipped 1 row(s)" in out
     assert "no disagreements at all" in out
-    assert "only 3 labelled rows" in out
+    assert "only 3 labeled rows" in out
 
 
 def test_repeated_ids_resampled_together():

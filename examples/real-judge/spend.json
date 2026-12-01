@@ -78,8 +78,8 @@
     "epochs": 1,
     "modes": {},
     "usd_per_call": {},
-    "usd_total": 0.0353,
-    "note": "first gpt-5.4 pilot: graded 4 runs in default mode, then hung inside Inspect and was killed; log deleted; cost copied from the identical retry below"
+    "usd_total": 0.0176,
+    "note": "first gpt-5.4 pilot: graded 4 runs, then Inspect did not exit and the process was stopped; no log kept; cost taken from the identical retry below"
   },
   {
     "judge": "openai/gpt-5.4",
@@ -97,7 +97,7 @@
             "reasoning_tokens": 0
           }
         },
-        "usd": 0.0353
+        "usd": 0.0177
       },
       "history": {
         "status": "success",
@@ -110,14 +110,14 @@
             "reasoning_tokens": 0
           }
         },
-        "usd": 0.0851
+        "usd": 0.0426
       }
     },
     "usd_per_call": {
-      "default": 0.008830000000000001,
-      "history": 0.02128125
+      "default": 0.0044150000000000005,
+      "history": 0.010640625
     },
-    "usd_total": 0.1204
+    "usd_total": 0.0603
   },
   {
     "judge": "openai/gpt-5.4",
@@ -135,10 +135,10 @@
             "reasoning_tokens": 0
           }
         },
-        "usd": 0.8751
+        "usd": 0.4375
       }
     },
     "usd_per_call": {},
-    "usd_total": 0.8751
+    "usd_total": 0.4375
   }
 ]

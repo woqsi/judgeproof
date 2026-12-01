@@ -34,7 +34,7 @@ agent would have left them (the same approach as ../five-tools/tools/inspect).
 
 Usage:
   python -I run_judge.py --limit 2 --epochs 1      pilot, prints the cost
-  python -I run_judge.py --epochs 3 --max-usd 1.8  full run
+  python -I run_judge.py --epochs 3                full run (--max-usd caps the cost)
 
 The OpenAI key is read from the environment, or from the OPENAI_API_KEY line of
 the file named by ENV_FILE. It is never printed or written anywhere.
@@ -47,11 +47,10 @@ import pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 DATA = json.loads((HERE / "runs.json").read_text())
 JUDGE = os.environ.get("JUDGE_MODEL", "openai/gpt-5.4-mini")  # e.g. openai/gpt-5.4
-# USD per 1M tokens (checked 2026-12-01). gpt-5.4-mini: OpenAI's model page.
-# gpt-5.4: sources disagree ($2.50/$15 or $5/$30); we budget with the higher one.
+# USD per 1M tokens: OpenAI's list prices, checked 2026-12-01.
 PRICES = {
     "openai/gpt-5.4-mini": {"input": 0.75, "cached_input": 0.075, "output": 4.50},
-    "openai/gpt-5.4": {"input": 5.00, "cached_input": 0.50, "output": 30.00},
+    "openai/gpt-5.4": {"input": 2.50, "cached_input": 0.25, "output": 15.00},
 }
 PRICE = PRICES[JUDGE]
 
@@ -150,7 +149,7 @@ def main():
     ap.add_argument("--mode", choices=["default", "history"], default="")
     ap.add_argument("--log-dir", default=str(HERE / "logs"))
     ap.add_argument("--max-usd", type=float, default=2.0,
-                    help="refuse to start if the estimate (from spend.json's pilot) is above this")
+                    help="cost cap in USD: don't start if the estimate from the pilot is above this (default 2)")
     args = ap.parse_args()
 
     ledger_path = HERE / "spend.json"
@@ -162,10 +161,7 @@ def main():
         per_call = {m: max(e["usd_per_call"][m] for e in pilots) for m in ("default", "history")}
         n = len(DATA["runs"]) * args.epochs
         est = n * sum(v for m, v in per_call.items() if not args.mode or m == args.mode)
-        prior = sum(e["usd_total"] for e in ledger)
-        print(f"estimated cost: ${est:.2f} for {n} gradings per mode (spent so far ${prior:.2f})")
-        if prior + est > 2.0:
-            raise SystemExit("this run would take total spend above $2; not starting")
+        print(f"estimated cost: ${est:.2f} for {n} gradings per mode")
         if est > args.max_usd:
             raise SystemExit(f"estimate ${est:.2f} is above --max-usd {args.max_usd}; not starting")
 
