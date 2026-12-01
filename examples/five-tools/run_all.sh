@@ -22,6 +22,10 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 cd "$HERE"
 VENVS="${VENVS:-$HERE/.venvs}"
 PORT="${PORT:-8765}"
+if [ "$PORT" != 8765 ]; then
+  echo "PORT must be 8765: tools/promptfoo/promptfooconfig.yaml has the judge URL hard-coded" >&2
+  exit 2
+fi
 CAPTURES="${CAPTURES:-$HERE/captures}"
 WORK="$HERE/work"
 PY="${PYTHON:-python3.11}"
@@ -119,3 +123,16 @@ for dir in "$CAPTURES"/*/; do
   } >> checker_results.txt
 done
 echo "checker summary:"; grep -E "^### |BLOCK|OK: all" checker_results.txt | paste - - | sed 's/^### //'
+
+# Every route in routes.json must have captured at least one judge request;
+# a tool that failed part-way would otherwise go unnoticed.
+missing="$("$PY" -I -c '
+import json, pathlib, sys
+captures = pathlib.Path(sys.argv[1])
+print(" ".join(r for r in json.load(open("routes.json")) if not list((captures / r).glob("*.request.json"))))
+' "$CAPTURES")"
+if [ -n "$missing" ]; then
+  echo "ERROR: no judge request captured for: $missing (see $WORK/*.log)" >&2
+  exit 1
+fi
+echo "all $("$PY" -I -c 'import json; print(len(json.load(open("routes.json"))))') routes captured"

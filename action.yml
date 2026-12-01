@@ -34,9 +34,8 @@ runs:
       env:
         JP_ARGS: ${{ inputs.args }}
       run: |
-        mapfile -t argv < <(python -c 'import os, shlex; print("\n".join(shlex.split(os.environ["JP_ARGS"])))')
         set +e
-        judgeproof "${argv[@]}"
+        python -c 'import os, shlex, sys; from judgeproof.cli import main; sys.exit(main(shlex.split(os.environ["JP_ARGS"])))'
         code=$?
         echo "exit-code=$code" >> "$GITHUB_OUTPUT"
         exit $code

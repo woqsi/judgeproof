@@ -991,6 +991,7 @@ def main():
     print("7 position"); results["7_position_bias"] = analysis_7_position(gpt4, items, categories)
     print("sensitivity"); results["sensitivity"] = sensitivity(items, all_items, args)
 
+    args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "results.json").write_text(json.dumps(results, indent=2) + "\n")
 
     # example.csv: the binary items in the format judge_report.py expects.
