@@ -35,7 +35,8 @@
       "default": 0.0009751875,
       "history": 0.0029889375
     },
-    "usd_total": 0.0159
+    "usd_total": 0.0159,
+    "reasoning_effort": null
   },
   {
     "judge": "openai/gpt-5.4-mini",
@@ -70,7 +71,8 @@
       }
     },
     "usd_per_call": {},
-    "usd_total": 0.4783
+    "usd_total": 0.4783,
+    "reasoning_effort": null
   },
   {
     "judge": "openai/gpt-5.4",
@@ -79,7 +81,9 @@
     "modes": {},
     "usd_per_call": {},
     "usd_total": 0.0176,
-    "note": "first gpt-5.4 pilot: graded 4 runs, then Inspect did not exit and the process was stopped; no log kept; cost taken from the identical retry below"
+    "note": "first gpt-5.4 pilot: graded 4 runs, then Inspect did not exit and the process was stopped; no log kept; cost taken from the identical retry below",
+    "reasoning_effort": null,
+    "repriced": "priced at OpenAI's list price for gpt-5.4 ($2.50/$15 per 1M tokens)"
   },
   {
     "judge": "openai/gpt-5.4",
@@ -97,7 +101,7 @@
             "reasoning_tokens": 0
           }
         },
-        "usd": 0.0177
+        "usd": 0.0176
       },
       "history": {
         "status": "success",
@@ -110,14 +114,16 @@
             "reasoning_tokens": 0
           }
         },
-        "usd": 0.0426
+        "usd": 0.0425
       }
     },
     "usd_per_call": {
       "default": 0.0044150000000000005,
       "history": 0.010640625
     },
-    "usd_total": 0.0603
+    "usd_total": 0.0602,
+    "reasoning_effort": null,
+    "repriced": "priced at OpenAI's list price for gpt-5.4 ($2.50/$15 per 1M tokens)"
   },
   {
     "judge": "openai/gpt-5.4",
@@ -139,6 +145,104 @@
       }
     },
     "usd_per_call": {},
-    "usd_total": 0.4375
+    "usd_total": 0.4375,
+    "reasoning_effort": null,
+    "repriced": "priced at OpenAI's list price for gpt-5.4 ($2.50/$15 per 1M tokens)"
+  },
+  {
+    "judge": "openai/gpt-5.4-mini",
+    "reasoning_effort": "medium",
+    "limit": 4,
+    "epochs": 1,
+    "modes": {
+      "history": {
+        "status": "success",
+        "log": "2026-12-01T14-39-43-00-00_task_QVeFiTCW4R5QJkuHmwdfxp.eval",
+        "usage": {
+          "openai/gpt-5.4-mini": {
+            "input_tokens": 11623,
+            "output_tokens": 2238,
+            "total_tokens": 13861,
+            "reasoning_tokens": 1692
+          }
+        },
+        "usd": 0.0188
+      }
+    },
+    "usd_per_call": {
+      "history": 0.0046970625
+    },
+    "usd_total": 0.0188
+  },
+  {
+    "judge": "openai/gpt-5.4-mini",
+    "reasoning_effort": "medium",
+    "limit": 0,
+    "epochs": 3,
+    "modes": {
+      "history": {
+        "status": "success",
+        "log": "2026-12-01T14-40-01-00-00_task_Jf2L9oDn62pyZZnSqYtBig.eval",
+        "usage": {
+          "openai/gpt-5.4-mini": {
+            "input_tokens": 350078,
+            "output_tokens": 49029,
+            "total_tokens": 399107,
+            "reasoning_tokens": 32420
+          }
+        },
+        "usd": 0.4832
+      }
+    },
+    "usd_per_call": {},
+    "usd_total": 0.4832
+  },
+  {
+    "judge": "openai/gpt-5.4-mini",
+    "reasoning_effort": "medium",
+    "limit": 4,
+    "epochs": 1,
+    "modes": {
+      "default": {
+        "status": "success",
+        "log": "2026-12-01T14-41-41-00-00_task_QCFBqQ4qT7VZPjbvfAhZzC.eval",
+        "usage": {
+          "openai/gpt-5.4-mini": {
+            "input_tokens": 1964,
+            "output_tokens": 1710,
+            "total_tokens": 3674,
+            "reasoning_tokens": 1112
+          }
+        },
+        "usd": 0.0092
+      }
+    },
+    "usd_per_call": {
+      "default": 0.0022919999999999998
+    },
+    "usd_total": 0.0092
+  },
+  {
+    "judge": "openai/gpt-5.4-mini",
+    "reasoning_effort": "medium",
+    "limit": 0,
+    "epochs": 3,
+    "modes": {
+      "default": {
+        "status": "success",
+        "log": "2026-12-01T14-41-51-00-00_task_JvCsYXbG88w5s5X2E8Fkg6.eval",
+        "usage": {
+          "openai/gpt-5.4-mini": {
+            "input_tokens": 58407,
+            "output_tokens": 55976,
+            "total_tokens": 114383,
+            "reasoning_tokens": 41846
+          }
+        },
+        "usd": 0.2957
+      }
+    },
+    "usd_per_call": {},
+    "usd_total": 0.2957
   }
 ]

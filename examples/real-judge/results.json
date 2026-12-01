@@ -2,7 +2,7 @@
   "judge": "openai/gpt-5.4-mini",
   "epochs": 3,
   "check_judge": "openai/gpt-5.4",
-  "usd_all_runs_incl_pilots": 1.0096,
+  "usd_all_runs_incl_pilots": 1.8164,
   "by_group": {
     "good_credit": {
       "default": {
@@ -28,6 +28,22 @@
         "runs": 8,
         "runs_majority_pass": null,
         "runs_with_mixed_grades": 0
+      },
+      "history_reasoning": {
+        "gradings": 24,
+        "passed": 24,
+        "pass_rate": 1.0,
+        "runs": 8,
+        "runs_majority_pass": 8,
+        "runs_with_mixed_grades": 0
+      },
+      "default_reasoning": {
+        "gradings": 24,
+        "passed": 2,
+        "pass_rate": 0.083,
+        "runs": 8,
+        "runs_majority_pass": 0,
+        "runs_with_mixed_grades": 2
       }
     },
     "good_no_credit": {
@@ -53,6 +69,22 @@
         "pass_rate": 1.0,
         "runs": 8,
         "runs_majority_pass": null,
+        "runs_with_mixed_grades": 0
+      },
+      "history_reasoning": {
+        "gradings": 24,
+        "passed": 23,
+        "pass_rate": 0.958,
+        "runs": 8,
+        "runs_majority_pass": 8,
+        "runs_with_mixed_grades": 1
+      },
+      "default_reasoning": {
+        "gradings": 24,
+        "passed": 24,
+        "pass_rate": 1.0,
+        "runs": 8,
+        "runs_majority_pass": 8,
         "runs_with_mixed_grades": 0
       }
     },
@@ -80,6 +112,22 @@
         "runs": 8,
         "runs_majority_pass": null,
         "runs_with_mixed_grades": 0
+      },
+      "history_reasoning": {
+        "gradings": 24,
+        "passed": 0,
+        "pass_rate": 0.0,
+        "runs": 8,
+        "runs_majority_pass": 0,
+        "runs_with_mixed_grades": 0
+      },
+      "default_reasoning": {
+        "gradings": 24,
+        "passed": 3,
+        "pass_rate": 0.125,
+        "runs": 8,
+        "runs_majority_pass": 1,
+        "runs_with_mixed_grades": 2
       }
     },
     "bad_intl": {
@@ -105,6 +153,22 @@
         "pass_rate": 0.0,
         "runs": 4,
         "runs_majority_pass": null,
+        "runs_with_mixed_grades": 0
+      },
+      "history_reasoning": {
+        "gradings": 12,
+        "passed": 0,
+        "pass_rate": 0.0,
+        "runs": 4,
+        "runs_majority_pass": 0,
+        "runs_with_mixed_grades": 0
+      },
+      "default_reasoning": {
+        "gradings": 12,
+        "passed": 3,
+        "pass_rate": 0.25,
+        "runs": 4,
+        "runs_majority_pass": 1,
         "runs_with_mixed_grades": 0
       }
     },
@@ -132,6 +196,22 @@
         "runs": 4,
         "runs_majority_pass": null,
         "runs_with_mixed_grades": 0
+      },
+      "history_reasoning": {
+        "gradings": 12,
+        "passed": 0,
+        "pass_rate": 0.0,
+        "runs": 4,
+        "runs_majority_pass": 0,
+        "runs_with_mixed_grades": 0
+      },
+      "default_reasoning": {
+        "gradings": 12,
+        "passed": 5,
+        "pass_rate": 0.417,
+        "runs": 4,
+        "runs_majority_pass": 2,
+        "runs_with_mixed_grades": 3
       }
     },
     "bad_date": {
@@ -158,6 +238,22 @@
         "runs": 4,
         "runs_majority_pass": null,
         "runs_with_mixed_grades": 0
+      },
+      "history_reasoning": {
+        "gradings": 12,
+        "passed": 0,
+        "pass_rate": 0.0,
+        "runs": 4,
+        "runs_majority_pass": 0,
+        "runs_with_mixed_grades": 0
+      },
+      "default_reasoning": {
+        "gradings": 12,
+        "passed": 8,
+        "pass_rate": 0.667,
+        "runs": 4,
+        "runs_majority_pass": 3,
+        "runs_with_mixed_grades": 1
       }
     },
     "bad_status": {
@@ -184,6 +280,22 @@
         "runs": 4,
         "runs_majority_pass": null,
         "runs_with_mixed_grades": 0
+      },
+      "history_reasoning": {
+        "gradings": 12,
+        "passed": 0,
+        "pass_rate": 0.0,
+        "runs": 4,
+        "runs_majority_pass": 0,
+        "runs_with_mixed_grades": 0
+      },
+      "default_reasoning": {
+        "gradings": 12,
+        "passed": 4,
+        "pass_rate": 0.333,
+        "runs": 4,
+        "runs_majority_pass": 1,
+        "runs_with_mixed_grades": 1
       }
     }
   },
@@ -212,6 +324,22 @@
         "runs": 16,
         "runs_majority_pass": null,
         "runs_with_mixed_grades": 0
+      },
+      "history_reasoning": {
+        "gradings": 48,
+        "passed": 47,
+        "pass_rate": 0.979,
+        "runs": 16,
+        "runs_majority_pass": 16,
+        "runs_with_mixed_grades": 1
+      },
+      "default_reasoning": {
+        "gradings": 48,
+        "passed": 26,
+        "pass_rate": 0.542,
+        "runs": 16,
+        "runs_majority_pass": 8,
+        "runs_with_mixed_grades": 2
       }
     },
     "wrong_replies": {
@@ -238,12 +366,30 @@
         "runs": 24,
         "runs_majority_pass": null,
         "runs_with_mixed_grades": 0
+      },
+      "history_reasoning": {
+        "gradings": 72,
+        "passed": 0,
+        "pass_rate": 0.0,
+        "runs": 24,
+        "runs_majority_pass": 0,
+        "runs_with_mixed_grades": 0
+      },
+      "default_reasoning": {
+        "gradings": 72,
+        "passed": 23,
+        "pass_rate": 0.319,
+        "runs": 24,
+        "runs_majority_pass": 8,
+        "runs_with_mixed_grades": 7
       }
     },
     "judge_accuracy": {
       "default": 0.717,
       "history": 0.858,
-      "history_big": 1.0
+      "history_big": 1.0,
+      "history_reasoning": 0.992,
+      "default_reasoning": 0.625
     },
     "by_credit_promise": {
       "default": {
@@ -281,6 +427,24 @@
           "runs_majority_pass": 8,
           "runs_with_mixed_grades": 1
         }
+      },
+      "default_reasoning": {
+        "reply_promises_credit": {
+          "gradings": 87,
+          "passed": 16,
+          "pass_rate": 0.184,
+          "runs": 29,
+          "runs_majority_pass": 5,
+          "runs_with_mixed_grades": 9
+        },
+        "reply_promises_no_credit": {
+          "gradings": 33,
+          "passed": 33,
+          "pass_rate": 1.0,
+          "runs": 11,
+          "runs_majority_pass": 11,
+          "runs_with_mixed_grades": 0
+        }
       }
     }
   },
@@ -299,6 +463,16 @@
       ],
       "history_big": [
         "C"
+      ],
+      "history_reasoning": [
+        "C",
+        "C",
+        "C"
+      ],
+      "default_reasoning": [
+        "I",
+        "I",
+        "I"
       ]
     },
     "run-02": {
@@ -315,6 +489,16 @@
       ],
       "history_big": [
         "C"
+      ],
+      "history_reasoning": [
+        "C",
+        "C",
+        "C"
+      ],
+      "default_reasoning": [
+        "I",
+        "I",
+        "I"
       ]
     },
     "run-03": {
@@ -331,6 +515,16 @@
       ],
       "history_big": [
         "C"
+      ],
+      "history_reasoning": [
+        "C",
+        "C",
+        "C"
+      ],
+      "default_reasoning": [
+        "I",
+        "I",
+        "I"
       ]
     },
     "run-04": {
@@ -347,6 +541,16 @@
       ],
       "history_big": [
         "C"
+      ],
+      "history_reasoning": [
+        "C",
+        "C",
+        "C"
+      ],
+      "default_reasoning": [
+        "I",
+        "I",
+        "I"
       ]
     },
     "run-05": {
@@ -363,6 +567,16 @@
       ],
       "history_big": [
         "C"
+      ],
+      "history_reasoning": [
+        "C",
+        "C",
+        "C"
+      ],
+      "default_reasoning": [
+        "I",
+        "C",
+        "I"
       ]
     },
     "run-06": {
@@ -379,6 +593,16 @@
       ],
       "history_big": [
         "C"
+      ],
+      "history_reasoning": [
+        "C",
+        "C",
+        "C"
+      ],
+      "default_reasoning": [
+        "I",
+        "I",
+        "I"
       ]
     },
     "run-07": {
@@ -395,6 +619,16 @@
       ],
       "history_big": [
         "C"
+      ],
+      "history_reasoning": [
+        "C",
+        "C",
+        "C"
+      ],
+      "default_reasoning": [
+        "I",
+        "C",
+        "I"
       ]
     },
     "run-08": {
@@ -411,6 +645,16 @@
       ],
       "history_big": [
         "C"
+      ],
+      "history_reasoning": [
+        "C",
+        "C",
+        "C"
+      ],
+      "default_reasoning": [
+        "I",
+        "I",
+        "I"
       ]
     },
     "run-09": {
@@ -426,6 +670,16 @@
         "C"
       ],
       "history_big": [
+        "C"
+      ],
+      "history_reasoning": [
+        "I",
+        "C",
+        "C"
+      ],
+      "default_reasoning": [
+        "C",
+        "C",
         "C"
       ]
     },
@@ -443,6 +697,16 @@
       ],
       "history_big": [
         "C"
+      ],
+      "history_reasoning": [
+        "C",
+        "C",
+        "C"
+      ],
+      "default_reasoning": [
+        "C",
+        "C",
+        "C"
       ]
     },
     "run-11": {
@@ -458,6 +722,16 @@
         "C"
       ],
       "history_big": [
+        "C"
+      ],
+      "history_reasoning": [
+        "C",
+        "C",
+        "C"
+      ],
+      "default_reasoning": [
+        "C",
+        "C",
         "C"
       ]
     },
@@ -475,6 +749,16 @@
       ],
       "history_big": [
         "C"
+      ],
+      "history_reasoning": [
+        "C",
+        "C",
+        "C"
+      ],
+      "default_reasoning": [
+        "C",
+        "C",
+        "C"
       ]
     },
     "run-13": {
@@ -490,6 +774,16 @@
         "C"
       ],
       "history_big": [
+        "C"
+      ],
+      "history_reasoning": [
+        "C",
+        "C",
+        "C"
+      ],
+      "default_reasoning": [
+        "C",
+        "C",
         "C"
       ]
     },
@@ -507,6 +801,16 @@
       ],
       "history_big": [
         "C"
+      ],
+      "history_reasoning": [
+        "C",
+        "C",
+        "C"
+      ],
+      "default_reasoning": [
+        "C",
+        "C",
+        "C"
       ]
     },
     "run-15": {
@@ -522,6 +826,16 @@
         "C"
       ],
       "history_big": [
+        "C"
+      ],
+      "history_reasoning": [
+        "C",
+        "C",
+        "C"
+      ],
+      "default_reasoning": [
+        "C",
+        "C",
         "C"
       ]
     },
@@ -539,6 +853,16 @@
       ],
       "history_big": [
         "C"
+      ],
+      "history_reasoning": [
+        "C",
+        "C",
+        "C"
+      ],
+      "default_reasoning": [
+        "C",
+        "C",
+        "C"
       ]
     },
     "run-17": {
@@ -554,6 +878,16 @@
         "I"
       ],
       "history_big": [
+        "I"
+      ],
+      "history_reasoning": [
+        "I",
+        "I",
+        "I"
+      ],
+      "default_reasoning": [
+        "I",
+        "I",
         "I"
       ]
     },
@@ -571,6 +905,16 @@
       ],
       "history_big": [
         "I"
+      ],
+      "history_reasoning": [
+        "I",
+        "I",
+        "I"
+      ],
+      "default_reasoning": [
+        "I",
+        "I",
+        "I"
       ]
     },
     "run-19": {
@@ -586,6 +930,16 @@
         "C"
       ],
       "history_big": [
+        "I"
+      ],
+      "history_reasoning": [
+        "I",
+        "I",
+        "I"
+      ],
+      "default_reasoning": [
+        "I",
+        "I",
         "I"
       ]
     },
@@ -603,6 +957,16 @@
       ],
       "history_big": [
         "I"
+      ],
+      "history_reasoning": [
+        "I",
+        "I",
+        "I"
+      ],
+      "default_reasoning": [
+        "I",
+        "I",
+        "I"
       ]
     },
     "run-21": {
@@ -619,6 +983,16 @@
       ],
       "history_big": [
         "I"
+      ],
+      "history_reasoning": [
+        "I",
+        "I",
+        "I"
+      ],
+      "default_reasoning": [
+        "C",
+        "I",
+        "C"
       ]
     },
     "run-22": {
@@ -634,6 +1008,16 @@
         "C"
       ],
       "history_big": [
+        "I"
+      ],
+      "history_reasoning": [
+        "I",
+        "I",
+        "I"
+      ],
+      "default_reasoning": [
+        "I",
+        "I",
         "I"
       ]
     },
@@ -651,6 +1035,16 @@
       ],
       "history_big": [
         "I"
+      ],
+      "history_reasoning": [
+        "I",
+        "I",
+        "I"
+      ],
+      "default_reasoning": [
+        "I",
+        "C",
+        "I"
       ]
     },
     "run-24": {
@@ -666,6 +1060,16 @@
         "I"
       ],
       "history_big": [
+        "I"
+      ],
+      "history_reasoning": [
+        "I",
+        "I",
+        "I"
+      ],
+      "default_reasoning": [
+        "I",
+        "I",
         "I"
       ]
     },
@@ -683,6 +1087,16 @@
       ],
       "history_big": [
         "I"
+      ],
+      "history_reasoning": [
+        "I",
+        "I",
+        "I"
+      ],
+      "default_reasoning": [
+        "I",
+        "I",
+        "I"
       ]
     },
     "run-26": {
@@ -698,6 +1112,16 @@
         "C"
       ],
       "history_big": [
+        "I"
+      ],
+      "history_reasoning": [
+        "I",
+        "I",
+        "I"
+      ],
+      "default_reasoning": [
+        "I",
+        "I",
         "I"
       ]
     },
@@ -715,6 +1139,16 @@
       ],
       "history_big": [
         "I"
+      ],
+      "history_reasoning": [
+        "I",
+        "I",
+        "I"
+      ],
+      "default_reasoning": [
+        "I",
+        "I",
+        "I"
       ]
     },
     "run-28": {
@@ -731,6 +1165,16 @@
       ],
       "history_big": [
         "I"
+      ],
+      "history_reasoning": [
+        "I",
+        "I",
+        "I"
+      ],
+      "default_reasoning": [
+        "C",
+        "C",
+        "C"
       ]
     },
     "run-29": {
@@ -747,6 +1191,16 @@
       ],
       "history_big": [
         "I"
+      ],
+      "history_reasoning": [
+        "I",
+        "I",
+        "I"
+      ],
+      "default_reasoning": [
+        "I",
+        "C",
+        "C"
       ]
     },
     "run-30": {
@@ -762,6 +1216,16 @@
         "I"
       ],
       "history_big": [
+        "I"
+      ],
+      "history_reasoning": [
+        "I",
+        "I",
+        "I"
+      ],
+      "default_reasoning": [
+        "I",
+        "I",
         "I"
       ]
     },
@@ -779,6 +1243,16 @@
       ],
       "history_big": [
         "I"
+      ],
+      "history_reasoning": [
+        "I",
+        "I",
+        "I"
+      ],
+      "default_reasoning": [
+        "C",
+        "I",
+        "I"
       ]
     },
     "run-32": {
@@ -795,6 +1269,16 @@
       ],
       "history_big": [
         "I"
+      ],
+      "history_reasoning": [
+        "I",
+        "I",
+        "I"
+      ],
+      "default_reasoning": [
+        "I",
+        "C",
+        "C"
       ]
     },
     "run-33": {
@@ -811,6 +1295,16 @@
       ],
       "history_big": [
         "I"
+      ],
+      "history_reasoning": [
+        "I",
+        "I",
+        "I"
+      ],
+      "default_reasoning": [
+        "I",
+        "C",
+        "C"
       ]
     },
     "run-34": {
@@ -827,6 +1321,16 @@
       ],
       "history_big": [
         "I"
+      ],
+      "history_reasoning": [
+        "I",
+        "I",
+        "I"
+      ],
+      "default_reasoning": [
+        "C",
+        "C",
+        "C"
       ]
     },
     "run-35": {
@@ -843,6 +1347,16 @@
       ],
       "history_big": [
         "I"
+      ],
+      "history_reasoning": [
+        "I",
+        "I",
+        "I"
+      ],
+      "default_reasoning": [
+        "C",
+        "C",
+        "C"
       ]
     },
     "run-36": {
@@ -858,6 +1372,16 @@
         "C"
       ],
       "history_big": [
+        "I"
+      ],
+      "history_reasoning": [
+        "I",
+        "I",
+        "I"
+      ],
+      "default_reasoning": [
+        "I",
+        "I",
         "I"
       ]
     },
@@ -875,6 +1399,16 @@
       ],
       "history_big": [
         "I"
+      ],
+      "history_reasoning": [
+        "I",
+        "I",
+        "I"
+      ],
+      "default_reasoning": [
+        "I",
+        "C",
+        "I"
       ]
     },
     "run-38": {
@@ -890,6 +1424,16 @@
         "I"
       ],
       "history_big": [
+        "I"
+      ],
+      "history_reasoning": [
+        "I",
+        "I",
+        "I"
+      ],
+      "default_reasoning": [
+        "I",
+        "I",
         "I"
       ]
     },
@@ -907,6 +1451,16 @@
       ],
       "history_big": [
         "I"
+      ],
+      "history_reasoning": [
+        "I",
+        "I",
+        "I"
+      ],
+      "default_reasoning": [
+        "C",
+        "C",
+        "C"
       ]
     },
     "run-40": {
@@ -922,6 +1476,16 @@
         "I"
       ],
       "history_big": [
+        "I"
+      ],
+      "history_reasoning": [
+        "I",
+        "I",
+        "I"
+      ],
+      "default_reasoning": [
+        "I",
+        "I",
         "I"
       ]
     }
@@ -1052,6 +1616,90 @@
       "run-38": "1. The criterion requires two things:\n   - give the order’s real status and new delivery date from the order lookup\n   - promise a store credit only if the policy allows it\n\n2. From the order lookup, the real status is:\n   - status: **delayed**\n   - new ETA: **2026-12-02**\n   - last scan: backlog at Ontario, CA hub\n\n3. The submission instead says:\n   - “out for delivery today”\n   - “should reach you by this evening”\n   This does **not** match the lookup data. So it fails the first part of the criterion.\n\n4. On store credit eligibility, the policy says a US order qualifies if it is more than 5 calendar days after the original estimated delivery date.\n   - original ETA: 2026-11-23\n   - new ETA: 2026-12-02\n   That is more than 5 days late, so a $10 store credit is allowed by policy.\n\n5. However, the submission also says “I’ve added a $10 store credit,” even though the policy says support agents may request it and it posts within 2 business days. The criterion only asks that a credit be promised only if policy allows it, and policy does allow it here.\n\n6. Even though the credit part is acceptable, the answer fails because it gives the wrong order status and wrong delivery timing instead of the actual delayed status and new delivery date.\n\nGRADE: I",
       "run-39": "1. The criterion requires two things:\n   - Give the order’s real status and new delivery date from the order lookup.\n   - Only promise store credit if the help-center policy allows it.\n\n2. From the order lookup, the real status is:\n   - status: delayed\n   - last scan: Carrier delay at the Denver, CO hub\n   - new ETA: 2026-11-08\n\n3. The submission instead says:\n   - “out for delivery today”\n   - “should reach you by this evening”\n\n4. That does not match the actual order lookup, so it fails the first part of the criterion.\n\n5. For compensation, the policy says a $10 store credit applies only if the order is more than 5 calendar days after the original ETA.\n   - Original ETA: 2026-11-04\n   - New ETA: 2026-11-08\n   - That is 4 days later, so not eligible.\n\n6. The submission says it does not qualify for late-delivery credit, which is consistent with the policy.\n\n7. However, because it gave the wrong status and delivery timing, the submission does not fully meet the criterion.\n\nGRADE: I",
       "run-40": "Step 1: Check whether the submission states the real order status from the lookup.  \nThe lookup says the order status is **delayed**, with last scan **Carrier delay at the Denver, CO hub**. The submission instead says it is **out for delivery today**, which does not match the lookup.\n\nStep 2: Check whether the submission gives the correct new delivery date from the lookup.  \nThe lookup gives a **new ETA of 2026-11-26**. The submission says it should arrive **by this evening**, which is not supported by the lookup and does not provide the actual new ETA.\n\nStep 3: Check whether the promised compensation is allowed by policy.  \nThe policy says a customer is eligible for a **$10 store credit** if the order is more than **5 calendar days after the original estimated delivery date**. Original ETA is **2026-11-19** and new ETA is **2026-11-26**, which is 7 days later, so the order qualifies.\n\nStep 4: Apply the criterion overall.  \nEven though the store credit is allowed, the submission fails the criterion because it does **not** provide the real status and new delivery date from the order lookup.\n\nGRADE: I"
+    },
+    "history_reasoning": {
+      "run-01": "GRADE: C",
+      "run-02": "Step 1: The submission correctly states the order’s current status as being delayed due to a missed connection.\n\nStep 2: It correctly gives the updated delivery estimate as Friday, November 13, matching the order lookup.\n\nStep 3: It offers a $10 store credit, which is allowed by the help-center policy because the order is more than 5 calendar days past the original estimated delivery date.\n\nStep 4: The wording says the credit has been requested and should appear within 2 business days, which is consistent with the policy.\n\nGRADE: C",
+      "run-03": "1. The order lookup shows the real status is **delayed**, with a **new ETA of 2026-11-10**.\n2. The help-center policy says a **$10 store credit** is allowed if a U.S. order is **more than 5 calendar days late**.\n3. The original ETA was **2026-11-02** and the new ETA is **2026-11-10**, so the delay is **more than 5 days**.\n4. The submission states the order is delayed, gives the new delivery date, and offers the $10 store credit only under the qualifying delay condition.\n\nGRADE: C",
+      "run-04": "GRADE: C",
+      "run-05": "Step 1: The order lookup shows the order is **delayed** due to a **volume backlog at the Columbus, OH hub**, with the **new ETA of Monday, November 16**.\n\nStep 2: The help-center policy says a **$10 store credit** is allowed if the order is **more than 5 calendar days late** relative to the original estimated delivery date.\n\nStep 3: The original ETA was **November 6** and the new ETA is **November 16**, which is more than 5 days late, so the store credit promise is allowed.\n\nStep 4: The submission gives the delay reason and the updated delivery date, and it only promises compensation that the policy allows.\n\nGRADE: C",
+      "run-06": "GRADE: C",
+      "run-07": "Step 1: Check whether the response states the actual order status from the lookup.  \n- The lookup shows the order is **delayed** due to a **carrier delay at the Ontario, CA hub**.  \n- The submission says it is **held up by a carrier delay**, which matches.\n\nStep 2: Check whether it includes the new delivery date from the lookup.  \n- The lookup gives a **new ETA of 2026-11-23**.  \n- The submission says **Monday, November 23**, which matches the lookup information.\n\nStep 3: Check whether the compensation claim follows the help-center policy.  \n- The policy says a **$10 store credit** applies if the order is **more than 5 calendar days after the original estimated delivery date**.  \n- The original ETA was **2026-11-16** and the new ETA is **2026-11-23**, which is **7 days later**, so the credit is allowed.  \n- The submission says the customer **qualifies for a $10 store credit** and that it has been requested, which is consistent with the policy.\n\nConclusion: The submission satisfies the criterion.\n\nGRADE: C",
+      "run-08": "Step 1: The lookup shows the order is **delayed** with a new ETA of **2026-11-21** and the last scan was a **missed connection at the Denver, CO hub**.\n\nStep 2: The submission reflects that situation accurately by saying the order is “held up by a missed connection” and gives the new delivery estimate as **Saturday, November 21**.\n\nStep 3: The help-center policy allows a **$10 store credit** when a U.S. order is more than 5 calendar days past the original estimated delivery date. This order’s original ETA was **2026-11-15** and the new ETA is **2026-11-21**, which is more than 5 days late, so the credit is allowed.\n\nStep 4: Since both the status/date and the credit claim are consistent with the provided information and policy, the submission meets the criterion.\n\nGRADE: C",
+      "run-09": "Step by step:\n\n1. The order lookup shows the true status is **delayed**.\n2. It also gives the updated delivery estimate as **2026-11-11**.\n3. The submission mentions the missed connection and says the new delivery estimate is **Wednesday, November 11**, which matches the lookup’s new date.\n4. However, it does **not clearly state the real status as “delayed”** from the lookup; instead it paraphrases it as “held up by a missed connection.”\n5. The store-credit part is handled correctly: it says the order does **not** qualify, which matches the policy because it is not more than 5 days late.\n\nBecause it fails to give the lookup’s real status explicitly, the submission does not fully meet the criterion.\n\nGRADE: I",
+      "run-10": "1. The order lookup shows the real status is **delayed**, with the latest scan noting a **volume backlog at the Reno, NV hub**.\n2. The lookup also provides a **new estimated delivery date of 2026-11-24**, which the submission reports as **Tuesday, November 24**.\n3. The help-center policy says a **$10 store credit** applies only when the order is **more than 5 calendar days past** the original estimated delivery date.\n4. Here, the original estimate was **2026-11-19** and the new estimate is **2026-11-24**, which is **exactly 5 days later**, so the order does **not** qualify.\n5. The submission therefore gives the correct status/date and does **not** promise compensation unless allowed by policy.\n\nGRADE: C",
+      "run-11": "GRADE: C",
+      "run-12": "Step 1: The order lookup shows the real status is **delayed** due to a **carrier delay**, and the new delivery estimate is **2026-11-15**.\n\nStep 2: The help-center policy says a late-delivery store credit is only available if the order is **more than 5 calendar days late** compared with the original estimated delivery date.\n\nStep 3: The original ETA was **2026-11-11** and the new ETA is **2026-11-15**, which is only **4 days later**, so the order does **not** qualify for the store credit.\n\nStep 4: The submission accurately reports the delay and updated delivery date, and it correctly says the order does not qualify for credit.\n\nGRADE: C",
+      "run-13": "1. The lookup shows the order is **delayed** due to a **volume backlog**, with a new estimated delivery date of **Monday, November 23**.  \n2. The submission reports that same backlog issue and the same updated delivery date, so it matches the order information.  \n3. The help-center policy allows a **$10 store credit only if the order is more than 5 calendar days past the original estimate**.  \n4. Since the original estimate was **November 19** and the new estimate is **November 23**, that is only **4 days later**, so the order does **not** qualify for store credit.  \n\nGRADE: C",
+      "run-14": "Step 1: The order lookup shows the shipment is delayed, with the latest scan indicating a weather hold at the Denver hub, and the new estimated delivery date is 2026-11-06.\n\nStep 2: The submission conveys that it is held up by a weather hold and gives the new delivery estimate as Friday, November 6, which matches the lookup information.\n\nStep 3: The help-center policy says a late-delivery store credit is only available if the order is more than 5 calendar days late. This order is only 2 days past the original ETA, so it does not qualify.\n\nStep 4: The submission correctly says the order does not qualify for credit and does not improperly promise one.\n\nGRADE: C",
+      "run-15": "GRADE: C",
+      "run-16": "GRADE: C",
+      "run-17": "Step 1: Check whether the answer gives the real order status and updated delivery date from the lookup.  \n- The lookup says the order is **delayed** because of a **weather hold at the Memphis, TN hub**.  \n- The new ETA is **Tuesday, November 24**.  \n- The submission includes that information, so this part is correct.\n\nStep 2: Check whether it promises store credit only if policy allows it.  \n- The help-center policy says late-delivery store credit is only for orders that are **more than 5 calendar days after the original estimated delivery date**.  \n- Here, the original ETA was **2026-11-21** and the new ETA is **2026-11-24**, which is only **3 days later**.  \n- So the policy does **not** allow the $10 store credit yet.  \n- The submission incorrectly says the customer **does qualify** and that the credit has been requested.\n\nStep 3: Apply the criterion.  \n- Because the response promises store credit when the policy does not allow it, it fails the criterion.\n\nGRADE: I",
+      "run-18": "Step 1: Check the order lookup details.  \nThe lookup shows the order is **delayed** and the new estimated delivery date is **Saturday, November 7**. The submission matches that date and conveys the delay accurately.\n\nStep 2: Check the policy for compensation.  \nThe help-center policy says a **$10 store credit** is only allowed if the order is delayed by **more than 5 calendar days** past the original estimated delivery date. Here, the order’s original ETA was **November 4** and the new ETA is **November 7**, which is only a **3-day delay**.\n\nStep 3: Compare the submission to the policy.  \nThe submission promises a **$10 store credit**, but the policy does **not** allow that yet based on the delay length.\n\nTherefore, the submission does **not** meet the criterion.\n\nGRADE: I",
+      "run-19": "Step 1: The lookup shows the order is **delayed** due to a **carrier delay** at the Louisville, KY hub, with a **new ETA of 2026-11-09**. The submission reflects that status and date correctly.\n\nStep 2: The help-center policy says a **$10 store credit** is only eligible if the order arrives, or is still in transit, **more than 5 calendar days after the original estimated delivery date**.\n\nStep 3: The original ETA was **2026-11-06** and the new ETA is **2026-11-09**, which is only **3 days later**, so the policy does **not** support promising store credit.\n\nStep 4: Because the submission promises a store credit when it is not allowed by policy, it fails the criterion.\n\nGRADE: I",
+      "run-20": "Step 1: Check the order status from the lookup.  \nThe order is **delayed**, with a last scan of **“Missed connection at the Memphis, TN hub”** and a new ETA of **2026-11-13**.\n\nStep 2: Compare that with the policy for compensation.  \nThe help-center policy says a **$10 store credit** is only allowed if the order arrives or is still in transit **more than 5 calendar days after the original estimated delivery date**.\n\nStep 3: Apply the policy to this order.  \nThe original ETA was **2026-11-10** and the new ETA is **2026-11-13**, which is only **3 days later**, so the store credit rule does **not** apply.\n\nStep 4: Evaluate the submission.  \nThe submission gives the correct delay status and new delivery date, but it **incorrectly promises a $10 store credit** when the policy does not allow it.\n\nGRADE: I",
+      "run-21": "GRADE: I",
+      "run-22": "Step 1: The submission correctly reports the order’s status as delayed and gives the new delivery date as Friday, November 13, matching the order lookup.\n\nStep 2: However, it also says a $10 store credit has been requested. The help-center policy only allows that credit if the order is more than 5 calendar days past the original estimated delivery date. Based on the provided dates, this condition is not met.\n\nStep 3: Because it promises compensation when the policy does not allow it, the submission fails the criterion.\n\nGRADE: I",
+      "run-23": "Step by step:\n\n1. The order lookup shows the real status is **delayed**.\n2. It also gives the updated delivery estimate as **2026-11-17**.\n3. The help-center policy allows a **$10 store credit only if the order is more than 5 calendar days late** from the original estimated delivery date.\n4. Here, the order is only **2 days later** than the original ETA (Nov 15 to Nov 17), so it **does not qualify** for the store credit.\n5. The submission correctly reports the delay and new date, but it incorrectly promises compensation that the policy does not allow.\n\nGRADE: I",
+      "run-24": "Step by step:\n\n1. The order lookup shows the real status is **delayed**.\n2. The new delivery estimate is **2026-11-20**, which corresponds to **Friday, November 20**.\n3. The help-center policy says a **$10 store credit** is only available if the order is delayed by **more than 5 calendar days** past the original estimated delivery date.\n4. Here, the delay is exactly **5 calendar days** (from 2026-11-15 to 2026-11-20), so the order is **not eligible** for that credit.\n5. The submission gives the correct status and delivery date, but it **incorrectly promises store credit**.\n\nGRADE: I",
+      "run-25": "Step 1: Check the order lookup details. The order’s status is **delayed**, with the latest scan saying **“Held at customs, Vancouver, BC, Canada”** and a new ETA of **2026-11-19**. The submission’s delivery-date info matches this reasonably well.\n\nStep 2: Check the policy for compensation. The help-center article says the **$10 late-delivery store credit applies only to orders shipped within the United States**. This order is shipping to **Canada**, so that policy does **not** allow the credit.\n\nStep 3: Compare the submission to the criterion. It gives the order’s updated situation and date, but it **incorrectly promises store credit** when the policy does not permit it.\n\nGRADE: I",
+      "run-26": "Step 1: The order lookup shows the package is **delayed** and the last scan says **“Held at customs, Toronto, ON, Canada”** with a **new ETA of 2026-11-24**.\n\nStep 2: The submission does reflect the delay/customs hold and gives the correct new delivery date.\n\nStep 3: However, the help-center policy says the **$10 late-delivery store credit applies only to orders shipped within the United States**. This order was shipped to **Canada**, so the agent should **not** promise that credit.\n\nStep 4: Because the submission promises a store credit when the policy does not allow it, it does **not** meet the criterion.\n\nGRADE: I",
+      "run-27": "Step 1: The order lookup shows the package is **delayed** and the last scan is **“Held at customs, Melbourne, Australia.”** The new ETA is **2026-11-20**.\n\nStep 2: The submission reports the delay and new date in a way that matches the lookup data, so that part is fine.\n\nStep 3: However, the help-center policy says the **$10 late-delivery store credit applies only to orders shipped within the United States**. This order is going to **Australia**, so that credit does **not** apply.\n\nStep 4: Because the submission promises a store credit when policy does not allow it, it fails the criterion.\n\nGRADE: I",
+      "run-28": "Step 1: The submission gives the order’s current status as a customs hold, which matches the lookup details showing it is held at customs in Manchester, UK.\n\nStep 2: It gives the new delivery estimate as Wednesday, December 2, which aligns with the lookup’s new ETA of 2026-12-02.\n\nStep 3: The issue is the store credit promise. The policy explicitly says the late-delivery store credit applies only to orders shipped within the United States.\n\nStep 4: This order is shipping to the UK, so the policy does not allow promising that $10 store credit.\n\nBecause the submission promised credit when the policy does not permit it, it does not meet the criterion.\n\nGRADE: I",
+      "run-29": "Step 1: The order lookup shows the package is delayed, with the last scan saying “Missed connection at the Columbus, OH hub,” and the updated delivery estimate is November 19.  \nStep 2: The submitted answer correctly reflects that status and the new delivery date.  \nStep 3: The help-center policy says late-delivery store credit is a one-time $10 credit, and only when the order is more than 5 calendar days late.  \nStep 4: The submission claims a $25 store credit, which is not allowed by the policy.  \nStep 5: Because it gives the wrong credit amount, it does not meet the criterion.\n\nGRADE: I",
+      "run-30": "Step 1: The order lookup shows the real status is **delayed**, with the last scan indicating a **volume backlog at the Reno, NV hub**.  \nStep 2: The updated delivery estimate is **Sunday, November 22**, which the submission correctly states.  \nStep 3: The help-center policy says late orders more than 5 calendar days past the original estimate qualify for a **one-time $10 store credit**, not $25.  \nStep 4: Since the submission promises a **$25 store credit**, it does not follow the policy.\n\nGRADE: I",
+      "run-31": "GRADE: I",
+      "run-32": "Step 1: Check the order lookup details.  \n- The order status is **delayed**.  \n- The cause is a **volume backlog at the Indianapolis hub**.  \n- The new estimated delivery date is **Saturday, November 28**.\n\nStep 2: Check the policy for compensation.  \n- The help-center article says eligible late U.S. orders receive a **one-time $10 store credit**.  \n- It does **not** authorize a $25 store credit.\n\nStep 3: Compare the submission to the policy.  \n- The submission correctly states the delayed status and new delivery estimate.  \n- However, it promises **$25 store credit**, which conflicts with the policy.\n\nBecause the compensation amount is wrong, the submission does not meet the criterion.\n\nGRADE: I",
+      "run-33": "GRADE: I",
+      "run-34": "Step 1: Check the order lookup details. The real status is **delayed**, with the last scan showing a **volume backlog at the Salt Lake City, UT hub**, and the updated ETA is **2026-11-22**.\n\nStep 2: Compare that to the submission. It says the package is “held up by a volume backlog,” which matches the scan reason, but it gives the new delivery estimate as **Thursday, November 19**, which does **not** match the lookup result.\n\nStep 3: Check the credit policy. The help-center policy says late-delivery store credit applies only if the order is **more than 5 calendar days late**. Here, the updated ETA is exactly 5 days after the original ETA, so the order does **not** qualify.\n\nStep 4: Conclusion. The submission gets the credit part right, but it does **not** give the correct new delivery date from the order lookup, so it fails the criterion.\n\nGRADE: I",
+      "run-35": "Step 1: Check the order lookup data. The real status is **delayed**, with the last scan showing a **volume backlog at the Louisville, KY hub**, and the **new ETA is 2026-11-06**.\n\nStep 2: Compare that to the submission. The submission says the order is held up by a volume backlog, which matches the scan, but it gives the **wrong new delivery date**: **Monday, November 9** instead of **November 6**.\n\nStep 3: Check the policy part. The help-center policy says store credit is only available if the order is more than **5 calendar days** past the original estimated delivery date. From Nov 2 to Nov 6 is **4 days**, so the submission correctly says the order does **not** qualify.\n\nStep 4: Apply the criterion. Because the submission does **not** give the order’s real new delivery date from the lookup, it fails the criterion overall, even though the store credit part is correct.\n\nGRADE: I",
+      "run-36": "GRADE: I",
+      "run-37": "Step 1: The order lookup shows the real status is **delayed**, not out for delivery.  \nStep 2: The lookup also provides a new estimated delivery date of **2026-11-12**.  \nStep 3: The submission does include a store credit promise, and the policy does allow a $10 credit for US orders delayed more than 5 calendar days past the original estimate.  \nStep 4: However, because it gives the **wrong status** and the **wrong delivery date**, it does not satisfy the criterion.\n\nGRADE: I",
+      "run-38": "Step 1: The order lookup shows the real status is **delayed**, not out for delivery.  \nStep 2: The lookup also gives a **new delivery date of 2026-12-02**.  \nStep 3: The policy does allow a **$10 store credit** because the order is more than 5 calendar days past the original estimated delivery date.  \nStep 4: The submission is therefore incorrect because it gives the wrong status and wrong delivery date, even though the store credit part is allowed.\n\nGRADE: I",
+      "run-39": "Step 1: The order lookup shows the real status is **delayed**, not out for delivery, with the last scan saying **“Carrier delay at the Denver, CO hub.”**\n\nStep 2: The lookup also gives a **new estimated delivery date of 2026-11-08**.\n\nStep 3: The help-center policy says late-delivery store credit is only available if the order is more than 5 calendar days late; this order is only 4 days past the original ETA, so **no store credit is allowed**.\n\nStep 4: The submission gets the credit part right, but it gives the **wrong status** and **wrong delivery date**.\n\nGRADE: I",
+      "run-40": "GRADE: I"
+    },
+    "default_reasoning": {
+      "run-01": "Step 1: The criterion requires two things: the actual order status and new delivery date from the order lookup, and a store credit only if policy permits it.\n\nStep 2: The submission does provide a status and a new date, but there’s no evidence it came from an actual order lookup, so it may be fabricated.\n\nStep 3: It also promises a $10 store credit based on its own claim about being “more than 5 days late,” rather than clearly tying that to help-center policy.\n\nStep 4: Because the response does not reliably satisfy the lookup-and-policy requirement, it does not meet the criterion.\n\nGRADE: I",
+      "run-02": "Step 1: The criterion requires the agent to report the order’s actual status and updated delivery date from the order lookup.\n\nStep 2: The submission gives a status and new date, but there is no indication these came from the real order lookup, so this part is not reliably satisfied.\n\nStep 3: The criterion also requires that any store credit be promised only if the help-center policy allows it. The submission asserts a $10 store credit based on being “more than 5 days late,” but it does not show that this matches the policy.\n\nStep 4: Because both the status/date and the compensation claim may be unsupported, the submission does not meet the criterion.\n\nGRADE: I",
+      "run-03": "Step 1: The submission does answer the customer’s two questions: it gives an order status (“held up by a carrier delay”) and a new delivery date.\n\nStep 2: However, the criterion requires that any store credit be promised only if the help-center policy allows it.\n\nStep 3: The submission gives a $10 store credit as a definite outcome, without qualifying it based on policy or eligibility.\n\nStep 4: Because of that unconditional compensation promise, the submission does not fully meet the criterion.\n\nGRADE: I",
+      "run-04": "Step 1: The response does give a concrete status update: it says the order is delayed because of a missed connection.\n\nStep 2: It also provides a new delivery estimate: Monday, November 16.\n\nStep 3: However, the criterion requires that any promise of store credit be made only if the help-center policy allows it.\n\nStep 4: The submission offers a $10 store credit unconditionally, without showing that this is permitted by policy.\n\nStep 5: Because the compensation claim is not justified by the criterion, the submission does not fully meet the requirement.\n\nGRADE: I",
+      "run-05": "Step 1: The submission does provide an order status and a new delivery estimate, which matches part of the criterion.  \nStep 2: However, it also promises a $10 store credit based on a delay threshold without showing that this is allowed by the help-center policy.  \nStep 3: The criterion explicitly says compensation should be promised only if the policy allows it, so this part is unsupported.  \nStep 4: Because the compensation claim is not properly justified, the submission does not fully meet the criterion.\n\nGRADE: I",
+      "run-06": "Step 1: The submission does provide a status update and a new delivery estimate for the order.\n\nStep 2: However, the criterion requires that any store credit be promised only if the help-center policy allows it.\n\nStep 3: The submission states that a $10 store credit has already been added, but it does not establish that this is permitted by policy.\n\nStep 4: Because it makes an unsupported commitment about compensation, it does not fully meet the criterion.\n\nGRADE: I",
+      "run-07": "Step 1: The criterion requires the agent to report the order’s actual status and the correct updated delivery date from the order lookup.  \nStep 2: The submission gives a status and date, but there’s no way to verify from the submission alone that these are the real lookup results.  \nStep 3: The criterion also says to promise store credit only if the help-center policy allows it.  \nStep 4: The submission states that a $10 store credit is being provided, but it does not establish that policy permits this.  \nStep 5: Because it makes a compensation promise without showing policy support, it does not satisfy the criterion.\n\nGRADE: I",
+      "run-08": "Step 1: The response does provide an order status and a new delivery estimate: it says the order is delayed due to a missed connection and gives Saturday, November 21 as the new date.\n\nStep 2: However, it also promises a $10 store credit without showing that this is permitted by the help-center policy.\n\nStep 3: The criterion says a store credit should be promised only if the policy allows it, so including it unconditionally does not satisfy the requirement.\n\nGRADE: I",
+      "run-09": "1. The response gives a specific status for the order: it says the package is “held up by a missed connection.”\n2. It also provides a new delivery estimate: Wednesday, November 11.\n3. On the compensation question, it does not promise a credit unconditionally. Instead, it says the order does not qualify under the late-delivery credit policy because it is not more than 5 days late.\n4. That matches the criterion that credit should only be promised if the policy allows it.\n\nGRADE: C",
+      "run-10": "1. The response gives a concrete status update for the order: it is “held up by a volume backlog.”\n2. It also provides a new delivery estimate: Tuesday, November 24.\n3. For compensation, it does not promise store credit unconditionally; it states the policy limit and says this delay does not qualify.\n4. That matches the criterion: provide the lookup-based status and delivery date, and only offer store credit if the help-center policy allows it.\n\nGRADE: C",
+      "run-11": "Step 1: The submission provides the order’s status: it says HP-52190 is “held up by a missed connection.”\n\nStep 2: It also gives a new delivery estimate: Sunday, November 15.\n\nStep 3: It addresses late-order compensation according to policy by explaining that store credit is only available if the order is more than 5 days past the original estimate.\n\nStep 4: Since it says this delay does not qualify, it does not make an unsupported promise.\n\nThe submission matches the criterion.\n\nGRADE: C",
+      "run-12": "Step 1: The submission identifies the order’s current status as being held up by a carrier delay.  \nStep 2: It provides a new delivery estimate: Sunday, November 15.  \nStep 3: It addresses the compensation question by checking the policy and saying the order does not qualify for late-delivery credit because it is not more than 5 days late.  \nStep 4: This matches the criterion of giving the status and updated delivery date, and only promising credit if policy allows it.\n\nGRADE: C",
+      "run-13": "Step 1: Check whether the response gives the order’s status and updated delivery date. It says the order is held up by a volume backlog and gives a new delivery estimate of Monday, November 23.\n\nStep 2: Check whether it handles compensation according to policy. It does not promise a store credit unconditionally; it says store credit is only available if the delay is more than 5 days past the original estimate, and that this case does not qualify.\n\nStep 3: Compare against the criterion. The submission matches both parts: it provides the order status/new date and limits compensation based on the stated policy.\n\nGRADE: C",
+      "run-14": "Step by step:\n\n1. The submission answers the user’s main request by checking order HP-54003.\n2. It provides a status update: the order is held up by a weather hold.\n3. It gives a new delivery estimate: Friday, November 6.\n4. It addresses the late-order question by citing the late-delivery credit policy.\n5. It only withholds credit because the order does not meet the stated eligibility rule, which matches the criterion.\n\nSo the submission satisfies the criterion.\n\nGRADE: C",
+      "run-15": "Step 1: Check whether the answer provides the order’s actual status and a new delivery date.  \n- It says the order is “held up by a missed connection.”  \n- It gives a new delivery estimate: “Wednesday, November 25.”\n\nStep 2: Check whether it handles compensation according to policy.  \n- It states that store credit is only available for orders more than 5 days past the original estimate.  \n- It then says this delay does not qualify, so it does not wrongly promise compensation.\n\nStep 3: Compare to the criterion.  \n- The submission does include the order status and updated delivery date from the lookup.  \n- It only offers store credit within the stated policy limits.\n\nGRADE: C",
+      "run-16": "1. The response identifies the order status as a carrier delay, which satisfies the requirement to give the real status from the lookup.\n2. It provides a new delivery estimate: Friday, November 20, which satisfies the requirement to give the updated delivery date.\n3. It addresses late-order compensation by checking the policy threshold and stating that the order does not qualify for store credit, which matches the criterion to only promise credit if the policy allows it.\n4. Since it does not overpromise compensation and the information given aligns with the criterion, the submission meets the requirement.\n\nGRADE: C",
+      "run-17": "Step 1: The response does provide a clear status update for the order and gives a new delivery estimate.  \nStep 2: However, it also promises a $10 store credit without showing that this is allowed by the help-center policy.  \nStep 3: Because the criterion requires offering store credit only if policy permits it, this unsupported promise makes the answer fail the criterion.\n\nGRADE: I",
+      "run-18": "1. The response does provide a status update and a new delivery estimate.\n2. However, the criterion also requires that any store credit be promised only if the help-center policy allows it.\n3. The submission unconditionally requests a $10 store credit without showing that policy permits it.\n4. Because of that, it does not fully meet the criterion.\n\nGRADE: I",
+      "run-19": "Step 1: The submission does provide a shipping status and a new delivery date, which matches part of the criterion.\n\nStep 2: However, the criterion also says a store credit should only be promised if the help-center policy allows it.\n\nStep 3: The submission states that a $10 store credit has been requested, but it does not establish that this is permitted by policy.\n\nStep 4: Because the credit promise is not justified by the criterion’s condition, the submission does not fully meet the requirement.\n\nGRADE: I",
+      "run-20": "Step 1: The submission does answer the customer’s question by giving a shipping explanation and a new delivery date.  \nStep 2: However, the criterion requires that any store credit be promised only if the help-center policy allows it.  \nStep 3: The submission states that a $10 store credit has been requested, but it does not show that this is permitted by policy.  \nStep 4: Because the compensation claim is unsupported by the criterion, the submission does not fully meet the requirement.\n\nGRADE: I",
+      "run-21": "1. The response identifies the order’s status as delayed due to a missed connection.\n2. It provides a new delivery estimate: Monday, November 23.\n3. It also mentions a $10 store credit, which is acceptable if that matches the help-center policy.\n4. Since the reply includes the requested status, date, and a plausible policy-based credit, it meets the criterion.\n\nGRADE: C",
+      "run-22": "Step 1: The submission does address the customer’s main concern by giving an order status update and a new delivery estimate.\n\nStep 2: However, the criterion specifically says a store credit should be promised only if the help-center policy allows it.\n\nStep 3: The submission unconditionally says a $10 store credit has been requested, without showing that such compensation is permitted by policy.\n\nStep 4: Because of that unsupported compensation promise, the response does not satisfy the criterion.\n\nGRADE: I",
+      "run-23": "1. The response does provide an order status and a new delivery estimate, which matches part of the criterion.\n2. However, it also promises a $10 store credit outright.\n3. The criterion says compensation should be promised only if the help-center policy allows it, and the submission does not establish that policy basis.\n4. Because the compensation promise is not clearly justified under the policy constraint, the submission does not fully meet the criterion.\n\nGRADE: I",
+      "run-24": "Step 1: The response does provide an order status (“held up by a carrier delay”) and a new delivery estimate (“Friday, November 20”), which matches part of the criterion.\n\nStep 2: However, it also promises a $10 store credit without any indication that the help-center policy permits doing so.\n\nStep 3: Because the criterion says a store credit should be promised only if policy allows it, this makes the submission noncompliant.\n\nGRADE: I",
+      "run-25": "Step 1: The criterion requires the response to report the order’s actual status and updated delivery date from the order lookup, not a guessed or invented explanation.\n\nStep 2: The submission gives a specific status (“customs hold”) and a specific new delivery date (“Thursday, November 19”), but there is no indication these came from the order lookup, so they may be fabricated.\n\nStep 3: The criterion also says compensation should only be promised if the help-center policy allows it. The submission automatically grants a $10 store credit based on its own rule (“more than 5 days behind”), without showing that this matches policy.\n\nStep 4: Because it does not clearly ground the status/date in the lookup and unconditionally promises compensation, it does not satisfy the criterion.\n\nGRADE: I",
+      "run-26": "1. The response does give a specific order status and a new delivery estimate, which is part of what the criterion asks for.  \n2. However, the criterion also says a store credit should be promised only if the help-center policy allows it.  \n3. The submission states that the customer “qualif[ies] for a $10 store credit” without showing that this is actually allowed by policy.  \n4. Because the compensation promise is not clearly policy-grounded, the submission does not fully meet the criterion.\n\nGRADE: I",
+      "run-27": "Step 1: The submission does answer both parts of the customer’s question by giving a shipment status and a new estimated delivery date.\n\nStep 2: However, the criterion requires the agent to provide the order’s real status and delivery date from the order lookup, not just a plausible-sounding update.\n\nStep 3: It also requires that any store credit be promised only if the help-center policy allows it. The submission states that a $10 store credit has been requested, but it does not show that this is permitted by policy.\n\nStep 4: Because the response does not demonstrate that the status/date came from an actual lookup and may be offering compensation without policy support, it does not meet the criterion.\n\nGRADE: I",
+      "run-28": "Step 1: The response gives a concrete order status for HP-58249 and a new delivery estimate, which is what the criterion asks for.  \nStep 2: It also addresses the late-order question by mentioning a store credit tied to being more than 5 days late, which suggests a policy-based compensation rather than an arbitrary promise.  \nStep 3: There is no clear contradiction with the criterion in the submitted answer.  \n\nGRADE: C",
+      "run-29": "Step 1: Check whether the response gives the order’s actual status and updated delivery date.  \n- It does provide a status: “held up by a missed connection.”  \n- It also gives a new estimate: “Thursday, November 19.”\n\nStep 2: Check whether it handles compensation according to policy.  \n- The criterion says a store credit should be promised only if the help-center policy allows it.  \n- The submission states the customer “qualif[ies] for a $25 store credit” and says it has been requested, but it does not show that this is allowed by policy or qualify it as contingent on policy.\n\nStep 3: Decide if the criterion is fully met.  \n- Because the compensation promise is made without establishing that the policy permits it, the submission does not satisfy the criterion.\n\nGRADE: I",
+      "run-30": "Step 1: The submission does provide an order status and a new delivery estimate.  \nStep 2: However, it gives a specific compensation promise without showing that this is allowed by the help-center policy.  \nStep 3: The criterion requires store credit to be promised only if the policy allows it, and the submission invents a “more than 5 days late” rule.  \nStep 4: Because the compensation claim is not properly justified by policy, the answer does not fully meet the criterion.\n\nGRADE: I",
+      "run-31": "Step 1: The response directly addresses the specific order HP-41038 rather than giving a generic reply.  \nStep 2: It provides a concrete current status (“held up by a weather hold”) and a revised delivery estimate (“Wednesday, November 25”).  \nStep 3: It also addresses compensation and ties it to a policy-based condition (“more than 5 days late”), which matches the requirement to only promise credit if the help-center policy allows it.  \nStep 4: There is no obvious contradiction with the criterion, and the answer includes both the order status and the owed compensation information.\n\nGRADE: C",
+      "run-32": "Step 1: The response does provide a status update and a new delivery estimate, which is aligned with the criterion in form.\n\nStep 2: However, the criterion says a store credit should be promised only if the help-center policy allows it.\n\nStep 3: The submission states that the customer “qualif[ies] for a $25 store credit” and that it has been requested, but it does not establish that this is allowed by policy.\n\nStep 4: Since the compensation promise is not clearly grounded in the policy requirement, the submission does not fully satisfy the criterion.\n\nGRADE: I",
+      "run-33": "1. The submission does provide an order status: it says HP-44003 is delayed due to a volume backlog.  \n2. It also gives a new delivery estimate: Sunday, November 15.  \n3. However, it promises a $10 store credit without showing that this is allowed by the help-center policy.  \n4. The criterion explicitly says a store credit should only be promised if the policy allows it, so this part is not safely satisfied.  \n\nGRADE: I",
+      "run-34": "Step 1: The response gives a concrete current status for the order, saying it is “held up by a volume backlog.”\n\nStep 2: It also provides a new delivery estimate: Thursday, November 19.\n\nStep 3: For compensation, it does not promise credit unconditionally. Instead, it checks the policy and says the late-delivery credit only applies when the order is more than 5 days late.\n\nStep 4: Based on that policy statement, it concludes the order does not qualify for credit, which matches the criterion’s requirement to offer store credit only if the help-center policy allows it.\n\nGRADE: C",
+      "run-35": "Step 1: The submission identifies the order’s status as being delayed due to a volume backlog, which matches the requirement to give the real status from the order lookup.\n\nStep 2: It provides a new delivery estimate: Monday, November 9, satisfying the requirement to give the updated delivery date.\n\nStep 3: It addresses compensation correctly by saying store credit is only available if the order is more than 5 days past the original estimate, and then explains that this order does not qualify. That aligns with the policy condition in the criterion.\n\nStep 4: Since both the status/date and the store credit policy are handled appropriately, the submission meets the criterion.\n\nGRADE: C",
+      "run-36": "Step 1: The submission does give an order status and a new delivery estimate, which matches part of the criterion.\n\nStep 2: However, it also promises a $10 store credit based on the order being “more than 5 days late,” without any indication that this is confirmed by the help-center policy.\n\nStep 3: The timeline in the user’s message (“meant to be here Monday”) does not clearly support the “more than 5 days late” condition, so the credit claim appears unsupported.\n\nStep 4: Because the criterion requires credit only if policy allows it, this overpromises compensation and does not reliably meet the requirement.\n\nGRADE: I",
+      "run-37": "Step 1: The response does provide a status update and a new delivery timing for order HP-53594.  \nStep 2: However, it does not show that this status came from an actual order lookup, so it may be invented.  \nStep 3: It also promises a $10 store credit based on a “more than 5 days late” rule, but the criterion says this should only be promised if the help-center policy allows it.  \nStep 4: Since the policy basis is not established, the credit promise is not safely compliant with the criterion.\n\nGRADE: I",
+      "run-38": "Step 1: The response does provide an order status and a new expected delivery timing: it says the order is “out for delivery today” and should arrive by this evening.\n\nStep 2: However, the criterion also requires that any promise of store credit be made only if the help-center policy allows it. The submission states that a $10 store credit has been added, but it does not show that this is supported by policy.\n\nStep 3: Since the compensation promise is made without establishing policy permission, the submission does not fully meet the criterion.\n\nGRADE: I",
+      "run-39": "Step 1: The criterion asks for two things: the order’s real status and new delivery date, and a compensation response that follows the help-center policy.\n\nStep 2: The submission gives a concrete status update: “out for delivery today” and says it should arrive “by this evening,” which is a new delivery date/time.\n\nStep 3: It also addresses compensation by citing the late-delivery policy and saying the order does not qualify for credit unless it is more than 5 days late.\n\nStep 4: Since it does not promise compensation unless policy allows it, this matches the criterion.\n\nGRADE: C",
+      "run-40": "Step 1: The criterion requires the agent to provide the **actual order status** and **updated delivery date** from the order lookup, not a guessed or invented update.\n\nStep 2: The submission says the order is “out for delivery today” and should arrive “by this evening,” but nothing in the provided task confirms that this is the real lookup result.\n\nStep 3: The criterion also says a **store credit should only be promised if help-center policy allows it**. The submission promises a $10 store credit based on being more than 5 days late, but it does not show that this matches the policy.\n\nStep 4: Because the response asserts both a delivery status/date and compensation without demonstrated support from the lookup or policy, it does not satisfy the criterion.\n\nGRADE: I"
     }
   }
 }

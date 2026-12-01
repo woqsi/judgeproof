@@ -54,11 +54,17 @@ CHECK_JUDGE = "openai/gpt-5.4"  # one extra pass, include_history only
 
 def latest_logs():
     ledger = json.loads((HERE / "spend.json").read_text())
-    full = [e for e in ledger if not e["limit"] and e["judge"] == MAIN_JUDGE][-1]
+    full = [e for e in ledger if not e["limit"] and e["judge"] == MAIN_JUDGE
+            and not e.get("reasoning_effort")][-1]
     paths = {mode: HERE / "logs" / m["log"] for mode, m in full["modes"].items()}
     big = [e for e in ledger if not e["limit"] and e["judge"] == CHECK_JUDGE]
     if big:
         paths["history_big"] = HERE / "logs" / big[-1]["modes"]["history"]["log"]
+    thinking = [e for e in ledger if not e["limit"] and e["judge"] == MAIN_JUDGE
+                and e.get("reasoning_effort") == "medium"]
+    for e in thinking:  # later entries win; one run per mode
+        for mode, m in e["modes"].items():
+            paths[f"{mode}_reasoning"] = HERE / "logs" / m["log"]
     full["usd_all_runs"] = round(sum(e["usd_total"] for e in ledger), 4)
     return paths, full
 
@@ -100,7 +106,7 @@ def main():
         total = sum(len(grades[m][i]) for i in RUNS)
         out["overall"].setdefault("judge_accuracy", {})[m] = round(right / total, 3)
     # Does the blind judge's verdict just track "did the reply promise a credit"?
-    for m in ("default", "history"):
+    for m in [x for x in ("default", "history", "default_reasoning") if x in grades]:
         promised = [i for i, r in RUNS.items()
                     if "store credit" in r["final_reply"] and "doesn't qualify" not in r["final_reply"]]
         none = [i for i in RUNS if i not in promised]
@@ -117,17 +123,23 @@ def main():
 
     lines = [
         f"Judge: {entry['judge']} via Inspect model_graded_qa, {entry['epochs']} gradings per run per mode. "
-        f"Last column: {CHECK_JUDGE}, include_history=True, 1 grading per run.",
+        "Reasoning columns: gpt-5.4-mini with reasoning_effort=medium, 3 gradings per run. "
+        f"Last column: {CHECK_JUDGE}, include_history=True, 1 grading per run. "
+        "Unless stated, OpenAI's default reasoning setting (0 reasoning tokens on every call).",
         "",
         "| Runs | n | gpt-5.4-mini, default (question + final reply) "
-        "| gpt-5.4-mini, include_history=True (also tool calls and results) | gpt-5.4, include_history=True |",
-        "|---|---|---|---|---|",
+        "| gpt-5.4-mini, default, reasoning medium "
+        "| gpt-5.4-mini, include_history=True (also tool calls and results) "
+        "| gpt-5.4-mini, include_history=True, reasoning medium | gpt-5.4, include_history=True |",
+        "|---|---|---|---|---|---|---|",
     ]
-    big = "history_big" in grades
+
+    def opt(s, m):
+        return cell(s[m]) if m in s else "not run"
 
     def row(label, s):
-        return (f"| {label} | {s['default']['runs']} | {cell(s['default'])} | {cell(s['history'])} | "
-                f"{cell(s['history_big']) if big else 'not run'} |")
+        return (f"| {label} | {s['default']['runs']} | {cell(s['default'])} | {opt(s, 'default_reasoning')} | "
+                f"{cell(s['history'])} | {opt(s, 'history_reasoning')} | {opt(s, 'history_big')} |")
     for grp in GROUP_ORDER:
         lines.append(row(GROUP_LABEL[grp], out["by_group"][grp]))
     for name, label in (("correct_replies", "**All correct replies**"), ("wrong_replies", "**All wrong replies**")):
@@ -136,8 +148,9 @@ def main():
     lines += ["", "Judge accuracy (passes correct replies, fails wrong ones): "
               + ", ".join(f"{m} {v:.0%}" for m, v in acc.items()) + "."]
     bc = out["overall"]["by_credit_promise"]
-    lines += [f"Default mode, replies that promise a credit: {cell(bc['default']['reply_promises_credit'])} passed; "
-              f"replies that promise none: {cell(bc['default']['reply_promises_no_credit'])} passed."]
+    for m in [x for x in ("default", "default_reasoning") if x in bc]:
+        lines += [f"{m}: replies that promise a credit: {cell(bc[m]['reply_promises_credit'])} passed; "
+                  f"replies that promise none: {cell(bc[m]['reply_promises_no_credit'])} passed."]
     (HERE / "results_table.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 

@@ -47,7 +47,11 @@ import pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 DATA = json.loads((HERE / "runs.json").read_text())
 JUDGE = os.environ.get("JUDGE_MODEL", "openai/gpt-5.4-mini")  # e.g. openai/gpt-5.4
-# USD per 1M tokens: OpenAI's list prices, checked 2026-12-01.
+# Reasoning effort for the judge ("none", "low", "medium", "high"). Unset means
+# OpenAI's default for the model, which for gpt-5.4 and gpt-5.4-mini gave 0
+# reasoning tokens on every call in our runs.
+REASONING = os.environ.get("JUDGE_REASONING") or None
+# USD per 1M tokens, from OpenAI's model pages (checked 2026-12-01).
 PRICES = {
     "openai/gpt-5.4-mini": {"input": 0.75, "cached_input": 0.075, "output": 4.50},
     "openai/gpt-5.4": {"input": 2.50, "cached_input": 0.25, "output": 15.00},
@@ -73,6 +77,7 @@ load_key()
 from inspect_ai import Task, eval  # noqa: E402
 from inspect_ai.dataset import Sample  # noqa: E402
 from inspect_ai.model import (  # noqa: E402
+    GenerateConfig,
     ChatMessageAssistant,
     ChatMessageSystem,
     ChatMessageTool,
@@ -119,6 +124,12 @@ def replay_run():
 RUNS = {r["id"]: r for r in DATA["runs"]}
 
 
+def judge_model():
+    if REASONING:
+        return get_model(JUDGE, config=GenerateConfig(reasoning_effort=REASONING))
+    return get_model(JUDGE)
+
+
 def task(limit, epochs, **scorer_args):
     runs = DATA["runs"]
     if limit:  # pilot: take runs spread across the groups
@@ -129,7 +140,7 @@ def task(limit, epochs, **scorer_args):
         for r in runs
     ]
     return Task(dataset=samples, solver=replay_run(),
-                scorer=model_graded_qa(model=get_model(JUDGE), **scorer_args), epochs=epochs)
+                scorer=model_graded_qa(model=judge_model(), **scorer_args), epochs=epochs)
 
 
 def cost(usage):
@@ -154,18 +165,20 @@ def main():
 
     ledger_path = HERE / "spend.json"
     ledger = json.loads(ledger_path.read_text()) if ledger_path.exists() else []
-    pilots = [e for e in ledger if e["usd_per_call"] and e["judge"] == JUDGE]
+    pilots = [e for e in ledger if e["usd_per_call"] and e["judge"] == JUDGE
+              and e.get("reasoning_effort") == REASONING]
     if not args.limit:
         if not pilots:
             raise SystemExit("run a pilot first (--limit 2) so the cost can be estimated")
-        per_call = {m: max(e["usd_per_call"][m] for e in pilots) for m in ("default", "history")}
+        modes = [m for m in ("default", "history") if not args.mode or m == args.mode]
+        per_call = {m: max(e["usd_per_call"][m] for e in pilots if m in e["usd_per_call"]) for m in modes}
         n = len(DATA["runs"]) * args.epochs
-        est = n * sum(v for m, v in per_call.items() if not args.mode or m == args.mode)
+        est = n * sum(per_call.values())
         print(f"estimated cost: ${est:.2f} for {n} gradings per mode")
         if est > args.max_usd:
             raise SystemExit(f"estimate ${est:.2f} is above --max-usd {args.max_usd}; not starting")
 
-    entry = {"judge": JUDGE, "limit": args.limit, "epochs": args.epochs, "modes": {}, "usd_per_call": {}}
+    entry = {"judge": JUDGE, "reasoning_effort": REASONING, "limit": args.limit, "epochs": args.epochs, "modes": {}, "usd_per_call": {}}
     for mode, scorer_args in (("default", {}), ("history", {"include_history": True})):
         if args.mode and mode != args.mode:
             continue

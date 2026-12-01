@@ -25,7 +25,7 @@ What we found when we tested this ourselves (full write-ups in [`examples/`](htt
 
 - **High agreement can hide a judge that misses what matters.** On 984 MT-Bench items, GPT-4 agreed with expert raters 87.4% of the time. When the question became "did the weaker model win?", a judge that *always* said "no" scored 85.0%. GPT-4 caught only 29% of the upsets the experts saw. Kappa and per-label recall show this; raw agreement doesn't. ([examples/mt-bench](https://github.com/woqsi/judgeproof/tree/main/examples/mt-bench/))
 - **Your judge may never see the tool calls.** We sent one agent run through five popular eval tools' agent-judging features. In three of eleven routes, the judge was asked whether the agent's promise matched the policy it looked up, without ever being shown that policy. ([examples/five-tools](https://github.com/woqsi/judgeproof/tree/main/examples/five-tools/))
-- **And it changes the grade.** We had a real OpenAI judge grade 40 support-bot runs through Inspect, with and without the tool calls. Without them, it failed every correct reply that promised a credit, because it couldn't check the policy. With them, the small judge still passed about a third of the wrong credit promises; a larger judge got all 40 right. ([examples/real-judge](https://github.com/woqsi/judgeproof/tree/main/examples/real-judge/))
+- **And it changes the grade.** We had a real OpenAI judge grade 40 support-bot runs through Inspect, with and without the tool calls. Without them, it failed every correct reply that promised a credit, because it couldn't check the policy, and turning reasoning on made it pass more wrong replies (23 of 72, up from 10). With the tool calls but reasoning off, the small judge still passed about a third of wrong credit offers; with reasoning on it passed none. ([examples/real-judge](https://github.com/woqsi/judgeproof/tree/main/examples/real-judge/))
 
 ## Quick start
 
@@ -175,7 +175,7 @@ A full workflow is in [`examples/ci/judgeproof.yml`](https://github.com/woqsi/ju
 |---|---|
 | [`examples/mt-bench`](https://github.com/woqsi/judgeproof/tree/main/examples/mt-bench/) | A reproduction of the MT-Bench judge-agreement study: 12 of 12 published cells reproduced, the accuracy trap, labels needed, and position bias. The data is hash-checked, and one script rebuilds every number |
 | [`examples/five-tools`](https://github.com/woqsi/judgeproof/tree/main/examples/five-tools/) | One agent run sent through DeepEval, Inspect, promptfoo, Opik and Phoenix, with the exact judge requests each tool sent. They double as ready-made fixtures for `input check` |
-| [`examples/real-judge`](https://github.com/woqsi/judgeproof/tree/main/examples/real-judge/) | The follow-up: 40 agent runs graded by a real OpenAI judge, with and without the tool calls, to see whether hiding them changes the grade |
+| [`examples/real-judge`](https://github.com/woqsi/judgeproof/tree/main/examples/real-judge/) | The follow-up: 40 agent runs graded by a real OpenAI judge, with and without the tool calls and with reasoning off and on, to see whether hiding them changes the grade |
 | [`examples/ci`](https://github.com/woqsi/judgeproof/tree/main/examples/ci/) | A GitHub Actions workflow that gates on judge checks |
 
 ## Roadmap

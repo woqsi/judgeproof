@@ -30,7 +30,7 @@ final reply and checks:
   - status: the reply doesn't say "out for delivery" while the lookup says delayed
 
 It is written for this one policy and these reply templates; the point is the
-pattern (compute what can be computed, leave judgement to the judge), not the
+pattern (compute what can be computed, leave judgment to the judge), not the
 regexes. Usage:  python -I rule_check.py   (writes rule_check_results.json)
 """
 import datetime as dt
