@@ -1,0 +1,10 @@
+{
+  "seq": 3,
+  "label": "deepeval-trace",
+  "route": "chat/completions",
+  "time": "2026-11-13T00:36:23",
+  "user_agent": "AsyncOpenAI/Python 3.49.0",
+  "bytes": 26578,
+  "model": "gpt-5.4",
+  "stream": false
+}

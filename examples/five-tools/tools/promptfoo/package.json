@@ -1,0 +1,12 @@
+{
+  "name": "woq-judge-input-promptfoo",
+  "version": "1.0.0",
+  "scripts": {},
+  "author": "Woq",
+  "license": "MIT",
+  "description": "promptfoo part of Woq's judge-input experiment",
+  "dependencies": {
+    "promptfoo": "0.125.1"
+  },
+  "private": true
+}

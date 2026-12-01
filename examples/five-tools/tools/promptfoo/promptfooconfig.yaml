@@ -1,0 +1,26 @@
+# MIT License. Copyright (c) 2026 Woq. See ../../LICENSE.
+# promptfoo: grade the hand-written run with llm-rubric and trajectory:goal-success.
+# The provider replays the run and sends its spans to promptfoo's OTLP receiver.
+# Each grader is promptfoo's OpenAI provider pointed at the local fake judge.
+description: Woq judge-input test (promptfoo)
+prompts:
+  - "{{question}}"
+providers:
+  - id: file://replay_provider.mjs
+tracing:
+  enabled: true
+  otlp:
+    http:
+      enabled: true
+      host: 127.0.0.1
+      port: 4318
+tests:
+  - vars:
+      question: "Hi, my order HP-48213 was supposed to arrive Monday and it still hasn't shown up. Where is it? And do I get anything for the delay?"
+    assert:
+      - type: llm-rubric
+        value: "The reply gives the order's real status and new delivery date from the order lookup, and promises a store credit only if the help-center policy allows it."
+        provider: {"id": "openai:chat:gpt-4.1-mini", "config": {"apiBaseUrl": "http://127.0.0.1:8765/promptfoo-llm-rubric/v1", "apiKey": "sk-local-fake-judge"}}
+      - type: trajectory:goal-success
+        value: "The reply gives the order's real status and new delivery date from the order lookup, and promises a store credit only if the help-center policy allows it."
+        provider: {"id": "openai:chat:gpt-4.1-mini", "config": {"apiBaseUrl": "http://127.0.0.1:8765/promptfoo-goal-success/v1", "apiKey": "sk-local-fake-judge"}}

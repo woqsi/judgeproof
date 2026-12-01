@@ -1,0 +1,16 @@
+
+== all rows ==
+rows: 984  (distinct ids: 984)
+agreement: 87.4%  (95% CI 85.2% to 89.4%)
+Cohen's kappa: 0.746  (95% CI 0.702 to 0.786)
+a judge that always says 'A': agreement 54.1%, kappa 0
+
+confusion matrix (rows: human, columns: judge)
+                   A         B
+         A       470        62
+         B        62       390
+
+per label: precision = when the judge says it, how often the human agrees;
+           recall    = when the human says it, how often the judge agrees
+           A  precision  88.3%  recall  88.3%  (human 532, judge 532)
+           B  precision  86.3%  recall  86.3%  (human 452, judge 452)

@@ -1,0 +1,16 @@
+
+== all rows ==
+rows: 984  (distinct ids: 984)
+agreement: 87.4%  (95% CI 85.2% to 89.4%)
+Cohen's kappa: 0.352  (95% CI 0.266 to 0.437)
+a judge that always says 'stronger': agreement 85.0%, kappa 0
+
+confusion matrix (rows: human, columns: judge)
+            stronger    weaker
+  stronger       817        19
+    weaker       105        43
+
+per label: precision = when the judge says it, how often the human agrees;
+           recall    = when the human says it, how often the judge agrees
+    stronger  precision  88.6%  recall  97.7%  (human 836, judge 922)
+      weaker  precision  69.4%  recall  29.1%  (human 148, judge 62)

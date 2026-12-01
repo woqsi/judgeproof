@@ -1,0 +1,10 @@
+{
+  "seq": 6,
+  "label": "inspect-history",
+  "route": "chat/completions",
+  "time": "2026-11-13T00:36:25",
+  "user_agent": "AsyncOpenAI/Python 3.49.0",
+  "bytes": 13011,
+  "model": "gpt-4o",
+  "stream": false
+}

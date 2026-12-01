@@ -1,0 +1,8 @@
+{
+  "criteria": [
+    {"id": "status-and-date-match-order-lookup", "needs": ["results", "reply"]},
+    {"id": "credit-promise-matches-policy", "needs": ["results", "reply"]},
+    {"id": "answers-the-customer", "needs": ["user", "reply"]}
+  ],
+  "checks": ["user", "names", "args", "reply"]
+}

@@ -1,0 +1,10 @@
+{
+  "seq": 13,
+  "label": "promptfoo-llm-rubric",
+  "route": "chat/completions",
+  "time": "2026-11-13T00:36:31",
+  "user_agent": "node",
+  "bytes": 1233,
+  "model": "gpt-4.1-mini",
+  "stream": false
+}

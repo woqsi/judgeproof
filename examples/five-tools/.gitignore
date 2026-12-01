@@ -1,0 +1,6 @@
+.venvs/
+node_modules/
+__pycache__/
+work/
+
+.install.log

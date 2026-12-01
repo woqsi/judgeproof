@@ -1,0 +1,10 @@
+{
+  "seq": 11,
+  "label": "phoenix-tool-invocation",
+  "route": "chat/completions",
+  "time": "2026-11-13T00:36:29",
+  "user_agent": "OpenAI/Python 3.49.0",
+  "bytes": 4952,
+  "model": "gpt-4o-mini",
+  "stream": false
+}

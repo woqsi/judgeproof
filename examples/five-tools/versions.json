@@ -1,0 +1,9 @@
+{
+  "python": "3.11.7",
+  "node_for_promptfoo": "v22.23.5",
+  "deepeval": {"deepeval": "4.3.4", "openai": "3.49.0"},
+  "inspect": {"inspect_ai": "0.3.289", "openai": "3.49.0"},
+  "opik": {"opik": "2.2.143", "litellm": "1.105.7", "openai": "2.54.0"},
+  "phoenix": {"arize-phoenix-evals": "3.10.0", "openai": "3.49.0"},
+  "promptfoo": {"promptfoo": "0.125.1"}
+}

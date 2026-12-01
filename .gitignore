@@ -1,0 +1,15 @@
+.venv/
+.venvs/
+__pycache__/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+captures/
+!tests/fixtures/captures/
+!examples/five-tools/captures/
+examples/mt-bench/data/
+examples/five-tools/work/
+examples/five-tools/tools/promptfoo/node_modules/
+.DS_Store

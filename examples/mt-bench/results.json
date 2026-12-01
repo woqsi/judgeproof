@@ -1,0 +1,5151 @@
+{
+  "about": {
+    "dataset": "lmsys/mt_bench_human_judgments @ f7d2896d2cc5d80f8b55c2bbc722613555233c25",
+    "questions": "lm-sys/FastChat fastchat/llm_judge/data/mt_bench/question.jsonl @ b494d0c6b4e7935f1764f8439e75da3e66beccc7",
+    "seed": 2026,
+    "bootstrap_reps": 2000,
+    "subsamples": 400,
+    "ci_method": "95% percentile bootstrap, resampling items",
+    "python": "3.11.7",
+    "packages": {
+      "numpy": "2.4.6",
+      "pandas": "3.1.1",
+      "pyarrow": "26.0.1",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "1_matching": {
+    "human_votes_total": 3355,
+    "expert_votes": 2668,
+    "expert_labelers": 58,
+    "author_votes_excluded": 687,
+    "authors": 7,
+    "duplicate_expert_votes_dropped": 0,
+    "expert_votes_used": 2668,
+    "human_votes_flipped_to_alphabetical_order": 1411,
+    "gpt4_verdicts_total": 2400,
+    "gpt4_verdicts_flipped_to_alphabetical_order": 1440,
+    "items_with_gpt4_verdict": 2400,
+    "items_with_expert_vote": 1633,
+    "items_with_expert_vote_and_gpt4": 1633,
+    "items_with_any_human_vote_incl_authors": 1814,
+    "votes_per_item": {
+      "1": 899,
+      "2": 507,
+      "3": 167,
+      "4": 50,
+      "5": 6,
+      "6": 4
+    },
+    "items_with_2plus_votes": 734,
+    "items_with_majority": 1451,
+    "items_without_majority": 182,
+    "items_by_majority_label": {
+      "A": 624,
+      "B": 537,
+      "tie": 290
+    },
+    "binary_items": 984
+  },
+  "2_gpt4_vs_human": {
+    "three_class": {
+      "vs_majority": {
+        "n_comparisons": 1451.0,
+        "n_items": 1451,
+        "agreement": {
+          "value": 0.7064,
+          "ci95": [
+            0.6836,
+            0.7285
+          ],
+          "undefined_resamples": 0
+        },
+        "kappa": {
+          "value": 0.545,
+          "ci95": [
+            0.5112,
+            0.5793
+          ],
+          "undefined_resamples": 0
+        },
+        "confusion": {
+          "rows_human": [
+            "A",
+            "tie",
+            "B"
+          ],
+          "cols_judge": [
+            "A",
+            "tie",
+            "B"
+          ],
+          "matrix": [
+            [
+              470.0,
+              92.0,
+              62.0
+            ],
+            [
+              66.0,
+              165.0,
+              59.0
+            ],
+            [
+              62.0,
+              85.0,
+              390.0
+            ]
+          ]
+        }
+      },
+      "vs_each_vote": {
+        "n_comparisons": 2668.0,
+        "n_items": 1633,
+        "agreement": {
+          "value": 0.6585,
+          "ci95": [
+            0.6368,
+            0.6785
+          ],
+          "undefined_resamples": 0
+        },
+        "kappa": {
+          "value": 0.4762,
+          "ci95": [
+            0.4441,
+            0.5058
+          ],
+          "undefined_resamples": 0
+        },
+        "confusion": {
+          "rows_human": [
+            "A",
+            "tie",
+            "B"
+          ],
+          "cols_judge": [
+            "A",
+            "tie",
+            "B"
+          ],
+          "matrix": [
+            [
+              763.0,
+              188.0,
+              139.0
+            ],
+            [
+              123.0,
+              299.0,
+              152.0
+            ],
+            [
+              126.0,
+              183.0,
+              695.0
+            ]
+          ]
+        }
+      }
+    },
+    "binary": {
+      "vs_majority": {
+        "n_comparisons": 984.0,
+        "n_items": 984,
+        "agreement": {
+          "value": 0.874,
+          "ci95": [
+            0.8537,
+            0.8943
+          ],
+          "undefined_resamples": 0
+        },
+        "kappa": {
+          "value": 0.7463,
+          "ci95": [
+            0.7052,
+            0.7867
+          ],
+          "undefined_resamples": 0
+        },
+        "confusion": {
+          "rows_human": [
+            "A",
+            "B"
+          ],
+          "cols_judge": [
+            "A",
+            "B"
+          ],
+          "matrix": [
+            [
+              470.0,
+              62.0
+            ],
+            [
+              62.0,
+              390.0
+            ]
+          ]
+        },
+        "per_class": {
+          "A": {
+            "precision": 0.8835,
+            "recall": 0.8835,
+            "human_count": 532,
+            "judge_count": 532
+          },
+          "B": {
+            "precision": 0.8628,
+            "recall": 0.8628,
+            "human_count": 452,
+            "judge_count": 452
+          }
+        }
+      },
+      "vs_each_vote": {
+        "n_comparisons": 1723.0,
+        "n_items": 1111,
+        "agreement": {
+          "value": 0.8462,
+          "ci95": [
+            0.8264,
+            0.8666
+          ],
+          "undefined_resamples": 0
+        },
+        "kappa": {
+          "value": 0.6919,
+          "ci95": [
+            0.652,
+            0.7324
+          ],
+          "undefined_resamples": 0
+        },
+        "confusion": {
+          "rows_human": [
+            "A",
+            "B"
+          ],
+          "cols_judge": [
+            "A",
+            "B"
+          ],
+          "matrix": [
+            [
+              763.0,
+              139.0
+            ],
+            [
+              126.0,
+              695.0
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "3_human_vs_human": {
+    "items_with_2plus_votes": 734,
+    "three_class": {
+      "human_vs_human": {
+        "n_comparisons": 1428.0,
+        "n_items": 734,
+        "agreement": {
+          "value": 0.6478,
+          "ci95": [
+            0.6162,
+            0.6809
+          ],
+          "undefined_resamples": 0
+        },
+        "kappa": {
+          "value": 0.4551,
+          "ci95": [
+            0.4084,
+            0.5028
+          ],
+          "undefined_resamples": 0
+        },
+        "confusion": {
+          "rows_human": [
+            "A",
+            "tie",
+            "B"
+          ],
+          "cols_judge": [
+            "A",
+            "tie",
+            "B"
+          ],
+          "matrix": [
+            [
+              410.0,
+              80.5,
+              88.5
+            ],
+            [
+              80.5,
+              149.0,
+              82.5
+            ],
+            [
+              88.5,
+              82.5,
+              366.0
+            ]
+          ]
+        }
+      },
+      "gpt4_vs_each_vote_same_items": {
+        "n_comparisons": 1769.0,
+        "n_items": 734,
+        "agreement": {
+          "value": 0.6535,
+          "ci95": [
+            0.6245,
+            0.6804
+          ],
+          "undefined_resamples": 0
+        },
+        "kappa": {
+          "value": 0.4683,
+          "ci95": [
+            0.4246,
+            0.5079
+          ],
+          "undefined_resamples": 0
+        },
+        "confusion": {
+          "rows_human": [
+            "A",
+            "tie",
+            "B"
+          ],
+          "cols_judge": [
+            "A",
+            "tie",
+            "B"
+          ],
+          "matrix": [
+            [
+              484.0,
+              129.0,
+              104.0
+            ],
+            [
+              67.0,
+              193.0,
+              110.0
+            ],
+            [
+              80.0,
+              123.0,
+              479.0
+            ]
+          ]
+        }
+      },
+      "gpt4_minus_human": {
+        "kappa_difference": {
+          "value": 0.0132,
+          "ci95": [
+            -0.0377,
+            0.0631
+          ],
+          "undefined_resamples": 0
+        },
+        "agreement_difference": {
+          "value": 0.0057,
+          "ci95": [
+            -0.0287,
+            0.0388
+          ],
+          "undefined_resamples": 0
+        }
+      }
+    },
+    "binary": {
+      "human_vs_human": {
+        "n_comparisons": 953.0,
+        "n_items": 539,
+        "agreement": {
+          "value": 0.8143,
+          "ci95": [
+            0.7819,
+            0.8466
+          ],
+          "undefined_resamples": 0
+        },
+        "kappa": {
+          "value": 0.6277,
+          "ci95": [
+            0.5602,
+            0.6919
+          ],
+          "undefined_resamples": 0
+        },
+        "confusion": {
+          "rows_human": [
+            "A",
+            "B"
+          ],
+          "cols_judge": [
+            "A",
+            "B"
+          ],
+          "matrix": [
+            [
+              410.0,
+              88.5
+            ],
+            [
+              88.5,
+              366.0
+            ]
+          ]
+        }
+      },
+      "gpt4_vs_each_vote_same_items": {
+        "n_comparisons": 1147.0,
+        "n_items": 535,
+        "agreement": {
+          "value": 0.8396,
+          "ci95": [
+            0.8136,
+            0.8659
+          ],
+          "undefined_resamples": 0
+        },
+        "kappa": {
+          "value": 0.6793,
+          "ci95": [
+            0.627,
+            0.7315
+          ],
+          "undefined_resamples": 0
+        },
+        "confusion": {
+          "rows_human": [
+            "A",
+            "B"
+          ],
+          "cols_judge": [
+            "A",
+            "B"
+          ],
+          "matrix": [
+            [
+              484.0,
+              104.0
+            ],
+            [
+              80.0,
+              479.0
+            ]
+          ]
+        }
+      },
+      "gpt4_minus_human": {
+        "kappa_difference": {
+          "value": 0.0515,
+          "ci95": [
+            -0.0067,
+            0.1104
+          ],
+          "undefined_resamples": 0
+        },
+        "agreement_difference": {
+          "value": 0.0253,
+          "ci95": [
+            -0.0035,
+            0.0539
+          ],
+          "undefined_resamples": 0
+        }
+      }
+    },
+    "paper_reproduction": {
+      "turn 1": {
+        "gpt4_vs_human": {
+          "S1": {
+            "ours": 0.6597,
+            "ours_n": 1343,
+            "paper_pct": 66,
+            "paper_n": 1343,
+            "pct_matches": true,
+            "n_matches": true
+          },
+          "S2": {
+            "ours": 0.8463,
+            "ours_n": 859,
+            "paper_pct": 85,
+            "paper_n": 859,
+            "pct_matches": true,
+            "n_matches": true
+          }
+        },
+        "human_vs_human": {
+          "S1": {
+            "ours": 0.6297,
+            "ours_n": 721,
+            "paper_pct": 63,
+            "paper_n": 721,
+            "pct_matches": true,
+            "n_matches": true
+          },
+          "S2": {
+            "ours": 0.81,
+            "ours_n": 479,
+            "paper_pct": 81,
+            "paper_n": 479,
+            "pct_matches": true,
+            "n_matches": true
+          }
+        },
+        "gpt4_vs_human_majority": {
+          "S1": {
+            "ours": 0.6703,
+            "ours_n": 821,
+            "paper_pct": 67,
+            "paper_n": 821,
+            "pct_matches": true,
+            "n_matches": true
+          },
+          "S2": {
+            "ours": 0.8471,
+            "ours_n": 546,
+            "paper_pct": 85,
+            "paper_n": 546,
+            "pct_matches": true,
+            "n_matches": true
+          }
+        }
+      },
+      "turn 2": {
+        "gpt4_vs_human": {
+          "S1": {
+            "ours": 0.6574,
+            "ours_n": 1325,
+            "paper_pct": 66,
+            "paper_n": 1325,
+            "pct_matches": true,
+            "n_matches": true
+          },
+          "S2": {
+            "ours": 0.8461,
+            "ours_n": 864,
+            "paper_pct": 85,
+            "paper_n": 864,
+            "pct_matches": true,
+            "n_matches": true
+          }
+        },
+        "human_vs_human": {
+          "S1": {
+            "ours": 0.6662,
+            "ours_n": 707,
+            "paper_pct": 67,
+            "paper_n": 707,
+            "pct_matches": true,
+            "n_matches": true
+          },
+          "S2": {
+            "ours": 0.8186,
+            "ours_n": 474,
+            "paper_pct": 82,
+            "paper_n": 474,
+            "pct_matches": true,
+            "n_matches": true
+          }
+        },
+        "gpt4_vs_human_majority": {
+          "S1": {
+            "ours": 0.6765,
+            "ours_n": 812,
+            "paper_pct": 68,
+            "paper_n": 812,
+            "pct_matches": true,
+            "n_matches": true
+          },
+          "S2": {
+            "ours": 0.8528,
+            "ours_n": 557,
+            "paper_pct": 85,
+            "paper_n": 557,
+            "pct_matches": true,
+            "n_matches": true
+          }
+        }
+      }
+    }
+  },
+  "4_accuracy_trap": {
+    "A_B_framing": {
+      "three_class": {
+        "majority_class_baseline": {
+          "agreement": 0.43,
+          "kappa": 0.0
+        },
+        "gpt4": {
+          "agreement": 0.7064,
+          "kappa": 0.545
+        }
+      },
+      "binary": {
+        "majority_class_baseline": {
+          "agreement": 0.5407,
+          "kappa": 0.0
+        },
+        "gpt4": {
+          "agreement": 0.874,
+          "kappa": 0.7463
+        }
+      }
+    },
+    "stronger_model_framing": {
+      "ranking_by_expert_win_rate": {
+        "gpt-4": 0.7409,
+        "claude-v1": 0.6528,
+        "gpt-3.5-turbo": 0.6457,
+        "vicuna-13b-v1.2": 0.4829,
+        "alpaca-13b": 0.2977,
+        "llama-13b": 0.1608
+      },
+      "three_class": {
+        "n_comparisons": 1451.0,
+        "n_items": 1451,
+        "agreement": {
+          "value": 0.7064,
+          "ci95": [
+            0.6843,
+            0.7298
+          ],
+          "undefined_resamples": 0
+        },
+        "kappa": {
+          "value": 0.3845,
+          "ci95": [
+            0.3391,
+            0.427
+          ],
+          "undefined_resamples": 0
+        },
+        "confusion": {
+          "rows_human": [
+            "S",
+            "tie",
+            "W"
+          ],
+          "cols_judge": [
+            "S",
+            "tie",
+            "W"
+          ],
+          "matrix": [
+            [
+              817.0,
+              126.0,
+              19.0
+            ],
+            [
+              102.0,
+              165.0,
+              23.0
+            ],
+            [
+              105.0,
+              51.0,
+              43.0
+            ]
+          ]
+        },
+        "majority_class_baseline": {
+          "agreement": 0.663,
+          "kappa": 0.0
+        },
+        "human_label_shares": {
+          "S": 0.663,
+          "tie": 0.1999,
+          "W": 0.1371
+        },
+        "ceiling": {
+          "human_vs_human": {
+            "n_comparisons": 1428.0,
+            "n_items": 734,
+            "agreement": {
+              "value": 0.6478,
+              "ci95": [
+                0.6149,
+                0.6809
+              ],
+              "undefined_resamples": 0
+            },
+            "kappa": {
+              "value": 0.3605,
+              "ci95": [
+                0.3057,
+                0.4151
+              ],
+              "undefined_resamples": 0
+            },
+            "confusion": {
+              "rows_human": [
+                "S",
+                "tie",
+                "W"
+              ],
+              "cols_judge": [
+                "S",
+                "tie",
+                "W"
+              ],
+              "matrix": [
+                [
+                  666.0,
+                  116.5,
+                  88.5
+                ],
+                [
+                  116.5,
+                  149.0,
+                  46.5
+                ],
+                [
+                  88.5,
+                  46.5,
+                  110.0
+                ]
+              ]
+            }
+          },
+          "gpt4_vs_each_vote_same_items": {
+            "n_comparisons": 1769.0,
+            "n_items": 734,
+            "agreement": {
+              "value": 0.6535,
+              "ci95": [
+                0.6257,
+                0.6823
+              ],
+              "undefined_resamples": 0
+            },
+            "kappa": {
+              "value": 0.3159,
+              "ci95": [
+                0.2673,
+                0.368
+              ],
+              "undefined_resamples": 0
+            },
+            "confusion": {
+              "rows_human": [
+                "S",
+                "tie",
+                "W"
+              ],
+              "cols_judge": [
+                "S",
+                "tie",
+                "W"
+              ],
+              "matrix": [
+                [
+                  898.0,
+                  187.0,
+                  32.0
+                ],
+                [
+                  155.0,
+                  193.0,
+                  22.0
+                ],
+                [
+                  152.0,
+                  65.0,
+                  65.0
+                ]
+              ]
+            }
+          },
+          "gpt4_minus_human": {
+            "kappa_difference": {
+              "value": -0.0446,
+              "ci95": [
+                -0.1068,
+                0.0151
+              ],
+              "undefined_resamples": 0
+            },
+            "agreement_difference": {
+              "value": 0.0057,
+              "ci95": [
+                -0.0297,
+                0.0382
+              ],
+              "undefined_resamples": 0
+            },
+            "recall": {
+              "label": "W",
+              "gpt4": {
+                "value": 0.2305,
+                "ci95": [
+                  0.1577,
+                  0.3
+                ],
+                "undefined_resamples": 0
+              },
+              "second_human": {
+                "value": 0.449,
+                "ci95": [
+                  0.3683,
+                  0.5212
+                ],
+                "undefined_resamples": 0
+              },
+              "gpt4_minus_human": {
+                "value": -0.2185,
+                "ci95": [
+                  -0.3014,
+                  -0.139
+                ],
+                "undefined_resamples": 0
+              }
+            }
+          }
+        }
+      },
+      "binary": {
+        "n_comparisons": 984.0,
+        "n_items": 984,
+        "agreement": {
+          "value": 0.874,
+          "ci95": [
+            0.8526,
+            0.8943
+          ],
+          "undefined_resamples": 0
+        },
+        "kappa": {
+          "value": 0.352,
+          "ci95": [
+            0.263,
+            0.4348
+          ],
+          "undefined_resamples": 0
+        },
+        "confusion": {
+          "rows_human": [
+            "S",
+            "W"
+          ],
+          "cols_judge": [
+            "S",
+            "W"
+          ],
+          "matrix": [
+            [
+              817.0,
+              19.0
+            ],
+            [
+              105.0,
+              43.0
+            ]
+          ]
+        },
+        "majority_class_baseline": {
+          "agreement": 0.8496,
+          "kappa": 0.0
+        },
+        "human_label_shares": {
+          "S": 0.8496,
+          "W": 0.1504
+        },
+        "per_class": {
+          "S": {
+            "precision": 0.8861,
+            "recall": 0.9773,
+            "human_count": 836,
+            "judge_count": 922
+          },
+          "W": {
+            "precision": 0.6935,
+            "recall": 0.2905,
+            "human_count": 148,
+            "judge_count": 62
+          }
+        },
+        "ceiling": {
+          "human_vs_human": {
+            "n_comparisons": 953.0,
+            "n_items": 539,
+            "agreement": {
+              "value": 0.8143,
+              "ci95": [
+                0.7818,
+                0.845
+              ],
+              "undefined_resamples": 0
+            },
+            "kappa": {
+              "value": 0.4369,
+              "ci95": [
+                0.341,
+                0.5226
+              ],
+              "undefined_resamples": 0
+            },
+            "confusion": {
+              "rows_human": [
+                "S",
+                "W"
+              ],
+              "cols_judge": [
+                "S",
+                "W"
+              ],
+              "matrix": [
+                [
+                  666.0,
+                  88.5
+                ],
+                [
+                  88.5,
+                  110.0
+                ]
+              ]
+            }
+          },
+          "gpt4_vs_each_vote_same_items": {
+            "n_comparisons": 1147.0,
+            "n_items": 535,
+            "agreement": {
+              "value": 0.8396,
+              "ci95": [
+                0.8133,
+                0.8659
+              ],
+              "undefined_resamples": 0
+            },
+            "kappa": {
+              "value": 0.3365,
+              "ci95": [
+                0.2384,
+                0.4324
+              ],
+              "undefined_resamples": 0
+            },
+            "confusion": {
+              "rows_human": [
+                "S",
+                "W"
+              ],
+              "cols_judge": [
+                "S",
+                "W"
+              ],
+              "matrix": [
+                [
+                  898.0,
+                  32.0
+                ],
+                [
+                  152.0,
+                  65.0
+                ]
+              ]
+            }
+          },
+          "gpt4_minus_human": {
+            "kappa_difference": {
+              "value": -0.1004,
+              "ci95": [
+                -0.201,
+                -0.0032
+              ],
+              "undefined_resamples": 0
+            },
+            "agreement_difference": {
+              "value": 0.0253,
+              "ci95": [
+                -0.0042,
+                0.0545
+              ],
+              "undefined_resamples": 0
+            },
+            "recall": {
+              "label": "W",
+              "gpt4": {
+                "value": 0.2995,
+                "ci95": [
+                  0.21,
+                  0.386
+                ],
+                "undefined_resamples": 0
+              },
+              "second_human": {
+                "value": 0.5542,
+                "ci95": [
+                  0.4656,
+                  0.6354
+                ],
+                "undefined_resamples": 0
+              },
+              "gpt4_minus_human": {
+                "value": -0.2546,
+                "ci95": [
+                  -0.3437,
+                  -0.1608
+                ],
+                "undefined_resamples": 0
+              }
+            }
+          }
+        }
+      },
+      "binary_by_gpt4_in_pair": {
+        "pairs_with_gpt4": {
+          "n_items": 352,
+          "agreement": 0.8438,
+          "kappa": {
+            "value": 0.1812,
+            "ci95": [
+              0.0517,
+              0.3174
+            ],
+            "undefined_resamples": 0
+          },
+          "expert_upsets": 54,
+          "gpt4_agrees_on_upsets": 9,
+          "upset_recall": {
+            "value": 0.1667,
+            "ci95": [
+              0.0741,
+              0.2778
+            ],
+            "undefined_resamples": 0
+          },
+          "gpt4_picks_stronger_share": 0.946,
+          "experts_pick_stronger_share": 0.8466
+        },
+        "pairs_without_gpt4": {
+          "n_items": 632,
+          "agreement": 0.8908,
+          "kappa": {
+            "value": 0.4445,
+            "ci95": [
+              0.3302,
+              0.5527
+            ],
+            "undefined_resamples": 0
+          },
+          "expert_upsets": 94,
+          "gpt4_agrees_on_upsets": 34,
+          "upset_recall": {
+            "value": 0.3617,
+            "ci95": [
+              0.266,
+              0.4574
+            ],
+            "undefined_resamples": 0
+          },
+          "gpt4_picks_stronger_share": 0.932,
+          "experts_pick_stronger_share": 0.8513
+        }
+      }
+    }
+  },
+  "5_labels_needed": {
+    "A_B_framing": {
+      "pool_size": 984,
+      "pool_kappa": 0.7463,
+      "pool_agreement": 0.874,
+      "minority_class_share_human": 0.4593,
+      "by_n": [
+        {
+          "n": 25,
+          "is_full_pool": false,
+          "subsamples": 400,
+          "median_ci_width": 0.5463,
+          "ci_width_iqr": [
+            0.41,
+            0.6033
+          ],
+          "subsamples_with_no_ci": 0,
+          "point_kappa_2_5_to_97_5_pct": [
+            0.4373,
+            1.0
+          ],
+          "share_of_cis_containing_full_pool_kappa": 0.9475,
+          "subsamples_with_undefined_point_kappa": 0,
+          "undefined_bootstrap_resamples_share": 3e-06
+        },
+        {
+          "n": 50,
+          "is_full_pool": false,
+          "subsamples": 400,
+          "median_ci_width": 0.3641,
+          "ci_width_iqr": [
+            0.331,
+            0.4188
+          ],
+          "subsamples_with_no_ci": 0,
+          "point_kappa_2_5_to_97_5_pct": [
+            0.5667,
+            0.9109
+          ],
+          "share_of_cis_containing_full_pool_kappa": 0.9625,
+          "subsamples_with_undefined_point_kappa": 0,
+          "undefined_bootstrap_resamples_share": 0.0
+        },
+        {
+          "n": 100,
+          "is_full_pool": false,
+          "subsamples": 400,
+          "median_ci_width": 0.26,
+          "ci_width_iqr": [
+            0.238,
+            0.2794
+          ],
+          "subsamples_with_no_ci": 0,
+          "point_kappa_2_5_to_97_5_pct": [
+            0.6203,
+            0.86
+          ],
+          "share_of_cis_containing_full_pool_kappa": 0.9525,
+          "subsamples_with_undefined_point_kappa": 0,
+          "undefined_bootstrap_resamples_share": 0.0
+        },
+        {
+          "n": 200,
+          "is_full_pool": false,
+          "subsamples": 400,
+          "median_ci_width": 0.1868,
+          "ci_width_iqr": [
+            0.1725,
+            0.1935
+          ],
+          "subsamples_with_no_ci": 0,
+          "point_kappa_2_5_to_97_5_pct": [
+            0.6663,
+            0.8183
+          ],
+          "share_of_cis_containing_full_pool_kappa": 0.9725,
+          "subsamples_with_undefined_point_kappa": 0,
+          "undefined_bootstrap_resamples_share": 0.0
+        },
+        {
+          "n": 400,
+          "is_full_pool": false,
+          "subsamples": 400,
+          "median_ci_width": 0.131,
+          "ci_width_iqr": [
+            0.1257,
+            0.135
+          ],
+          "subsamples_with_no_ci": 0,
+          "point_kappa_2_5_to_97_5_pct": [
+            0.6948,
+            0.7934
+          ],
+          "share_of_cis_containing_full_pool_kappa": 0.995,
+          "subsamples_with_undefined_point_kappa": 0,
+          "undefined_bootstrap_resamples_share": 0.0
+        },
+        {
+          "n": 984,
+          "is_full_pool": true,
+          "subsamples": 1,
+          "median_ci_width": 0.0803,
+          "ci_width_iqr": [
+            0.0803,
+            0.0803
+          ],
+          "subsamples_with_no_ci": 0,
+          "point_kappa_2_5_to_97_5_pct": [
+            0.7463,
+            0.7463
+          ],
+          "share_of_cis_containing_full_pool_kappa": 1.0,
+          "subsamples_with_undefined_point_kappa": 0,
+          "undefined_bootstrap_resamples_share": 0.0
+        }
+      ],
+      "width_times_sqrt_n": 2.62,
+      "n_for_ci_width_0_2": 172,
+      "n_for_ci_width_0_1": 687
+    },
+    "stronger_model_framing": {
+      "pool_size": 984,
+      "pool_kappa": 0.352,
+      "pool_agreement": 0.874,
+      "minority_class_share_human": 0.1504,
+      "by_n": [
+        {
+          "n": 25,
+          "is_full_pool": false,
+          "subsamples": 400,
+          "median_ci_width": 0.8403,
+          "ci_width_iqr": [
+            0.1589,
+            1.0
+          ],
+          "subsamples_with_no_ci": 3,
+          "point_kappa_2_5_to_97_5_pct": [
+            -0.0738,
+            0.7861
+          ],
+          "share_of_cis_containing_full_pool_kappa": 0.68,
+          "subsamples_with_undefined_point_kappa": 3,
+          "undefined_bootstrap_resamples_share": 0.042526
+        },
+        {
+          "n": 50,
+          "is_full_pool": false,
+          "subsamples": 400,
+          "median_ci_width": 0.6952,
+          "ci_width_iqr": [
+            0.6014,
+            0.7788
+          ],
+          "subsamples_with_no_ci": 0,
+          "point_kappa_2_5_to_97_5_pct": [
+            -0.0363,
+            0.6972
+          ],
+          "share_of_cis_containing_full_pool_kappa": 0.8875,
+          "subsamples_with_undefined_point_kappa": 0,
+          "undefined_bootstrap_resamples_share": 0.00261
+        },
+        {
+          "n": 100,
+          "is_full_pool": false,
+          "subsamples": 400,
+          "median_ci_width": 0.5216,
+          "ci_width_iqr": [
+            0.4816,
+            0.5714
+          ],
+          "subsamples_with_no_ci": 0,
+          "point_kappa_2_5_to_97_5_pct": [
+            0.08,
+            0.6227
+          ],
+          "share_of_cis_containing_full_pool_kappa": 0.935,
+          "subsamples_with_undefined_point_kappa": 0,
+          "undefined_bootstrap_resamples_share": 1e-06
+        },
+        {
+          "n": 200,
+          "is_full_pool": false,
+          "subsamples": 400,
+          "median_ci_width": 0.3762,
+          "ci_width_iqr": [
+            0.3585,
+            0.395
+          ],
+          "subsamples_with_no_ci": 0,
+          "point_kappa_2_5_to_97_5_pct": [
+            0.1597,
+            0.5104
+          ],
+          "share_of_cis_containing_full_pool_kappa": 0.97,
+          "subsamples_with_undefined_point_kappa": 0,
+          "undefined_bootstrap_resamples_share": 0.0
+        },
+        {
+          "n": 400,
+          "is_full_pool": false,
+          "subsamples": 400,
+          "median_ci_width": 0.268,
+          "ci_width_iqr": [
+            0.2593,
+            0.2762
+          ],
+          "subsamples_with_no_ci": 0,
+          "point_kappa_2_5_to_97_5_pct": [
+            0.2509,
+            0.4604
+          ],
+          "share_of_cis_containing_full_pool_kappa": 0.985,
+          "subsamples_with_undefined_point_kappa": 0,
+          "undefined_bootstrap_resamples_share": 0.0
+        },
+        {
+          "n": 984,
+          "is_full_pool": true,
+          "subsamples": 1,
+          "median_ci_width": 0.167,
+          "ci_width_iqr": [
+            0.167,
+            0.167
+          ],
+          "subsamples_with_no_ci": 0,
+          "point_kappa_2_5_to_97_5_pct": [
+            0.352,
+            0.352
+          ],
+          "share_of_cis_containing_full_pool_kappa": 1.0,
+          "subsamples_with_undefined_point_kappa": 0,
+          "undefined_bootstrap_resamples_share": 0.0
+        }
+      ],
+      "width_times_sqrt_n": 5.32,
+      "n_for_ci_width_0_2": 708,
+      "n_for_ci_width_0_1": 2831
+    }
+  },
+  "6_by_group": {
+    "flag_rule": "'too few to say anything': under 30 items or a CI wider than 0.5 (worse than about +/-0.25, spanning two or more of the usual kappa bands); 'wide': CI wider than 0.25, enough to say roughly how good the judge is but not to rank the group against its neighbours. A CI of zero width means the sample had no disagreements; the bootstrap cannot show any uncertainty then, so it is flagged rather than trusted.",
+    "by_category": {
+      "coding": {
+        "three_class": {
+          "n_comparisons": 174.0,
+          "n_items": 174,
+          "agreement": {
+            "value": 0.6379,
+            "ci95": [
+              0.569,
+              0.7069
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.446,
+            "ci95": [
+              0.3374,
+              0.5495
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "matrix": [
+              [
+                53.0,
+                18.0,
+                9.0
+              ],
+              [
+                12.0,
+                20.0,
+                5.0
+              ],
+              [
+                5.0,
+                14.0,
+                38.0
+              ]
+            ]
+          },
+          "flag": null,
+          "ceiling": {
+            "human_vs_human": {
+              "n_comparisons": 179.0,
+              "n_items": 89,
+              "agreement": {
+                "value": 0.7039,
+                "ci95": [
+                  0.6131,
+                  0.7887
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.53,
+                "ci95": [
+                  0.3833,
+                  0.6525
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_vs_each_vote_same_items": {
+              "n_comparisons": 216.0,
+              "n_items": 89,
+              "agreement": {
+                "value": 0.6204,
+                "ci95": [
+                  0.5336,
+                  0.7103
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.4286,
+                "ci95": [
+                  0.305,
+                  0.5568
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_minus_human": {
+              "kappa_difference": {
+                "value": -0.1014,
+                "ci95": [
+                  -0.2492,
+                  0.0591
+                ],
+                "undefined_resamples": 0
+              },
+              "agreement_difference": {
+                "value": -0.0835,
+                "ci95": [
+                  -0.1908,
+                  0.0261
+                ],
+                "undefined_resamples": 0
+              }
+            }
+          }
+        },
+        "binary": {
+          "n_comparisons": 105.0,
+          "n_items": 105,
+          "agreement": {
+            "value": 0.8667,
+            "ci95": [
+              0.8,
+              0.9333
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.7282,
+            "ci95": [
+              0.5923,
+              0.8565
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "B"
+            ],
+            "matrix": [
+              [
+                53.0,
+                9.0
+              ],
+              [
+                5.0,
+                38.0
+              ]
+            ]
+          },
+          "flag": "wide",
+          "ceiling": {
+            "human_vs_human": {
+              "n_comparisons": 114.0,
+              "n_items": 62,
+              "agreement": {
+                "value": 0.9211,
+                "ci95": [
+                  0.8509,
+                  0.9756
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.8257,
+                "ci95": [
+                  0.6533,
+                  0.9452
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_vs_each_vote_same_items": {
+              "n_comparisons": 119.0,
+              "n_items": 56,
+              "agreement": {
+                "value": 0.8824,
+                "ci95": [
+                  0.8047,
+                  0.9508
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.7559,
+                "ci95": [
+                  0.5884,
+                  0.8936
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_minus_human": {
+              "kappa_difference": {
+                "value": -0.0698,
+                "ci95": [
+                  -0.2078,
+                  0.0598
+                ],
+                "undefined_resamples": 0
+              },
+              "agreement_difference": {
+                "value": -0.0387,
+                "ci95": [
+                  -0.1016,
+                  0.0185
+                ],
+                "undefined_resamples": 0
+              }
+            }
+          }
+        },
+        "gpt4_inconsistent_share": 0.1827,
+        "items": 197
+      },
+      "extraction": {
+        "three_class": {
+          "n_comparisons": 178.0,
+          "n_items": 178,
+          "agreement": {
+            "value": 0.7416,
+            "ci95": [
+              0.6796,
+              0.8034
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.5946,
+            "ci95": [
+              0.4949,
+              0.6872
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "matrix": [
+              [
+                66.0,
+                8.0,
+                5.0
+              ],
+              [
+                8.0,
+                20.0,
+                10.0
+              ],
+              [
+                7.0,
+                8.0,
+                46.0
+              ]
+            ]
+          },
+          "flag": null,
+          "ceiling": {
+            "human_vs_human": {
+              "n_comparisons": 144.0,
+              "n_items": 87,
+              "agreement": {
+                "value": 0.6806,
+                "ci95": [
+                  0.5933,
+                  0.7692
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.494,
+                "ci95": [
+                  0.3627,
+                  0.6272
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_vs_each_vote_same_items": {
+              "n_comparisons": 201.0,
+              "n_items": 87,
+              "agreement": {
+                "value": 0.7164,
+                "ci95": [
+                  0.6382,
+                  0.7943
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.5498,
+                "ci95": [
+                  0.4329,
+                  0.663
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_minus_human": {
+              "kappa_difference": {
+                "value": 0.0558,
+                "ci95": [
+                  -0.0871,
+                  0.1807
+                ],
+                "undefined_resamples": 0
+              },
+              "agreement_difference": {
+                "value": 0.0359,
+                "ci95": [
+                  -0.0534,
+                  0.112
+                ],
+                "undefined_resamples": 0
+              }
+            }
+          }
+        },
+        "binary": {
+          "n_comparisons": 124.0,
+          "n_items": 124,
+          "agreement": {
+            "value": 0.9032,
+            "ci95": [
+              0.8546,
+              0.9516
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.8013,
+            "ci95": [
+              0.6929,
+              0.9016
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "B"
+            ],
+            "matrix": [
+              [
+                66.0,
+                5.0
+              ],
+              [
+                7.0,
+                46.0
+              ]
+            ]
+          },
+          "flag": null,
+          "ceiling": {
+            "human_vs_human": {
+              "n_comparisons": 91.0,
+              "n_items": 57,
+              "agreement": {
+                "value": 0.8901,
+                "ci95": [
+                  0.8022,
+                  0.9697
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.7421,
+                "ci95": [
+                  0.5114,
+                  0.9267
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_vs_each_vote_same_items": {
+              "n_comparisons": 137.0,
+              "n_items": 71,
+              "agreement": {
+                "value": 0.9343,
+                "ci95": [
+                  0.8811,
+                  0.9784
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.8589,
+                "ci95": [
+                  0.7396,
+                  0.9526
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_minus_human": {
+              "kappa_difference": {
+                "value": 0.1168,
+                "ci95": [
+                  -0.0421,
+                  0.3063
+                ],
+                "undefined_resamples": 0
+              },
+              "agreement_difference": {
+                "value": 0.0442,
+                "ci95": [
+                  -0.0226,
+                  0.1133
+                ],
+                "undefined_resamples": 0
+              }
+            }
+          }
+        },
+        "gpt4_inconsistent_share": 0.1327,
+        "items": 196
+      },
+      "humanities": {
+        "three_class": {
+          "n_comparisons": 183.0,
+          "n_items": 183,
+          "agreement": {
+            "value": 0.7869,
+            "ci95": [
+              0.7268,
+              0.8415
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.6389,
+            "ci95": [
+              0.544,
+              0.7261
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "matrix": [
+              [
+                64.0,
+                8.0,
+                6.0
+              ],
+              [
+                8.0,
+                9.0,
+                2.0
+              ],
+              [
+                12.0,
+                3.0,
+                71.0
+              ]
+            ]
+          },
+          "flag": null,
+          "ceiling": {
+            "human_vs_human": {
+              "n_comparisons": 227.0,
+              "n_items": 95,
+              "agreement": {
+                "value": 0.63,
+                "ci95": [
+                  0.5466,
+                  0.7163
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.3793,
+                "ci95": [
+                  0.255,
+                  0.4975
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_vs_each_vote_same_items": {
+              "n_comparisons": 244.0,
+              "n_items": 95,
+              "agreement": {
+                "value": 0.7336,
+                "ci95": [
+                  0.664,
+                  0.7975
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.5469,
+                "ci95": [
+                  0.4372,
+                  0.6461
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_minus_human": {
+              "kappa_difference": {
+                "value": 0.1676,
+                "ci95": [
+                  0.0665,
+                  0.2681
+                ],
+                "undefined_resamples": 0
+              },
+              "agreement_difference": {
+                "value": 0.1037,
+                "ci95": [
+                  0.0303,
+                  0.1705
+                ],
+                "undefined_resamples": 0
+              }
+            }
+          }
+        },
+        "binary": {
+          "n_comparisons": 153.0,
+          "n_items": 153,
+          "agreement": {
+            "value": 0.8824,
+            "ci95": [
+              0.8301,
+              0.9281
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.7646,
+            "ci95": [
+              0.6598,
+              0.8562
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "B"
+            ],
+            "matrix": [
+              [
+                64.0,
+                6.0
+              ],
+              [
+                12.0,
+                71.0
+              ]
+            ]
+          },
+          "flag": null,
+          "ceiling": {
+            "human_vs_human": {
+              "n_comparisons": 177.0,
+              "n_items": 84,
+              "agreement": {
+                "value": 0.791,
+                "ci95": [
+                  0.7059,
+                  0.8688
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.5793,
+                "ci95": [
+                  0.3952,
+                  0.7318
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_vs_each_vote_same_items": {
+              "n_comparisons": 201.0,
+              "n_items": 86,
+              "agreement": {
+                "value": 0.8507,
+                "ci95": [
+                  0.7826,
+                  0.9109
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.7014,
+                "ci95": [
+                  0.5627,
+                  0.8173
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_minus_human": {
+              "kappa_difference": {
+                "value": 0.1221,
+                "ci95": [
+                  -0.0041,
+                  0.2575
+                ],
+                "undefined_resamples": 0
+              },
+              "agreement_difference": {
+                "value": 0.0598,
+                "ci95": [
+                  -0.0044,
+                  0.1211
+                ],
+                "undefined_resamples": 0
+              }
+            }
+          }
+        },
+        "gpt4_inconsistent_share": 0.1262,
+        "items": 206
+      },
+      "math": {
+        "three_class": {
+          "n_comparisons": 180.0,
+          "n_items": 180,
+          "agreement": {
+            "value": 0.6667,
+            "ci95": [
+              0.6,
+              0.7333
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.501,
+            "ci95": [
+              0.4005,
+              0.5957
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "matrix": [
+              [
+                39.0,
+                18.0,
+                4.0
+              ],
+              [
+                5.0,
+                46.0,
+                8.0
+              ],
+              [
+                1.0,
+                24.0,
+                35.0
+              ]
+            ]
+          },
+          "flag": null,
+          "ceiling": {
+            "human_vs_human": {
+              "n_comparisons": 188.0,
+              "n_items": 84,
+              "agreement": {
+                "value": 0.7128,
+                "ci95": [
+                  0.6053,
+                  0.8118
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.5569,
+                "ci95": [
+                  0.3948,
+                  0.6896
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_vs_each_vote_same_items": {
+              "n_comparisons": 210.0,
+              "n_items": 84,
+              "agreement": {
+                "value": 0.6048,
+                "ci95": [
+                  0.5163,
+                  0.6916
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.4076,
+                "ci95": [
+                  0.2701,
+                  0.533
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_minus_human": {
+              "kappa_difference": {
+                "value": -0.1493,
+                "ci95": [
+                  -0.313,
+                  0.0241
+                ],
+                "undefined_resamples": 0
+              },
+              "agreement_difference": {
+                "value": -0.108,
+                "ci95": [
+                  -0.229,
+                  0.0105
+                ],
+                "undefined_resamples": 0
+              }
+            }
+          }
+        },
+        "binary": {
+          "n_comparisons": 79.0,
+          "n_items": 79,
+          "agreement": {
+            "value": 0.9367,
+            "ci95": [
+              0.8858,
+              0.9873
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.8733,
+            "ci95": [
+              0.7482,
+              0.9744
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "B"
+            ],
+            "matrix": [
+              [
+                39.0,
+                4.0
+              ],
+              [
+                1.0,
+                35.0
+              ]
+            ]
+          },
+          "flag": null,
+          "ceiling": {
+            "human_vs_human": {
+              "n_comparisons": 111.0,
+              "n_items": 48,
+              "agreement": {
+                "value": 0.9459,
+                "ci95": [
+                  0.8791,
+                  0.9897
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.8827,
+                "ci95": [
+                  0.7297,
+                  0.9709
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_vs_each_vote_same_items": {
+              "n_comparisons": 83.0,
+              "n_items": 36,
+              "agreement": {
+                "value": 0.9398,
+                "ci95": [
+                  0.8592,
+                  1.0
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.8737,
+                "ci95": [
+                  0.7015,
+                  1.0
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_minus_human": {
+              "kappa_difference": {
+                "value": -0.009,
+                "ci95": [
+                  -0.1894,
+                  0.1609
+                ],
+                "undefined_resamples": 0
+              },
+              "agreement_difference": {
+                "value": -0.0062,
+                "ci95": [
+                  -0.0906,
+                  0.0656
+                ],
+                "undefined_resamples": 0
+              }
+            }
+          }
+        },
+        "gpt4_inconsistent_share": 0.203,
+        "items": 202
+      },
+      "reasoning": {
+        "three_class": {
+          "n_comparisons": 175.0,
+          "n_items": 175,
+          "agreement": {
+            "value": 0.6971,
+            "ci95": [
+              0.6229,
+              0.7657
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.5269,
+            "ci95": [
+              0.4061,
+              0.633
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "matrix": [
+              [
+                38.0,
+                13.0,
+                1.0
+              ],
+              [
+                13.0,
+                55.0,
+                13.0
+              ],
+              [
+                0.0,
+                13.0,
+                29.0
+              ]
+            ]
+          },
+          "flag": null,
+          "ceiling": {
+            "human_vs_human": {
+              "n_comparisons": 203.0,
+              "n_items": 105,
+              "agreement": {
+                "value": 0.665,
+                "ci95": [
+                  0.581,
+                  0.7523
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.4695,
+                "ci95": [
+                  0.3234,
+                  0.6076
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_vs_each_vote_same_items": {
+              "n_comparisons": 252.0,
+              "n_items": 105,
+              "agreement": {
+                "value": 0.631,
+                "ci95": [
+                  0.553,
+                  0.7059
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.4304,
+                "ci95": [
+                  0.3093,
+                  0.5445
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_minus_human": {
+              "kappa_difference": {
+                "value": -0.039,
+                "ci95": [
+                  -0.1866,
+                  0.1049
+                ],
+                "undefined_resamples": 0
+              },
+              "agreement_difference": {
+                "value": -0.0341,
+                "ci95": [
+                  -0.13,
+                  0.0563
+                ],
+                "undefined_resamples": 0
+              }
+            }
+          }
+        },
+        "binary": {
+          "n_comparisons": 68.0,
+          "n_items": 68,
+          "agreement": {
+            "value": 0.9853,
+            "ci95": [
+              0.9559,
+              1.0
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.9701,
+            "ci95": [
+              0.9045,
+              1.0
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "B"
+            ],
+            "matrix": [
+              [
+                38.0,
+                1.0
+              ],
+              [
+                0.0,
+                29.0
+              ]
+            ]
+          },
+          "flag": null,
+          "ceiling": {
+            "human_vs_human": {
+              "n_comparisons": 76.0,
+              "n_items": 46,
+              "agreement": {
+                "value": 0.8553,
+                "ci95": [
+                  0.7424,
+                  0.9405
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.7093,
+                "ci95": [
+                  0.4692,
+                  0.8767
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_vs_each_vote_same_items": {
+              "n_comparisons": 95.0,
+              "n_items": 48,
+              "agreement": {
+                "value": 0.9053,
+                "ci95": [
+                  0.8409,
+                  0.9588
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.8094,
+                "ci95": [
+                  0.6738,
+                  0.9143
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_minus_human": {
+              "kappa_difference": {
+                "value": 0.1001,
+                "ci95": [
+                  -0.0339,
+                  0.2613
+                ],
+                "undefined_resamples": 0
+              },
+              "agreement_difference": {
+                "value": 0.05,
+                "ci95": [
+                  -0.016,
+                  0.1267
+                ],
+                "undefined_resamples": 0
+              }
+            }
+          }
+        },
+        "gpt4_inconsistent_share": 0.2319,
+        "items": 207
+      },
+      "roleplay": {
+        "three_class": {
+          "n_comparisons": 204.0,
+          "n_items": 204,
+          "agreement": {
+            "value": 0.6961,
+            "ci95": [
+              0.6371,
+              0.7549
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.4847,
+            "ci95": [
+              0.3875,
+              0.5795
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "matrix": [
+              [
+                76.0,
+                12.0,
+                14.0
+              ],
+              [
+                6.0,
+                5.0,
+                8.0
+              ],
+              [
+                13.0,
+                9.0,
+                61.0
+              ]
+            ]
+          },
+          "flag": null,
+          "ceiling": {
+            "human_vs_human": {
+              "n_comparisons": 178.0,
+              "n_items": 98,
+              "agreement": {
+                "value": 0.5843,
+                "ci95": [
+                  0.4974,
+                  0.6755
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.2835,
+                "ci95": [
+                  0.1478,
+                  0.4241
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_vs_each_vote_same_items": {
+              "n_comparisons": 235.0,
+              "n_items": 98,
+              "agreement": {
+                "value": 0.6255,
+                "ci95": [
+                  0.5451,
+                  0.7034
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.3778,
+                "ci95": [
+                  0.2547,
+                  0.4967
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_minus_human": {
+              "kappa_difference": {
+                "value": 0.0943,
+                "ci95": [
+                  -0.0272,
+                  0.2075
+                ],
+                "undefined_resamples": 0
+              },
+              "agreement_difference": {
+                "value": 0.0413,
+                "ci95": [
+                  -0.0396,
+                  0.1161
+                ],
+                "undefined_resamples": 0
+              }
+            }
+          }
+        },
+        "binary": {
+          "n_comparisons": 164.0,
+          "n_items": 164,
+          "agreement": {
+            "value": 0.8354,
+            "ci95": [
+              0.7805,
+              0.8902
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.668,
+            "ci95": [
+              0.5559,
+              0.7784
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "B"
+            ],
+            "matrix": [
+              [
+                76.0,
+                14.0
+              ],
+              [
+                13.0,
+                61.0
+              ]
+            ]
+          },
+          "flag": null,
+          "ceiling": {
+            "human_vs_human": {
+              "n_comparisons": 147.0,
+              "n_items": 91,
+              "agreement": {
+                "value": 0.6871,
+                "ci95": [
+                  0.6049,
+                  0.7721
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.3706,
+                "ci95": [
+                  0.1973,
+                  0.5405
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_vs_each_vote_same_items": {
+              "n_comparisons": 184.0,
+              "n_items": 84,
+              "agreement": {
+                "value": 0.7663,
+                "ci95": [
+                  0.6927,
+                  0.8389
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.5334,
+                "ci95": [
+                  0.3825,
+                  0.6732
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_minus_human": {
+              "kappa_difference": {
+                "value": 0.1628,
+                "ci95": [
+                  -0.0133,
+                  0.3225
+                ],
+                "undefined_resamples": 0
+              },
+              "agreement_difference": {
+                "value": 0.0792,
+                "ci95": [
+                  -0.0069,
+                  0.1527
+                ],
+                "undefined_resamples": 0
+              }
+            }
+          }
+        },
+        "gpt4_inconsistent_share": 0.1312,
+        "items": 221
+      },
+      "stem": {
+        "three_class": {
+          "n_comparisons": 188.0,
+          "n_items": 188,
+          "agreement": {
+            "value": 0.7606,
+            "ci95": [
+              0.6968,
+              0.8191
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.5928,
+            "ci95": [
+              0.4975,
+              0.6845
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "matrix": [
+              [
+                74.0,
+                9.0,
+                5.0
+              ],
+              [
+                6.0,
+                4.0,
+                5.0
+              ],
+              [
+                9.0,
+                11.0,
+                65.0
+              ]
+            ]
+          },
+          "flag": null,
+          "ceiling": {
+            "human_vs_human": {
+              "n_comparisons": 150.0,
+              "n_items": 93,
+              "agreement": {
+                "value": 0.6667,
+                "ci95": [
+                  0.5647,
+                  0.7703
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.4346,
+                "ci95": [
+                  0.2764,
+                  0.5932
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_vs_each_vote_same_items": {
+              "n_comparisons": 211.0,
+              "n_items": 93,
+              "agreement": {
+                "value": 0.7251,
+                "ci95": [
+                  0.6514,
+                  0.799
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.5324,
+                "ci95": [
+                  0.4201,
+                  0.6441
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_minus_human": {
+              "kappa_difference": {
+                "value": 0.0978,
+                "ci95": [
+                  -0.0457,
+                  0.2307
+                ],
+                "undefined_resamples": 0
+              },
+              "agreement_difference": {
+                "value": 0.0585,
+                "ci95": [
+                  -0.0314,
+                  0.14
+                ],
+                "undefined_resamples": 0
+              }
+            }
+          }
+        },
+        "binary": {
+          "n_comparisons": 153.0,
+          "n_items": 153,
+          "agreement": {
+            "value": 0.9085,
+            "ci95": [
+              0.8627,
+              0.9542
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.8165,
+            "ci95": [
+              0.7219,
+              0.9062
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "B"
+            ],
+            "matrix": [
+              [
+                74.0,
+                5.0
+              ],
+              [
+                9.0,
+                65.0
+              ]
+            ]
+          },
+          "flag": null,
+          "ceiling": {
+            "human_vs_human": {
+              "n_comparisons": 121.0,
+              "n_items": 81,
+              "agreement": {
+                "value": 0.8017,
+                "ci95": [
+                  0.7213,
+                  0.8814
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.6031,
+                "ci95": [
+                  0.4351,
+                  0.758
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_vs_each_vote_same_items": {
+              "n_comparisons": 172.0,
+              "n_items": 81,
+              "agreement": {
+                "value": 0.8605,
+                "ci95": [
+                  0.7963,
+                  0.9157
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.7209,
+                "ci95": [
+                  0.5875,
+                  0.8282
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_minus_human": {
+              "kappa_difference": {
+                "value": 0.1179,
+                "ci95": [
+                  -0.0293,
+                  0.2668
+                ],
+                "undefined_resamples": 0
+              },
+              "agreement_difference": {
+                "value": 0.0588,
+                "ci95": [
+                  -0.0162,
+                  0.132
+                ],
+                "undefined_resamples": 0
+              }
+            }
+          }
+        },
+        "gpt4_inconsistent_share": 0.1388,
+        "items": 209
+      },
+      "writing": {
+        "three_class": {
+          "n_comparisons": 169.0,
+          "n_items": 169,
+          "agreement": {
+            "value": 0.6568,
+            "ci95": [
+              0.5858,
+              0.7278
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.4161,
+            "ci95": [
+              0.2995,
+              0.5309
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "matrix": [
+              [
+                60.0,
+                6.0,
+                18.0
+              ],
+              [
+                8.0,
+                6.0,
+                8.0
+              ],
+              [
+                15.0,
+                3.0,
+                45.0
+              ]
+            ]
+          },
+          "flag": null,
+          "ceiling": {
+            "human_vs_human": {
+              "n_comparisons": 159.0,
+              "n_items": 83,
+              "agreement": {
+                "value": 0.5346,
+                "ci95": [
+                  0.4451,
+                  0.6259
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.2348,
+                "ci95": [
+                  0.095,
+                  0.3607
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_vs_each_vote_same_items": {
+              "n_comparisons": 200.0,
+              "n_items": 83,
+              "agreement": {
+                "value": 0.565,
+                "ci95": [
+                  0.482,
+                  0.648
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.2542,
+                "ci95": [
+                  0.1199,
+                  0.3883
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_minus_human": {
+              "kappa_difference": {
+                "value": 0.0194,
+                "ci95": [
+                  -0.137,
+                  0.1794
+                ],
+                "undefined_resamples": 0
+              },
+              "agreement_difference": {
+                "value": 0.0304,
+                "ci95": [
+                  -0.0699,
+                  0.1276
+                ],
+                "undefined_resamples": 0
+              }
+            }
+          }
+        },
+        "binary": {
+          "n_comparisons": 138.0,
+          "n_items": 138,
+          "agreement": {
+            "value": 0.7609,
+            "ci95": [
+              0.6884,
+              0.8261
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.5163,
+            "ci95": [
+              0.3728,
+              0.6498
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "B"
+            ],
+            "matrix": [
+              [
+                60.0,
+                18.0
+              ],
+              [
+                15.0,
+                45.0
+              ]
+            ]
+          },
+          "flag": "wide",
+          "ceiling": {
+            "human_vs_human": {
+              "n_comparisons": 116.0,
+              "n_items": 70,
+              "agreement": {
+                "value": 0.7069,
+                "ci95": [
+                  0.6087,
+                  0.8051
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.4075,
+                "ci95": [
+                  0.2063,
+                  0.5875
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_vs_each_vote_same_items": {
+              "n_comparisons": 156.0,
+              "n_items": 73,
+              "agreement": {
+                "value": 0.6795,
+                "ci95": [
+                  0.5875,
+                  0.7702
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.3182,
+                "ci95": [
+                  0.1234,
+                  0.5036
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_minus_human": {
+              "kappa_difference": {
+                "value": -0.0893,
+                "ci95": [
+                  -0.3462,
+                  0.1669
+                ],
+                "undefined_resamples": 0
+              },
+              "agreement_difference": {
+                "value": -0.0274,
+                "ci95": [
+                  -0.1546,
+                  0.0898
+                ],
+                "undefined_resamples": 0
+              }
+            }
+          }
+        },
+        "gpt4_inconsistent_share": 0.1026,
+        "items": 195
+      }
+    },
+    "by_turn": {
+      "1": {
+        "three_class": {
+          "n_comparisons": 721.0,
+          "n_items": 721,
+          "agreement": {
+            "value": 0.7087,
+            "ci95": [
+              0.6755,
+              0.7393
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.5514,
+            "ci95": [
+              0.5005,
+              0.5973
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "matrix": [
+              [
+                224.0,
+                43.0,
+                28.0
+              ],
+              [
+                34.0,
+                87.0,
+                29.0
+              ],
+              [
+                30.0,
+                46.0,
+                200.0
+              ]
+            ]
+          },
+          "flag": null,
+          "ceiling": {
+            "human_vs_human": {
+              "n_comparisons": 721.0,
+              "n_items": 370,
+              "agreement": {
+                "value": 0.6297,
+                "ci95": [
+                  0.5819,
+                  0.6774
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.426,
+                "ci95": [
+                  0.3548,
+                  0.4944
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_vs_each_vote_same_items": {
+              "n_comparisons": 892.0,
+              "n_items": 370,
+              "agreement": {
+                "value": 0.6603,
+                "ci95": [
+                  0.6222,
+                  0.698
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.4788,
+                "ci95": [
+                  0.4214,
+                  0.5341
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_minus_human": {
+              "kappa_difference": {
+                "value": 0.0528,
+                "ci95": [
+                  -0.0188,
+                  0.1223
+                ],
+                "undefined_resamples": 0
+              },
+              "agreement_difference": {
+                "value": 0.0306,
+                "ci95": [
+                  -0.0194,
+                  0.0779
+                ],
+                "undefined_resamples": 0
+              }
+            }
+          }
+        },
+        "binary": {
+          "n_comparisons": 482.0,
+          "n_items": 482,
+          "agreement": {
+            "value": 0.8797,
+            "ci95": [
+              0.8506,
+              0.9087
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.7587,
+            "ci95": [
+              0.7011,
+              0.8136
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "B"
+            ],
+            "matrix": [
+              [
+                224.0,
+                28.0
+              ],
+              [
+                30.0,
+                200.0
+              ]
+            ]
+          },
+          "flag": null,
+          "ceiling": {
+            "human_vs_human": {
+              "n_comparisons": 479.0,
+              "n_items": 269,
+              "agreement": {
+                "value": 0.81,
+                "ci95": [
+                  0.7628,
+                  0.8545
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.62,
+                "ci95": [
+                  0.523,
+                  0.7071
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_vs_each_vote_same_items": {
+              "n_comparisons": 580.0,
+              "n_items": 271,
+              "agreement": {
+                "value": 0.8397,
+                "ci95": [
+                  0.801,
+                  0.8739
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.6793,
+                "ci95": [
+                  0.602,
+                  0.7457
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_minus_human": {
+              "kappa_difference": {
+                "value": 0.0592,
+                "ci95": [
+                  -0.0275,
+                  0.1393
+                ],
+                "undefined_resamples": 0
+              },
+              "agreement_difference": {
+                "value": 0.0296,
+                "ci95": [
+                  -0.0144,
+                  0.0692
+                ],
+                "undefined_resamples": 0
+              }
+            }
+          }
+        },
+        "gpt4_inconsistent_share": 0.1535,
+        "items": 821
+      },
+      "2": {
+        "three_class": {
+          "n_comparisons": 730.0,
+          "n_items": 730,
+          "agreement": {
+            "value": 0.7041,
+            "ci95": [
+              0.6699,
+              0.737
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.5381,
+            "ci95": [
+              0.4853,
+              0.5873
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "matrix": [
+              [
+                246.0,
+                49.0,
+                34.0
+              ],
+              [
+                32.0,
+                78.0,
+                30.0
+              ],
+              [
+                32.0,
+                39.0,
+                190.0
+              ]
+            ]
+          },
+          "flag": null,
+          "ceiling": {
+            "human_vs_human": {
+              "n_comparisons": 707.0,
+              "n_items": 364,
+              "agreement": {
+                "value": 0.6662,
+                "ci95": [
+                  0.6254,
+                  0.7074
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.484,
+                "ci95": [
+                  0.4187,
+                  0.5469
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_vs_each_vote_same_items": {
+              "n_comparisons": 877.0,
+              "n_items": 364,
+              "agreement": {
+                "value": 0.6465,
+                "ci95": [
+                  0.6044,
+                  0.6863
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.4571,
+                "ci95": [
+                  0.3933,
+                  0.5176
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_minus_human": {
+              "kappa_difference": {
+                "value": -0.0269,
+                "ci95": [
+                  -0.0975,
+                  0.0416
+                ],
+                "undefined_resamples": 0
+              },
+              "agreement_difference": {
+                "value": -0.0197,
+                "ci95": [
+                  -0.0676,
+                  0.0253
+                ],
+                "undefined_resamples": 0
+              }
+            }
+          }
+        },
+        "binary": {
+          "n_comparisons": 502.0,
+          "n_items": 502,
+          "agreement": {
+            "value": 0.8685,
+            "ci95": [
+              0.8386,
+              0.8964
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.7337,
+            "ci95": [
+              0.671,
+              0.7913
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "B"
+            ],
+            "matrix": [
+              [
+                246.0,
+                34.0
+              ],
+              [
+                32.0,
+                190.0
+              ]
+            ]
+          },
+          "flag": null,
+          "ceiling": {
+            "human_vs_human": {
+              "n_comparisons": 474.0,
+              "n_items": 270,
+              "agreement": {
+                "value": 0.8186,
+                "ci95": [
+                  0.771,
+                  0.8642
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.6343,
+                "ci95": [
+                  0.5359,
+                  0.7267
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_vs_each_vote_same_items": {
+              "n_comparisons": 567.0,
+              "n_items": 264,
+              "agreement": {
+                "value": 0.8395,
+                "ci95": [
+                  0.8004,
+                  0.8777
+                ],
+                "undefined_resamples": 0
+              },
+              "kappa": {
+                "value": 0.6787,
+                "ci95": [
+                  0.5998,
+                  0.7544
+                ],
+                "undefined_resamples": 0
+              }
+            },
+            "gpt4_minus_human": {
+              "kappa_difference": {
+                "value": 0.0445,
+                "ci95": [
+                  -0.0444,
+                  0.1278
+                ],
+                "undefined_resamples": 0
+              },
+              "agreement_difference": {
+                "value": 0.0209,
+                "ci95": [
+                  -0.0226,
+                  0.0609
+                ],
+                "undefined_resamples": 0
+              }
+            }
+          }
+        },
+        "gpt4_inconsistent_share": 0.1589,
+        "items": 812
+      }
+    },
+    "by_category_x_turn": {
+      "coding/1": {
+        "three_class": {
+          "n_comparisons": 88.0,
+          "n_items": 88,
+          "agreement": {
+            "value": 0.6136,
+            "ci95": [
+              0.5114,
+              0.7159
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.4137,
+            "ci95": [
+              0.2635,
+              0.5584
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "matrix": [
+              [
+                26.0,
+                10.0,
+                5.0
+              ],
+              [
+                7.0,
+                9.0,
+                3.0
+              ],
+              [
+                0.0,
+                9.0,
+                19.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "binary": {
+          "n_comparisons": 50.0,
+          "n_items": 50,
+          "agreement": {
+            "value": 0.9,
+            "ci95": [
+              0.8,
+              0.98
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.7981,
+            "ci95": [
+              0.6129,
+              0.9587
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "B"
+            ],
+            "matrix": [
+              [
+                26.0,
+                5.0
+              ],
+              [
+                0.0,
+                19.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "gpt4_inconsistent_share": 0.1919,
+        "items": 99
+      },
+      "coding/2": {
+        "three_class": {
+          "n_comparisons": 86.0,
+          "n_items": 86,
+          "agreement": {
+            "value": 0.6628,
+            "ci95": [
+              0.5581,
+              0.7558
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.48,
+            "ci95": [
+              0.3225,
+              0.6193
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "matrix": [
+              [
+                27.0,
+                8.0,
+                4.0
+              ],
+              [
+                5.0,
+                11.0,
+                2.0
+              ],
+              [
+                5.0,
+                5.0,
+                19.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "binary": {
+          "n_comparisons": 55.0,
+          "n_items": 55,
+          "agreement": {
+            "value": 0.8364,
+            "ci95": [
+              0.7273,
+              0.9273
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.6658,
+            "ci95": [
+              0.4511,
+              0.8541
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "B"
+            ],
+            "matrix": [
+              [
+                27.0,
+                4.0
+              ],
+              [
+                5.0,
+                19.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "gpt4_inconsistent_share": 0.1735,
+        "items": 98
+      },
+      "extraction/1": {
+        "three_class": {
+          "n_comparisons": 89.0,
+          "n_items": 89,
+          "agreement": {
+            "value": 0.7079,
+            "ci95": [
+              0.618,
+              0.7978
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.5495,
+            "ci95": [
+              0.4115,
+              0.6869
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "matrix": [
+              [
+                31.0,
+                3.0,
+                3.0
+              ],
+              [
+                5.0,
+                11.0,
+                8.0
+              ],
+              [
+                4.0,
+                3.0,
+                21.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "binary": {
+          "n_comparisons": 59.0,
+          "n_items": 59,
+          "agreement": {
+            "value": 0.8814,
+            "ci95": [
+              0.7966,
+              0.9492
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.7558,
+            "ci95": [
+              0.5624,
+              0.8985
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "B"
+            ],
+            "matrix": [
+              [
+                31.0,
+                3.0
+              ],
+              [
+                4.0,
+                21.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "gpt4_inconsistent_share": 0.0909,
+        "items": 99
+      },
+      "extraction/2": {
+        "three_class": {
+          "n_comparisons": 89.0,
+          "n_items": 89,
+          "agreement": {
+            "value": 0.7753,
+            "ci95": [
+              0.6854,
+              0.8652
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.6423,
+            "ci95": [
+              0.5045,
+              0.7726
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "matrix": [
+              [
+                35.0,
+                5.0,
+                2.0
+              ],
+              [
+                3.0,
+                9.0,
+                2.0
+              ],
+              [
+                3.0,
+                5.0,
+                25.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "binary": {
+          "n_comparisons": 65.0,
+          "n_items": 65,
+          "agreement": {
+            "value": 0.9231,
+            "ci95": [
+              0.8462,
+              0.9846
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.8425,
+            "ci95": [
+              0.6913,
+              0.9682
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "B"
+            ],
+            "matrix": [
+              [
+                35.0,
+                2.0
+              ],
+              [
+                3.0,
+                25.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "gpt4_inconsistent_share": 0.1753,
+        "items": 97
+      },
+      "humanities/1": {
+        "three_class": {
+          "n_comparisons": 89.0,
+          "n_items": 89,
+          "agreement": {
+            "value": 0.764,
+            "ci95": [
+              0.6742,
+              0.8539
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.6156,
+            "ci95": [
+              0.4723,
+              0.7508
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "matrix": [
+              [
+                27.0,
+                5.0,
+                3.0
+              ],
+              [
+                4.0,
+                7.0,
+                1.0
+              ],
+              [
+                6.0,
+                2.0,
+                34.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "binary": {
+          "n_comparisons": 70.0,
+          "n_items": 70,
+          "agreement": {
+            "value": 0.8714,
+            "ci95": [
+              0.7857,
+              0.9429
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.7407,
+            "ci95": [
+              0.5776,
+              0.8856
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "B"
+            ],
+            "matrix": [
+              [
+                27.0,
+                3.0
+              ],
+              [
+                6.0,
+                34.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "gpt4_inconsistent_share": 0.1845,
+        "items": 103
+      },
+      "humanities/2": {
+        "three_class": {
+          "n_comparisons": 94.0,
+          "n_items": 94,
+          "agreement": {
+            "value": 0.8085,
+            "ci95": [
+              0.7234,
+              0.883
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.6595,
+            "ci95": [
+              0.5186,
+              0.7852
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "matrix": [
+              [
+                37.0,
+                3.0,
+                3.0
+              ],
+              [
+                4.0,
+                2.0,
+                1.0
+              ],
+              [
+                6.0,
+                1.0,
+                37.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "binary": {
+          "n_comparisons": 83.0,
+          "n_items": 83,
+          "agreement": {
+            "value": 0.8916,
+            "ci95": [
+              0.8193,
+              0.9518
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.7834,
+            "ci95": [
+              0.6382,
+              0.9029
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "B"
+            ],
+            "matrix": [
+              [
+                37.0,
+                3.0
+              ],
+              [
+                6.0,
+                37.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "gpt4_inconsistent_share": 0.068,
+        "items": 103
+      },
+      "math/1": {
+        "three_class": {
+          "n_comparisons": 87.0,
+          "n_items": 87,
+          "agreement": {
+            "value": 0.7241,
+            "ci95": [
+              0.6322,
+              0.8161
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.5944,
+            "ci95": [
+              0.4611,
+              0.7251
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "matrix": [
+              [
+                20.0,
+                8.0,
+                1.0
+              ],
+              [
+                1.0,
+                21.0,
+                1.0
+              ],
+              [
+                1.0,
+                12.0,
+                22.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "binary": {
+          "n_comparisons": 44.0,
+          "n_items": 44,
+          "agreement": {
+            "value": 0.9545,
+            "ci95": [
+              0.8864,
+              1.0
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.9089,
+            "ci95": [
+              0.7679,
+              1.0
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "B"
+            ],
+            "matrix": [
+              [
+                20.0,
+                1.0
+              ],
+              [
+                1.0,
+                22.0
+              ]
+            ]
+          },
+          "flag": null
+        },
+        "gpt4_inconsistent_share": 0.2059,
+        "items": 102
+      },
+      "math/2": {
+        "three_class": {
+          "n_comparisons": 93.0,
+          "n_items": 93,
+          "agreement": {
+            "value": 0.6129,
+            "ci95": [
+              0.5054,
+              0.7204
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.407,
+            "ci95": [
+              0.2439,
+              0.5632
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "matrix": [
+              [
+                19.0,
+                10.0,
+                3.0
+              ],
+              [
+                4.0,
+                25.0,
+                7.0
+              ],
+              [
+                0.0,
+                12.0,
+                13.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "binary": {
+          "n_comparisons": 35.0,
+          "n_items": 35,
+          "agreement": {
+            "value": 0.9143,
+            "ci95": [
+              0.8,
+              1.0
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.8247,
+            "ci95": [
+              0.6142,
+              1.0
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "B"
+            ],
+            "matrix": [
+              [
+                19.0,
+                3.0
+              ],
+              [
+                0.0,
+                13.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "gpt4_inconsistent_share": 0.2,
+        "items": 100
+      },
+      "reasoning/1": {
+        "three_class": {
+          "n_comparisons": 89.0,
+          "n_items": 89,
+          "agreement": {
+            "value": 0.7528,
+            "ci95": [
+              0.6629,
+              0.8427
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.615,
+            "ci95": [
+              0.4602,
+              0.7468
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "matrix": [
+              [
+                20.0,
+                4.0,
+                0.0
+              ],
+              [
+                9.0,
+                30.0,
+                4.0
+              ],
+              [
+                0.0,
+                5.0,
+                17.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "binary": {
+          "n_comparisons": 37.0,
+          "n_items": 37,
+          "agreement": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "B"
+            ],
+            "matrix": [
+              [
+                20.0,
+                0.0
+              ],
+              [
+                0.0,
+                17.0
+              ]
+            ]
+          },
+          "flag": "no disagreements in sample: bootstrap CI not informative"
+        },
+        "gpt4_inconsistent_share": 0.1346,
+        "items": 104
+      },
+      "reasoning/2": {
+        "three_class": {
+          "n_comparisons": 86.0,
+          "n_items": 86,
+          "agreement": {
+            "value": 0.6395,
+            "ci95": [
+              0.5349,
+              0.7442
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.438,
+            "ci95": [
+              0.2709,
+              0.5976
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "matrix": [
+              [
+                18.0,
+                9.0,
+                1.0
+              ],
+              [
+                4.0,
+                25.0,
+                9.0
+              ],
+              [
+                0.0,
+                8.0,
+                12.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "binary": {
+          "n_comparisons": 31.0,
+          "n_items": 31,
+          "agreement": {
+            "value": 0.9677,
+            "ci95": [
+              0.9032,
+              1.0
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.933,
+            "ci95": [
+              0.7748,
+              1.0
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "B"
+            ],
+            "matrix": [
+              [
+                18.0,
+                1.0
+              ],
+              [
+                0.0,
+                12.0
+              ]
+            ]
+          },
+          "flag": null
+        },
+        "gpt4_inconsistent_share": 0.3301,
+        "items": 103
+      },
+      "roleplay/1": {
+        "three_class": {
+          "n_comparisons": 105.0,
+          "n_items": 105,
+          "agreement": {
+            "value": 0.6952,
+            "ci95": [
+              0.6,
+              0.781
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.4887,
+            "ci95": [
+              0.3464,
+              0.623
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "matrix": [
+              [
+                39.0,
+                6.0,
+                6.0
+              ],
+              [
+                3.0,
+                3.0,
+                4.0
+              ],
+              [
+                7.0,
+                6.0,
+                31.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "binary": {
+          "n_comparisons": 83.0,
+          "n_items": 83,
+          "agreement": {
+            "value": 0.8434,
+            "ci95": [
+              0.759,
+              0.9157
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.6839,
+            "ci95": [
+              0.5106,
+              0.831
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "B"
+            ],
+            "matrix": [
+              [
+                39.0,
+                6.0
+              ],
+              [
+                7.0,
+                31.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "gpt4_inconsistent_share": 0.1441,
+        "items": 111
+      },
+      "roleplay/2": {
+        "three_class": {
+          "n_comparisons": 99.0,
+          "n_items": 99,
+          "agreement": {
+            "value": 0.697,
+            "ci95": [
+              0.6061,
+              0.7879
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.4806,
+            "ci95": [
+              0.3378,
+              0.6171
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "matrix": [
+              [
+                37.0,
+                6.0,
+                8.0
+              ],
+              [
+                3.0,
+                2.0,
+                4.0
+              ],
+              [
+                6.0,
+                3.0,
+                30.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "binary": {
+          "n_comparisons": 81.0,
+          "n_items": 81,
+          "agreement": {
+            "value": 0.8272,
+            "ci95": [
+              0.7407,
+              0.9136
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.6519,
+            "ci95": [
+              0.4656,
+              0.8202
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "B"
+            ],
+            "matrix": [
+              [
+                37.0,
+                8.0
+              ],
+              [
+                6.0,
+                30.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "gpt4_inconsistent_share": 0.1182,
+        "items": 110
+      },
+      "stem/1": {
+        "three_class": {
+          "n_comparisons": 90.0,
+          "n_items": 90,
+          "agreement": {
+            "value": 0.7556,
+            "ci95": [
+              0.6667,
+              0.8444
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.587,
+            "ci95": [
+              0.4538,
+              0.731
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "matrix": [
+              [
+                34.0,
+                4.0,
+                2.0
+              ],
+              [
+                1.0,
+                2.0,
+                3.0
+              ],
+              [
+                5.0,
+                7.0,
+                32.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "binary": {
+          "n_comparisons": 73.0,
+          "n_items": 73,
+          "agreement": {
+            "value": 0.9041,
+            "ci95": [
+              0.8356,
+              0.9589
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.8084,
+            "ci95": [
+              0.6704,
+              0.9179
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "B"
+            ],
+            "matrix": [
+              [
+                34.0,
+                2.0
+              ],
+              [
+                5.0,
+                32.0
+              ]
+            ]
+          },
+          "flag": null
+        },
+        "gpt4_inconsistent_share": 0.1619,
+        "items": 105
+      },
+      "stem/2": {
+        "three_class": {
+          "n_comparisons": 98.0,
+          "n_items": 98,
+          "agreement": {
+            "value": 0.7653,
+            "ci95": [
+              0.6837,
+              0.8469
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.5971,
+            "ci95": [
+              0.4648,
+              0.7204
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "matrix": [
+              [
+                40.0,
+                5.0,
+                3.0
+              ],
+              [
+                5.0,
+                2.0,
+                2.0
+              ],
+              [
+                4.0,
+                4.0,
+                33.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "binary": {
+          "n_comparisons": 80.0,
+          "n_items": 80,
+          "agreement": {
+            "value": 0.9125,
+            "ci95": [
+              0.8375,
+              0.9625
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.8237,
+            "ci95": [
+              0.6762,
+              0.9251
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "B"
+            ],
+            "matrix": [
+              [
+                40.0,
+                3.0
+              ],
+              [
+                4.0,
+                33.0
+              ]
+            ]
+          },
+          "flag": null
+        },
+        "gpt4_inconsistent_share": 0.1154,
+        "items": 104
+      },
+      "writing/1": {
+        "three_class": {
+          "n_comparisons": 84.0,
+          "n_items": 84,
+          "agreement": {
+            "value": 0.6548,
+            "ci95": [
+              0.5595,
+              0.75
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.43,
+            "ci95": [
+              0.2762,
+              0.5793
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "matrix": [
+              [
+                27.0,
+                3.0,
+                8.0
+              ],
+              [
+                4.0,
+                4.0,
+                5.0
+              ],
+              [
+                7.0,
+                2.0,
+                24.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "binary": {
+          "n_comparisons": 66.0,
+          "n_items": 66,
+          "agreement": {
+            "value": 0.7727,
+            "ci95": [
+              0.6667,
+              0.8636
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.5446,
+            "ci95": [
+              0.3315,
+              0.7278
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "B"
+            ],
+            "matrix": [
+              [
+                27.0,
+                8.0
+              ],
+              [
+                7.0,
+                24.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "gpt4_inconsistent_share": 0.1122,
+        "items": 98
+      },
+      "writing/2": {
+        "three_class": {
+          "n_comparisons": 85.0,
+          "n_items": 85,
+          "agreement": {
+            "value": 0.6588,
+            "ci95": [
+              0.5529,
+              0.7529
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.396,
+            "ci95": [
+              0.2296,
+              0.5493
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "tie",
+              "B"
+            ],
+            "matrix": [
+              [
+                33.0,
+                3.0,
+                10.0
+              ],
+              [
+                4.0,
+                2.0,
+                3.0
+              ],
+              [
+                8.0,
+                1.0,
+                21.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "binary": {
+          "n_comparisons": 72.0,
+          "n_items": 72,
+          "agreement": {
+            "value": 0.75,
+            "ci95": [
+              0.6528,
+              0.8472
+            ],
+            "undefined_resamples": 0
+          },
+          "kappa": {
+            "value": 0.4861,
+            "ci95": [
+              0.2746,
+              0.6887
+            ],
+            "undefined_resamples": 0
+          },
+          "confusion": {
+            "rows_human": [
+              "A",
+              "B"
+            ],
+            "cols_judge": [
+              "A",
+              "B"
+            ],
+            "matrix": [
+              [
+                33.0,
+                10.0
+              ],
+              [
+                8.0,
+                21.0
+              ]
+            ]
+          },
+          "flag": "wide"
+        },
+        "gpt4_inconsistent_share": 0.0928,
+        "items": 97
+      }
+    }
+  },
+  "7_position_bias": {
+    "gpt4_verdicts": 2400,
+    "order_inconsistent": 380,
+    "order_inconsistent_share": 0.1583,
+    "gpt4_label_counts": {
+      "consistent A or B": 1800,
+      "consistent tie": 220,
+      "inconsistent": 380
+    },
+    "by_turn": {
+      "1": 0.1567,
+      "2": 0.16
+    },
+    "by_category": {
+      "writing": 0.09,
+      "roleplay": 0.1367,
+      "stem": 0.1367,
+      "humanities": 0.14,
+      "extraction": 0.15,
+      "math": 0.19,
+      "coding": 0.1967,
+      "reasoning": 0.2267
+    },
+    "matched_items_inconsistent": 255,
+    "expert_majority_on_inconsistent_items": {
+      "tie": 0.3059,
+      "A": 0.2902,
+      "B": 0.2275,
+      "no majority": 0.1765
+    },
+    "expert_majority_on_consistent_items": {
+      "A": 0.3991,
+      "B": 0.3476,
+      "tie": 0.1538,
+      "no majority": 0.0994
+    },
+    "expert_votes_on_inconsistent_items": {
+      "tie": 0.3521,
+      "A": 0.3357,
+      "B": 0.3122
+    },
+    "expert_votes_on_consistent_items": {
+      "A": 0.4224,
+      "B": 0.3885,
+      "tie": 0.1891
+    }
+  },
+  "sensitivity": {
+    "authors_included_as_humans": {
+      "three_class": {
+        "n_items": 1612,
+        "agreement": {
+          "value": 0.7128,
+          "ci95": [
+            0.6917,
+            0.7339
+          ],
+          "undefined_resamples": 0
+        },
+        "kappa": {
+          "value": 0.5572,
+          "ci95": [
+            0.5244,
+            0.5894
+          ],
+          "undefined_resamples": 0
+        }
+      },
+      "binary": {
+        "n_items": 1078,
+        "agreement": {
+          "value": 0.884,
+          "ci95": [
+            0.8646,
+            0.9026
+          ],
+          "undefined_resamples": 0
+        },
+        "kappa": {
+          "value": 0.767,
+          "ci95": [
+            0.7279,
+            0.8041
+          ],
+          "undefined_resamples": 0
+        }
+      }
+    },
+    "no_majority_counted_as_tie": {
+      "three_class": {
+        "n_items": 1633,
+        "agreement": {
+          "value": 0.6663,
+          "ci95": [
+            0.6436,
+            0.6895
+          ],
+          "undefined_resamples": 0
+        },
+        "kappa": {
+          "value": 0.4943,
+          "ci95": [
+            0.4609,
+            0.5298
+          ],
+          "undefined_resamples": 0
+        }
+      },
+      "binary": {
+        "n_items": 984,
+        "agreement": {
+          "value": 0.874,
+          "ci95": [
+            0.8536,
+            0.8943
+          ],
+          "undefined_resamples": 0
+        },
+        "kappa": {
+          "value": 0.7463,
+          "ci95": [
+            0.7033,
+            0.7874
+          ],
+          "undefined_resamples": 0
+        }
+      }
+    },
+    "gpt4_inconsistent_items_dropped": {
+      "three_class": {
+        "n_items": 1241,
+        "agreement": {
+          "value": 0.7631,
+          "ci95": [
+            0.7405,
+            0.7865
+          ],
+          "undefined_resamples": 0
+        },
+        "kappa": {
+          "value": 0.6112,
+          "ci95": [
+            0.5749,
+            0.6483
+          ],
+          "undefined_resamples": 0
+        }
+      },
+      "binary": {
+        "n_items": 984,
+        "agreement": {
+          "value": 0.874,
+          "ci95": [
+            0.8537,
+            0.8943
+          ],
+          "undefined_resamples": 0
+        },
+        "kappa": {
+          "value": 0.7463,
+          "ci95": [
+            0.7045,
+            0.7884
+          ],
+          "undefined_resamples": 0
+        }
+      }
+    },
+    "orientation_free_kappa": {
+      "three_class": 0.5463,
+      "binary": 0.748
+    }
+  }
+}

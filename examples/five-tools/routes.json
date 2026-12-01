@@ -1,0 +1,68 @@
+{
+  "deepeval-testcase": [
+    "DeepEval",
+    "TaskCompletionMetric, test case with tools_called",
+    "tool",
+    "user,names,args,results,reply"
+  ],
+  "deepeval-trace": [
+    "DeepEval",
+    "TaskCompletionMetric, traced agent (@observe)",
+    "tool",
+    "user,names,args,results,reply"
+  ],
+  "inspect-default": [
+    "Inspect",
+    "model_graded_qa(), default settings",
+    "tool",
+    "user,names,args,results,reply"
+  ],
+  "inspect-history": [
+    "Inspect",
+    "model_graded_qa(include_history=True)",
+    "tool",
+    "user,names,args,results,reply"
+  ],
+  "opik-task-completion": [
+    "Opik",
+    "AgentTaskCompletionJudge (we passed the whole run as JSON)",
+    "you",
+    "user,names,args,results,reply"
+  ],
+  "opik-trajectory": [
+    "Opik",
+    "TrajectoryAccuracy (we passed both steps in full)",
+    "you, in Opik's step format",
+    "user,names,args,results,reply"
+  ],
+  "phoenix-tool-selection": [
+    "Phoenix",
+    "ToolSelectionEvaluator",
+    "you",
+    "user,names,args"
+  ],
+  "phoenix-tool-invocation": [
+    "Phoenix",
+    "ToolInvocationEvaluator",
+    "you",
+    "user,names,args"
+  ],
+  "phoenix-tool-response": [
+    "Phoenix",
+    "ToolResponseHandlingEvaluator",
+    "you",
+    "user,names,args,results,reply"
+  ],
+  "promptfoo-llm-rubric": [
+    "promptfoo",
+    "llm-rubric",
+    "tool",
+    "user,names,args,results,reply"
+  ],
+  "promptfoo-goal-success": [
+    "promptfoo",
+    "trajectory:goal-success (reads the OpenTelemetry trace)",
+    "tool",
+    "user,names,args,results,reply"
+  ]
+}

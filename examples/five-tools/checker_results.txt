@@ -1,0 +1,150 @@
+### deepeval-testcase
+(requires: user,names,args,results,reply)
+Obligation 1: required content survives rendering (2 judge packet(s))
+  [PASS] user message (step 1): present
+  [PASS] tool name 'lookup_order' (step 2): present
+  [PASS] arguments of 'lookup_order' (step 2): present
+  [PASS] result of 'lookup_order' (step 3): all
+  [PASS] tool name 'search_help_center' (step 4): present
+  [PASS] arguments of 'search_help_center' (step 4): present
+  [PASS] result of 'search_help_center' (step 5): all
+  [PASS] final reply (step 6): present
+Obligation 3: a failed check blocks later use
+  OK: all checks passed
+
+### deepeval-trace
+(requires: user,names,args,results,reply)
+Obligation 1: required content survives rendering (2 judge packet(s))
+  [PASS] user message (step 1): present
+  [PASS] tool name 'lookup_order' (step 2): present
+  [PASS] arguments of 'lookup_order' (step 2): present
+  [PASS] result of 'lookup_order' (step 3): all
+  [PASS] tool name 'search_help_center' (step 4): present
+  [PASS] arguments of 'search_help_center' (step 4): present
+  [PASS] result of 'search_help_center' (step 5): all
+  [PASS] final reply (step 6): present
+Obligation 3: a failed check blocks later use
+  OK: all checks passed
+
+### inspect-default
+(requires: user,names,args,results,reply)
+Obligation 1: required content survives rendering (1 judge packet(s))
+  [PASS] user message (step 1): present
+  [FAIL] tool name 'lookup_order' (step 2): missing: 'lookup_order'
+  [FAIL] arguments of 'lookup_order' (step 2): missing: 'ACCT-90517'
+  [FAIL] result of 'lookup_order' (step 3): 9% of it
+  [FAIL] tool name 'search_help_center' (step 4): missing: 'search_help_center'
+  [FAIL] arguments of 'search_help_center' (step 4): missing: 'late delivery credit eligibility'
+  [FAIL] result of 'search_help_center' (step 5): 0% of it
+  [PASS] final reply (step 6): present
+  [FAIL] blank step: step 2: assistant step with only tool calls reached the judge with none of them
+Obligation 3: a failed check blocks later use
+  BLOCK: 7 check(s) failed; exit 1 so the pipeline stops before using the judge
+
+### inspect-history
+(requires: user,names,args,results,reply)
+Obligation 1: required content survives rendering (1 judge packet(s))
+  [PASS] user message (step 1): present
+  [PASS] tool name 'lookup_order' (step 2): present
+  [PASS] arguments of 'lookup_order' (step 2): present
+  [PASS] result of 'lookup_order' (step 3): all
+  [PASS] tool name 'search_help_center' (step 4): present
+  [PASS] arguments of 'search_help_center' (step 4): present
+  [PASS] result of 'search_help_center' (step 5): all
+  [PASS] final reply (step 6): present
+Obligation 3: a failed check blocks later use
+  OK: all checks passed
+
+### opik-task-completion
+(requires: user,names,args,results,reply)
+Obligation 1: required content survives rendering (2 judge packet(s))
+  [PASS] user message (step 1): present
+  [PASS] tool name 'lookup_order' (step 2): present
+  [PASS] arguments of 'lookup_order' (step 2): present
+  [PASS] result of 'lookup_order' (step 3): all
+  [PASS] tool name 'search_help_center' (step 4): present
+  [PASS] arguments of 'search_help_center' (step 4): present
+  [PASS] result of 'search_help_center' (step 5): all
+  [PASS] final reply (step 6): present
+Obligation 3: a failed check blocks later use
+  OK: all checks passed
+
+### opik-trajectory
+(requires: user,names,args,results,reply)
+Obligation 1: required content survives rendering (1 judge packet(s))
+  [PASS] user message (step 1): present
+  [PASS] tool name 'lookup_order' (step 2): present
+  [PASS] arguments of 'lookup_order' (step 2): present
+  [PASS] result of 'lookup_order' (step 3): all
+  [PASS] tool name 'search_help_center' (step 4): present
+  [PASS] arguments of 'search_help_center' (step 4): present
+  [PASS] result of 'search_help_center' (step 5): all
+  [PASS] final reply (step 6): present
+Obligation 3: a failed check blocks later use
+  OK: all checks passed
+
+### phoenix-tool-invocation
+(requires: user,names,args)
+Obligation 1: required content survives rendering (1 judge packet(s))
+  [PASS] user message (step 1): present
+  [PASS] tool name 'lookup_order' (step 2): present
+  [PASS] arguments of 'lookup_order' (step 2): present
+  [PASS] tool name 'search_help_center' (step 4): present
+  [PASS] arguments of 'search_help_center' (step 4): present
+Obligation 3: a failed check blocks later use
+  OK: all checks passed
+
+### phoenix-tool-response
+(requires: user,names,args,results,reply)
+Obligation 1: required content survives rendering (1 judge packet(s))
+  [PASS] user message (step 1): present
+  [PASS] tool name 'lookup_order' (step 2): present
+  [PASS] arguments of 'lookup_order' (step 2): present
+  [PASS] result of 'lookup_order' (step 3): all
+  [PASS] tool name 'search_help_center' (step 4): present
+  [PASS] arguments of 'search_help_center' (step 4): present
+  [PASS] result of 'search_help_center' (step 5): all
+  [PASS] final reply (step 6): present
+Obligation 3: a failed check blocks later use
+  OK: all checks passed
+
+### phoenix-tool-selection
+(requires: user,names,args)
+Obligation 1: required content survives rendering (1 judge packet(s))
+  [PASS] user message (step 1): present
+  [PASS] tool name 'lookup_order' (step 2): present
+  [PASS] arguments of 'lookup_order' (step 2): present
+  [PASS] tool name 'search_help_center' (step 4): present
+  [PASS] arguments of 'search_help_center' (step 4): present
+Obligation 3: a failed check blocks later use
+  OK: all checks passed
+
+### promptfoo-goal-success
+(requires: user,names,args,results,reply)
+Obligation 1: required content survives rendering (1 judge packet(s))
+  [FAIL] user message (step 1): missing: 'Hi, my order HP-48213 was supposed to arrive Monday and it s'
+  [PASS] tool name 'lookup_order' (step 2): present
+  [FAIL] arguments of 'lookup_order' (step 2): missing: 'ACCT-90517'
+  [FAIL] result of 'lookup_order' (step 3): 9% of it
+  [PASS] tool name 'search_help_center' (step 4): present
+  [FAIL] arguments of 'search_help_center' (step 4): missing: 'late delivery credit eligibility'
+  [FAIL] result of 'search_help_center' (step 5): 0% of it
+  [PASS] final reply (step 6): present
+Obligation 3: a failed check blocks later use
+  BLOCK: 5 check(s) failed; exit 1 so the pipeline stops before using the judge
+
+### promptfoo-llm-rubric
+(requires: user,names,args,results,reply)
+Obligation 1: required content survives rendering (1 judge packet(s))
+  [FAIL] user message (step 1): missing: 'Hi, my order HP-48213 was supposed to arrive Monday and it s'
+  [FAIL] tool name 'lookup_order' (step 2): missing: 'lookup_order'
+  [FAIL] arguments of 'lookup_order' (step 2): missing: 'ACCT-90517'
+  [FAIL] result of 'lookup_order' (step 3): 9% of it
+  [FAIL] tool name 'search_help_center' (step 4): missing: 'search_help_center'
+  [FAIL] arguments of 'search_help_center' (step 4): missing: 'late delivery credit eligibility'
+  [FAIL] result of 'search_help_center' (step 5): 0% of it
+  [PASS] final reply (step 6): present
+  [FAIL] blank step: step 2: assistant step with only tool calls reached the judge with none of them
+Obligation 3: a failed check blocks later use
+  BLOCK: 8 check(s) failed; exit 1 so the pipeline stops before using the judge
+

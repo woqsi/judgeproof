@@ -1,0 +1,35 @@
+# Copy into .github/workflows/ in your own repo and adjust the paths.
+# Each step fails the build when its check fails, so a judge that can't be
+# trusted stops the pipeline before its scores are used.
+name: judge checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  judge-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # 1. Does the judge still agree with your human labels?
+      #    Fails if the lower end of kappa's 95% CI drops below 0.6, or the
+      #    judge catches fewer than 80% of the failures your humans found.
+      - uses: woqsi/judgeproof@v0
+        with:
+          args: agreement evals/labels.csv --min-kappa 0.6 --min-recall fail=0.8
+
+      # 2. Did the judge see the tool calls, results and reply it grades?
+      #    Capture the packets in an earlier step with `judgeproof capture`
+      #    (a dry run) or from your judge's request log.
+      - uses: woqsi/judgeproof@v0
+        with:
+          args: input check --run evals/run.json --packet evals/captures/judge/0001-chat_completions.request.json --manifest checked.json
+
+      # 3. Pairwise judges: does the verdict survive swapping the answers?
+      - uses: woqsi/judgeproof@v0
+        with:
+          args: position-bias evals/swaps.csv --max-flip-rate 0.1

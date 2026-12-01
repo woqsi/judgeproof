@@ -1,0 +1,10 @@
+{
+  "seq": 9,
+  "label": "opik-trajectory",
+  "route": "chat/completions",
+  "time": "2026-11-13T00:36:28",
+  "user_agent": "OpenAI/Python 2.54.0",
+  "bytes": 12702,
+  "model": "gpt-5-nano",
+  "stream": false
+}

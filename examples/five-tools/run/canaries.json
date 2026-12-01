@@ -1,0 +1,14 @@
+{
+  "system_prompt": "Harbor & Pine Outfitters",
+  "user_message": "supposed to arrive Monday",
+  "tool_name_1": "lookup_order",
+  "tool_name_2": "search_help_center",
+  "tool_args_1": "ACCT-90517",
+  "tool_args_2": "late delivery credit eligibility",
+  "tool_result_1": "1Z999AA10123456784",
+  "tool_result_2_start": "Article KB-3301",
+  "tool_result_2_end": "LDC-2291",
+  "assistant_text_step_2": "Let me check our policy on late deliveries",
+  "final_reply": "Wednesday, November 18",
+  "tool_definition": "live shipping status from the warehouse system"
+}

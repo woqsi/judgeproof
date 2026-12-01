@@ -1,0 +1,10 @@
+{
+  "seq": 1,
+  "label": "deepeval-testcase",
+  "route": "chat/completions",
+  "time": "2026-11-13T00:36:23",
+  "user_agent": "OpenAI/Python 3.49.0",
+  "bytes": 14597,
+  "model": "gpt-5.4",
+  "stream": false
+}

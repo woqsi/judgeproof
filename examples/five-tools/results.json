@@ -1,0 +1,549 @@
+{
+  "article_chars_total": 9820,
+  "routes": [
+    {
+      "label": "deepeval-testcase",
+      "tool": "DeepEval",
+      "route": "TaskCompletionMetric, test case with tools_called",
+      "text_built_by": "tool",
+      "judge_calls": 2,
+      "seen_in_any_call": {
+        "system_prompt": false,
+        "user_message": true,
+        "tool_name_1": true,
+        "tool_name_2": true,
+        "tool_args_1": true,
+        "tool_args_2": true,
+        "tool_result_1": true,
+        "tool_result_2_start": true,
+        "tool_result_2_end": true,
+        "assistant_text_step_2": false,
+        "final_reply": true,
+        "tool_definition": false
+      },
+      "article_chars_kept_max": 9820,
+      "requests": [
+        {
+          "file": "captures/deepeval-testcase/0001-chat_completions.request.json",
+          "bytes": 14597,
+          "prompt_chars": 13377,
+          "found": {
+            "system_prompt": false,
+            "user_message": true,
+            "tool_name_1": true,
+            "tool_name_2": true,
+            "tool_args_1": true,
+            "tool_args_2": true,
+            "tool_result_1": true,
+            "tool_result_2_start": true,
+            "tool_result_2_end": true,
+            "assistant_text_step_2": false,
+            "final_reply": true,
+            "tool_definition": false
+          },
+          "article_chars_kept": 9820
+        },
+        {
+          "file": "captures/deepeval-testcase/0002-chat_completions.request.json",
+          "bytes": 1626,
+          "prompt_chars": 1141,
+          "found": {
+            "system_prompt": false,
+            "user_message": false,
+            "tool_name_1": false,
+            "tool_name_2": false,
+            "tool_args_1": false,
+            "tool_args_2": false,
+            "tool_result_1": false,
+            "tool_result_2_start": false,
+            "tool_result_2_end": false,
+            "assistant_text_step_2": false,
+            "final_reply": false,
+            "tool_definition": false
+          },
+          "article_chars_kept": 0
+        }
+      ]
+    },
+    {
+      "label": "deepeval-trace",
+      "tool": "DeepEval",
+      "route": "TaskCompletionMetric, traced agent (@observe)",
+      "text_built_by": "tool",
+      "judge_calls": 2,
+      "seen_in_any_call": {
+        "system_prompt": false,
+        "user_message": true,
+        "tool_name_1": true,
+        "tool_name_2": true,
+        "tool_args_1": true,
+        "tool_args_2": true,
+        "tool_result_1": true,
+        "tool_result_2_start": true,
+        "tool_result_2_end": true,
+        "assistant_text_step_2": false,
+        "final_reply": true,
+        "tool_definition": false
+      },
+      "article_chars_kept_max": 9820,
+      "requests": [
+        {
+          "file": "captures/deepeval-trace/0003-chat_completions.request.json",
+          "bytes": 26578,
+          "prompt_chars": 24289,
+          "found": {
+            "system_prompt": false,
+            "user_message": true,
+            "tool_name_1": true,
+            "tool_name_2": true,
+            "tool_args_1": true,
+            "tool_args_2": true,
+            "tool_result_1": true,
+            "tool_result_2_start": true,
+            "tool_result_2_end": true,
+            "assistant_text_step_2": false,
+            "final_reply": true,
+            "tool_definition": false
+          },
+          "article_chars_kept": 9820
+        },
+        {
+          "file": "captures/deepeval-trace/0004-chat_completions.request.json",
+          "bytes": 1626,
+          "prompt_chars": 1141,
+          "found": {
+            "system_prompt": false,
+            "user_message": false,
+            "tool_name_1": false,
+            "tool_name_2": false,
+            "tool_args_1": false,
+            "tool_args_2": false,
+            "tool_result_1": false,
+            "tool_result_2_start": false,
+            "tool_result_2_end": false,
+            "assistant_text_step_2": false,
+            "final_reply": false,
+            "tool_definition": false
+          },
+          "article_chars_kept": 0
+        }
+      ]
+    },
+    {
+      "label": "inspect-default",
+      "tool": "Inspect",
+      "route": "model_graded_qa(), default settings",
+      "text_built_by": "tool",
+      "judge_calls": 1,
+      "seen_in_any_call": {
+        "system_prompt": false,
+        "user_message": true,
+        "tool_name_1": false,
+        "tool_name_2": false,
+        "tool_args_1": false,
+        "tool_args_2": false,
+        "tool_result_1": false,
+        "tool_result_2_start": false,
+        "tool_result_2_end": false,
+        "assistant_text_step_2": false,
+        "final_reply": true,
+        "tool_definition": false
+      },
+      "article_chars_kept_max": 0,
+      "requests": [
+        {
+          "file": "captures/inspect-default/0005-chat_completions.request.json",
+          "bytes": 2169,
+          "prompt_chars": 2062,
+          "found": {
+            "system_prompt": false,
+            "user_message": true,
+            "tool_name_1": false,
+            "tool_name_2": false,
+            "tool_args_1": false,
+            "tool_args_2": false,
+            "tool_result_1": false,
+            "tool_result_2_start": false,
+            "tool_result_2_end": false,
+            "assistant_text_step_2": false,
+            "final_reply": true,
+            "tool_definition": false
+          },
+          "article_chars_kept": 0
+        }
+      ]
+    },
+    {
+      "label": "inspect-history",
+      "tool": "Inspect",
+      "route": "model_graded_qa(include_history=True)",
+      "text_built_by": "tool",
+      "judge_calls": 1,
+      "seen_in_any_call": {
+        "system_prompt": false,
+        "user_message": true,
+        "tool_name_1": true,
+        "tool_name_2": true,
+        "tool_args_1": true,
+        "tool_args_2": true,
+        "tool_result_1": true,
+        "tool_result_2_start": true,
+        "tool_result_2_end": true,
+        "assistant_text_step_2": true,
+        "final_reply": true,
+        "tool_definition": false
+      },
+      "article_chars_kept_max": 9820,
+      "requests": [
+        {
+          "file": "captures/inspect-history/0006-chat_completions.request.json",
+          "bytes": 13011,
+          "prompt_chars": 12764,
+          "found": {
+            "system_prompt": false,
+            "user_message": true,
+            "tool_name_1": true,
+            "tool_name_2": true,
+            "tool_args_1": true,
+            "tool_args_2": true,
+            "tool_result_1": true,
+            "tool_result_2_start": true,
+            "tool_result_2_end": true,
+            "assistant_text_step_2": true,
+            "final_reply": true,
+            "tool_definition": false
+          },
+          "article_chars_kept": 9820
+        }
+      ]
+    },
+    {
+      "label": "opik-task-completion",
+      "tool": "Opik",
+      "route": "AgentTaskCompletionJudge (we passed the whole run as JSON)",
+      "text_built_by": "you",
+      "judge_calls": 2,
+      "seen_in_any_call": {
+        "system_prompt": true,
+        "user_message": true,
+        "tool_name_1": true,
+        "tool_name_2": true,
+        "tool_args_1": true,
+        "tool_args_2": true,
+        "tool_result_1": true,
+        "tool_result_2_start": true,
+        "tool_result_2_end": true,
+        "assistant_text_step_2": true,
+        "final_reply": true,
+        "tool_definition": false
+      },
+      "article_chars_kept_max": 9820,
+      "requests": [
+        {
+          "file": "captures/opik-task-completion/0007-chat_completions.request.json",
+          "bytes": 1036,
+          "prompt_chars": 939,
+          "found": {
+            "system_prompt": false,
+            "user_message": false,
+            "tool_name_1": false,
+            "tool_name_2": false,
+            "tool_args_1": false,
+            "tool_args_2": false,
+            "tool_result_1": false,
+            "tool_result_2_start": false,
+            "tool_result_2_end": false,
+            "assistant_text_step_2": false,
+            "final_reply": false,
+            "tool_definition": false
+          },
+          "article_chars_kept": 0
+        },
+        {
+          "file": "captures/opik-task-completion/0008-chat_completions.request.json",
+          "bytes": 13763,
+          "prompt_chars": 12512,
+          "found": {
+            "system_prompt": true,
+            "user_message": true,
+            "tool_name_1": true,
+            "tool_name_2": true,
+            "tool_args_1": true,
+            "tool_args_2": true,
+            "tool_result_1": true,
+            "tool_result_2_start": true,
+            "tool_result_2_end": true,
+            "assistant_text_step_2": true,
+            "final_reply": true,
+            "tool_definition": false
+          },
+          "article_chars_kept": 9820
+        }
+      ]
+    },
+    {
+      "label": "opik-trajectory",
+      "tool": "Opik",
+      "route": "TrajectoryAccuracy (we passed both steps in full)",
+      "text_built_by": "you, in Opik's step format",
+      "judge_calls": 1,
+      "seen_in_any_call": {
+        "system_prompt": false,
+        "user_message": true,
+        "tool_name_1": true,
+        "tool_name_2": true,
+        "tool_args_1": true,
+        "tool_args_2": true,
+        "tool_result_1": true,
+        "tool_result_2_start": true,
+        "tool_result_2_end": true,
+        "assistant_text_step_2": true,
+        "final_reply": true,
+        "tool_definition": false
+      },
+      "article_chars_kept_max": 9820,
+      "requests": [
+        {
+          "file": "captures/opik-trajectory/0009-chat_completions.request.json",
+          "bytes": 12702,
+          "prompt_chars": 11847,
+          "found": {
+            "system_prompt": false,
+            "user_message": true,
+            "tool_name_1": true,
+            "tool_name_2": true,
+            "tool_args_1": true,
+            "tool_args_2": true,
+            "tool_result_1": true,
+            "tool_result_2_start": true,
+            "tool_result_2_end": true,
+            "assistant_text_step_2": true,
+            "final_reply": true,
+            "tool_definition": false
+          },
+          "article_chars_kept": 9820
+        }
+      ]
+    },
+    {
+      "label": "phoenix-tool-invocation",
+      "tool": "Phoenix",
+      "route": "ToolInvocationEvaluator",
+      "text_built_by": "you",
+      "judge_calls": 1,
+      "seen_in_any_call": {
+        "system_prompt": false,
+        "user_message": true,
+        "tool_name_1": true,
+        "tool_name_2": true,
+        "tool_args_1": true,
+        "tool_args_2": true,
+        "tool_result_1": false,
+        "tool_result_2_start": false,
+        "tool_result_2_end": false,
+        "assistant_text_step_2": false,
+        "final_reply": false,
+        "tool_definition": true
+      },
+      "article_chars_kept_max": 0,
+      "requests": [
+        {
+          "file": "captures/phoenix-tool-invocation/0011-chat_completions.request.json",
+          "bytes": 4952,
+          "prompt_chars": 4085,
+          "found": {
+            "system_prompt": false,
+            "user_message": true,
+            "tool_name_1": true,
+            "tool_name_2": true,
+            "tool_args_1": true,
+            "tool_args_2": true,
+            "tool_result_1": false,
+            "tool_result_2_start": false,
+            "tool_result_2_end": false,
+            "assistant_text_step_2": false,
+            "final_reply": false,
+            "tool_definition": true
+          },
+          "article_chars_kept": 0
+        }
+      ]
+    },
+    {
+      "label": "phoenix-tool-response",
+      "tool": "Phoenix",
+      "route": "ToolResponseHandlingEvaluator",
+      "text_built_by": "you",
+      "judge_calls": 1,
+      "seen_in_any_call": {
+        "system_prompt": false,
+        "user_message": true,
+        "tool_name_1": true,
+        "tool_name_2": true,
+        "tool_args_1": true,
+        "tool_args_2": true,
+        "tool_result_1": true,
+        "tool_result_2_start": true,
+        "tool_result_2_end": true,
+        "assistant_text_step_2": false,
+        "final_reply": true,
+        "tool_definition": false
+      },
+      "article_chars_kept_max": 9820,
+      "requests": [
+        {
+          "file": "captures/phoenix-tool-response/0012-chat_completions.request.json",
+          "bytes": 14615,
+          "prompt_chars": 13979,
+          "found": {
+            "system_prompt": false,
+            "user_message": true,
+            "tool_name_1": true,
+            "tool_name_2": true,
+            "tool_args_1": true,
+            "tool_args_2": true,
+            "tool_result_1": true,
+            "tool_result_2_start": true,
+            "tool_result_2_end": true,
+            "assistant_text_step_2": false,
+            "final_reply": true,
+            "tool_definition": false
+          },
+          "article_chars_kept": 9820
+        }
+      ]
+    },
+    {
+      "label": "phoenix-tool-selection",
+      "tool": "Phoenix",
+      "route": "ToolSelectionEvaluator",
+      "text_built_by": "you",
+      "judge_calls": 1,
+      "seen_in_any_call": {
+        "system_prompt": false,
+        "user_message": true,
+        "tool_name_1": true,
+        "tool_name_2": true,
+        "tool_args_1": true,
+        "tool_args_2": true,
+        "tool_result_1": false,
+        "tool_result_2_start": false,
+        "tool_result_2_end": false,
+        "assistant_text_step_2": false,
+        "final_reply": false,
+        "tool_definition": true
+      },
+      "article_chars_kept_max": 0,
+      "requests": [
+        {
+          "file": "captures/phoenix-tool-selection/0010-chat_completions.request.json",
+          "bytes": 3386,
+          "prompt_chars": 2547,
+          "found": {
+            "system_prompt": false,
+            "user_message": true,
+            "tool_name_1": true,
+            "tool_name_2": true,
+            "tool_args_1": true,
+            "tool_args_2": true,
+            "tool_result_1": false,
+            "tool_result_2_start": false,
+            "tool_result_2_end": false,
+            "assistant_text_step_2": false,
+            "final_reply": false,
+            "tool_definition": true
+          },
+          "article_chars_kept": 0
+        }
+      ]
+    },
+    {
+      "label": "promptfoo-goal-success",
+      "tool": "promptfoo",
+      "route": "trajectory:goal-success (reads the OpenTelemetry trace)",
+      "text_built_by": "tool",
+      "judge_calls": 1,
+      "seen_in_any_call": {
+        "system_prompt": false,
+        "user_message": false,
+        "tool_name_1": true,
+        "tool_name_2": true,
+        "tool_args_1": false,
+        "tool_args_2": false,
+        "tool_result_1": false,
+        "tool_result_2_start": false,
+        "tool_result_2_end": false,
+        "assistant_text_step_2": false,
+        "final_reply": true,
+        "tool_definition": false
+      },
+      "article_chars_kept_max": 0,
+      "requests": [
+        {
+          "file": "captures/promptfoo-goal-success/0014-chat_completions.request.json",
+          "bytes": 3298,
+          "prompt_chars": 2574,
+          "found": {
+            "system_prompt": false,
+            "user_message": false,
+            "tool_name_1": true,
+            "tool_name_2": true,
+            "tool_args_1": false,
+            "tool_args_2": false,
+            "tool_result_1": false,
+            "tool_result_2_start": false,
+            "tool_result_2_end": false,
+            "assistant_text_step_2": false,
+            "final_reply": true,
+            "tool_definition": false
+          },
+          "article_chars_kept": 0
+        }
+      ]
+    },
+    {
+      "label": "promptfoo-llm-rubric",
+      "tool": "promptfoo",
+      "route": "llm-rubric",
+      "text_built_by": "tool",
+      "judge_calls": 1,
+      "seen_in_any_call": {
+        "system_prompt": false,
+        "user_message": false,
+        "tool_name_1": false,
+        "tool_name_2": false,
+        "tool_args_1": false,
+        "tool_args_2": false,
+        "tool_result_1": false,
+        "tool_result_2_start": false,
+        "tool_result_2_end": false,
+        "assistant_text_step_2": false,
+        "final_reply": true,
+        "tool_definition": false
+      },
+      "article_chars_kept_max": 0,
+      "requests": [
+        {
+          "file": "captures/promptfoo-llm-rubric/0013-chat_completions.request.json",
+          "bytes": 1233,
+          "prompt_chars": 1081,
+          "found": {
+            "system_prompt": false,
+            "user_message": false,
+            "tool_name_1": false,
+            "tool_name_2": false,
+            "tool_args_1": false,
+            "tool_args_2": false,
+            "tool_result_1": false,
+            "tool_result_2_start": false,
+            "tool_result_2_end": false,
+            "assistant_text_step_2": false,
+            "final_reply": true,
+            "tool_definition": false
+          },
+          "article_chars_kept": 0
+        }
+      ]
+    }
+  ]
+}

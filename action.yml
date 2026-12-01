@@ -1,0 +1,42 @@
+# MIT License. Copyright (c) 2026 Woq. See LICENSE.
+name: judgeproof
+description: Checks for your evals. Fails the step when your LLM judge fails a judgeproof check.
+author: Woq
+branding:
+  icon: check-circle
+  color: green
+inputs:
+  args:
+    description: >
+      Arguments for the judgeproof CLI, e.g. "agreement labels.csv --min-kappa 0.6" or
+      "input check --run run.json --packet captures/judge/0001.request.json".
+      Split like a shell would (quotes work); never evaluated by a shell. Don't build it from untrusted input.
+    required: true
+  python-version:
+    description: Python version to run judgeproof on.
+    default: "3.12"
+outputs:
+  exit-code:
+    description: judgeproof's exit code (0 passed, 1 a check failed, 2 bad input).
+    value: ${{ steps.run.outputs.exit-code }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Install judgeproof (the version this action is pinned to)
+      shell: bash
+      run: python -m pip install --disable-pip-version-check --quiet "$GITHUB_ACTION_PATH"
+    - name: Run judgeproof
+      id: run
+      shell: bash
+      env:
+        JP_ARGS: ${{ inputs.args }}
+      run: |
+        mapfile -t argv < <(python -c 'import os, shlex; print("\n".join(shlex.split(os.environ["JP_ARGS"])))')
+        set +e
+        judgeproof "${argv[@]}"
+        code=$?
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+        exit $code

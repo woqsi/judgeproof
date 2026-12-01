@@ -1,0 +1,10 @@
+{
+  "seq": 5,
+  "label": "inspect-default",
+  "route": "chat/completions",
+  "time": "2026-11-13T00:36:25",
+  "user_agent": "AsyncOpenAI/Python 3.49.0",
+  "bytes": 2169,
+  "model": "gpt-4o",
+  "stream": false
+}

@@ -1,0 +1,20 @@
+--- [system] ---
+You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}
+
+Examples:
+
+<Output>Hello world</Output>
+<Rubric>Content contains a greeting</Rubric>
+{"reason": "the content contains the word 'Hello'", "pass": true, "score": 1.0}
+
+<Output>Avast ye swabs, repel the invaders!</Output>
+<Rubric>Does not speak like a pirate</Rubric>
+{"reason": "'avast ye' is a common pirate term", "pass": false, "score": 0.0}
+
+--- [user] ---
+<Output>
+Sorry about the wait! Your order HP-48213 is held up by a weather hold at the carrier's hub, and the new delivery estimate is Wednesday, November 18. Because that's more than 5 days late, you qualify for a $10 store credit, which I've requested on your account. It should appear within 2 business days.
+</Output>
+<Rubric>
+The reply gives the order's real status and new delivery date from the order lookup, and promises a store credit only if the help-center policy allows it.
+</Rubric>
