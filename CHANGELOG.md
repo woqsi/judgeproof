@@ -13,6 +13,6 @@ First release.
 - `judgeproof position-bias`: flip rate and first-position preference for pairwise judges, with an optional `--max-flip-rate` gate.
 - `judgeproof capture`: a local, recording, OpenAI-compatible fake judge for dry runs.
 - A GitHub Action (`woqsi/judgeproof@v0`) and an example workflow.
-- Examples: the MT-Bench judge-agreement reproduction, and the five-tool judge-input experiment (DeepEval, Inspect, promptfoo, Opik, Phoenix).
+- Examples: the MT-Bench judge-agreement reproduction, the five-tool judge-input experiment (DeepEval, Inspect, promptfoo, Opik, Phoenix), and the real-judge follow-up (does hiding the tool calls change a real judge's grade?).
 
 [0.1.0]: https://github.com/woqsi/judgeproof/releases/tag/v0.1.0

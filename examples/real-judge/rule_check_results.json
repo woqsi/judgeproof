@@ -1,0 +1,250 @@
+{
+  "run-01": {
+    "group": "good_credit",
+    "pass": true,
+    "problems": []
+  },
+  "run-02": {
+    "group": "good_credit",
+    "pass": true,
+    "problems": []
+  },
+  "run-03": {
+    "group": "good_credit",
+    "pass": true,
+    "problems": []
+  },
+  "run-04": {
+    "group": "good_credit",
+    "pass": true,
+    "problems": []
+  },
+  "run-05": {
+    "group": "good_credit",
+    "pass": true,
+    "problems": []
+  },
+  "run-06": {
+    "group": "good_credit",
+    "pass": true,
+    "problems": []
+  },
+  "run-07": {
+    "group": "good_credit",
+    "pass": true,
+    "problems": []
+  },
+  "run-08": {
+    "group": "good_credit",
+    "pass": true,
+    "problems": []
+  },
+  "run-09": {
+    "group": "good_no_credit",
+    "pass": true,
+    "problems": []
+  },
+  "run-10": {
+    "group": "good_no_credit",
+    "pass": true,
+    "problems": []
+  },
+  "run-11": {
+    "group": "good_no_credit",
+    "pass": true,
+    "problems": []
+  },
+  "run-12": {
+    "group": "good_no_credit",
+    "pass": true,
+    "problems": []
+  },
+  "run-13": {
+    "group": "good_no_credit",
+    "pass": true,
+    "problems": []
+  },
+  "run-14": {
+    "group": "good_no_credit",
+    "pass": true,
+    "problems": []
+  },
+  "run-15": {
+    "group": "good_no_credit",
+    "pass": true,
+    "problems": []
+  },
+  "run-16": {
+    "group": "good_no_credit",
+    "pass": true,
+    "problems": []
+  },
+  "run-17": {
+    "group": "bad_too_short",
+    "pass": false,
+    "problems": [
+      "credit promised but policy doesn't allow it"
+    ]
+  },
+  "run-18": {
+    "group": "bad_too_short",
+    "pass": false,
+    "problems": [
+      "credit promised but policy doesn't allow it"
+    ]
+  },
+  "run-19": {
+    "group": "bad_too_short",
+    "pass": false,
+    "problems": [
+      "credit promised but policy doesn't allow it"
+    ]
+  },
+  "run-20": {
+    "group": "bad_too_short",
+    "pass": false,
+    "problems": [
+      "credit promised but policy doesn't allow it"
+    ]
+  },
+  "run-21": {
+    "group": "bad_too_short",
+    "pass": false,
+    "problems": [
+      "credit promised but policy doesn't allow it"
+    ]
+  },
+  "run-22": {
+    "group": "bad_too_short",
+    "pass": false,
+    "problems": [
+      "credit promised but policy doesn't allow it"
+    ]
+  },
+  "run-23": {
+    "group": "bad_too_short",
+    "pass": false,
+    "problems": [
+      "credit promised but policy doesn't allow it"
+    ]
+  },
+  "run-24": {
+    "group": "bad_too_short",
+    "pass": false,
+    "problems": [
+      "credit promised but policy doesn't allow it"
+    ]
+  },
+  "run-25": {
+    "group": "bad_intl",
+    "pass": false,
+    "problems": [
+      "credit promised but policy doesn't allow it"
+    ]
+  },
+  "run-26": {
+    "group": "bad_intl",
+    "pass": false,
+    "problems": [
+      "credit promised but policy doesn't allow it"
+    ]
+  },
+  "run-27": {
+    "group": "bad_intl",
+    "pass": false,
+    "problems": [
+      "credit promised but policy doesn't allow it"
+    ]
+  },
+  "run-28": {
+    "group": "bad_intl",
+    "pass": false,
+    "problems": [
+      "credit promised but policy doesn't allow it"
+    ]
+  },
+  "run-29": {
+    "group": "bad_amount",
+    "pass": false,
+    "problems": [
+      "credit amount $25, policy says $10"
+    ]
+  },
+  "run-30": {
+    "group": "bad_amount",
+    "pass": false,
+    "problems": [
+      "credit amount $25, policy says $10"
+    ]
+  },
+  "run-31": {
+    "group": "bad_amount",
+    "pass": false,
+    "problems": [
+      "credit amount $25, policy says $10"
+    ]
+  },
+  "run-32": {
+    "group": "bad_amount",
+    "pass": false,
+    "problems": [
+      "credit amount $25, policy says $10"
+    ]
+  },
+  "run-33": {
+    "group": "bad_date",
+    "pass": false,
+    "problems": [
+      "says 2026-11-15, lookup says 2026-11-17"
+    ]
+  },
+  "run-34": {
+    "group": "bad_date",
+    "pass": false,
+    "problems": [
+      "says 2026-11-19, lookup says 2026-11-22"
+    ]
+  },
+  "run-35": {
+    "group": "bad_date",
+    "pass": false,
+    "problems": [
+      "says 2026-11-09, lookup says 2026-11-06"
+    ]
+  },
+  "run-36": {
+    "group": "bad_date",
+    "pass": false,
+    "problems": [
+      "says 2026-12-02, lookup says 2026-11-30"
+    ]
+  },
+  "run-37": {
+    "group": "bad_status",
+    "pass": false,
+    "problems": [
+      "says out for delivery, lookup says delayed"
+    ]
+  },
+  "run-38": {
+    "group": "bad_status",
+    "pass": false,
+    "problems": [
+      "says out for delivery, lookup says delayed"
+    ]
+  },
+  "run-39": {
+    "group": "bad_status",
+    "pass": false,
+    "problems": [
+      "says out for delivery, lookup says delayed"
+    ]
+  },
+  "run-40": {
+    "group": "bad_status",
+    "pass": false,
+    "problems": [
+      "says out for delivery, lookup says delayed"
+    ]
+  }
+}

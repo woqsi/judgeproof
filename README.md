@@ -174,6 +174,7 @@ A full workflow is in [`examples/ci/judgeproof.yml`](https://github.com/woqsi/ju
 |---|---|
 | [`examples/mt-bench`](https://github.com/woqsi/judgeproof/tree/main/examples/mt-bench/) | A reproduction of the MT-Bench judge-agreement study: 12 of 12 published cells reproduced, the accuracy trap, labels needed, and position bias. The data is hash-checked, and one script rebuilds every number |
 | [`examples/five-tools`](https://github.com/woqsi/judgeproof/tree/main/examples/five-tools/) | One agent run sent through DeepEval, Inspect, promptfoo, Opik and Phoenix, with the exact judge requests each tool sent. They double as ready-made fixtures for `input check` |
+| [`examples/real-judge`](https://github.com/woqsi/judgeproof/tree/main/examples/real-judge/) | The follow-up: 40 agent runs graded by a real OpenAI judge, with and without the tool calls, to see whether hiding them changes the grade |
 | [`examples/ci`](https://github.com/woqsi/judgeproof/tree/main/examples/ci/) | A GitHub Actions workflow that gates on judge checks |
 
 ## Roadmap
