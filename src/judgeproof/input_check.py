@@ -58,18 +58,35 @@ def load_run(path: pathlib.Path) -> list[dict]:
     return messages
 
 
-def _strings(node, out: list[str]) -> None:
+_SKIP_KEYS = ("model", "temperature", "seed", "stream", "n", "top_p", "max_tokens", "response_format",
+              "tools", "tool_choice")
+# Keyed copies are added for scalars up to this length; longer strings are
+# prompt text, kept as text only.
+_KEYED_MAX = 300
+
+
+def _strings(node, out: list[str], key=None) -> None:
+    """Flatten a JSON request body into text the checks can search. Every
+    string is kept as text, and each scalar that sits under a key is also
+    written as `"key": value`, so a call sent as an object (Anthropic tool_use
+    input, Gemini functionCall args, an object-valued tool result) keeps its
+    keys and can be matched by the keyed rules."""
+    if isinstance(node, bool) or node is None:
+        return
     if isinstance(node, str):
         out.append(node)
+        if key is not None and len(node) <= _KEYED_MAX:
+            out.append(f"{json.dumps(key)}: {json.dumps(node, ensure_ascii=False)}")
+    elif isinstance(node, (int, float)):
+        out.append(f"{json.dumps(key)}: {node}" if key is not None else str(node))
     elif isinstance(node, dict):
-        for key, value in node.items():
-            if key in ("model", "temperature", "seed", "stream", "n", "top_p", "max_tokens", "response_format",
-                       "tools", "tool_choice"):
+        for k, value in node.items():
+            if k in _SKIP_KEYS:
                 continue
-            _strings(value, out)
+            _strings(value, out, str(k))
     elif isinstance(node, list):
         for value in node:
-            _strings(value, out)
+            _strings(value, out, key)
 
 
 def packet_text(raw: bytes, path: pathlib.Path) -> str:

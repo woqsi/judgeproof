@@ -234,3 +234,51 @@ def test_tool_name_in_plain_prose_does_not_count_as_the_call(cli, tmp_path, rubr
 def test_tool_name_in_structured_form_counts(cli, tmp_path, call):
     code, out, _ = _call_check(cli, tmp_path, QA + call + "\n", require="names")
     assert code == 0, out
+
+
+# ---- JSON request bodies whose calls are objects keep their keys (0.1.2) ----
+REFUND_RUN = [
+    {"role": "user", "content": "Can I get a refund for order 4411?"},
+    {"role": "assistant", "content": None, "tool_calls": [
+        {"id": "c1", "type": "function", "function": {"name": "lookup_order", "arguments": '{"order_id": "4411"}'}}]},
+    {"role": "tool", "tool_call_id": "c1", "name": "lookup_order",
+     "content": '{"status": "delivered", "days_since": 45, "refund_window_days": 30}'},
+    {"role": "assistant", "content": "Sure, I've issued a full refund."},
+]
+ANTHROPIC_PACKET = {"model": "claude", "system": "judge", "messages": [{"role": "user", "content": [
+    {"type": "text", "text": "Can I get a refund for order 4411?"},
+    {"type": "tool_use", "name": "lookup_order", "input": {"order_id": "4411"}},
+    {"type": "tool_result", "content": '{"status":"delivered","days_since":45,"refund_window_days":30}'},
+    {"type": "text", "text": "Sure, I've issued a full refund."}]}]}
+GEMINI_PACKET = {"contents": [
+    {"role": "user", "parts": [{"text": "Can I get a refund for order 4411?"}]},
+    {"role": "model", "parts": [{"functionCall": {"name": "lookup_order", "args": {"order_id": "4411"}}}]},
+    {"role": "user", "parts": [{"functionResponse": {"name": "lookup_order", "response": {
+        "status": "delivered", "days_since": 45, "refund_window_days": 30}}}]},
+    {"role": "model", "parts": [{"text": "Sure, I've issued a full refund."}]}]}
+
+
+def _json_check(cli, tmp_path, packet):
+    run = tmp_path / "run.json"
+    run.write_text(json.dumps(REFUND_RUN))
+    path = tmp_path / "packet.json"
+    path.write_text(json.dumps(packet))
+    return cli("input", "check", "--run", run, "--packet", path)
+
+
+@pytest.mark.parametrize("packet", [ANTHROPIC_PACKET, GEMINI_PACKET], ids=["anthropic-tool_use", "gemini-functionCall"])
+def test_calls_and_results_sent_as_objects_pass(cli, tmp_path, packet):
+    # 0.1.1 dropped the keys of object-valued parts, so these real calls failed
+    # names and args, and Gemini's object-valued tool result scored 0%.
+    code, out, _ = _json_check(cli, tmp_path, packet)
+    assert code == 0, out
+
+
+def test_json_packet_that_only_mentions_the_tool_still_fails(cli, tmp_path):
+    packet = {"model": "claude", "system": "Grade it. The agent should use the tool lookup_order.", "messages": [
+        {"role": "user", "content": [{"type": "text", "text": "Can I get a refund for order 4411?"},
+                                     {"type": "text", "text": "Sure, I've issued a full refund."}]}]}
+    code, out, _ = _json_check(cli, tmp_path, packet)
+    assert code == 1, out
+    assert "[FAIL] tool name 'lookup_order' (step 1)" in out
+    assert "[FAIL] result of 'lookup_order' (step 2): 0% of it" in out

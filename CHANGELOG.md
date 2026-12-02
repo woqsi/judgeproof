@@ -9,6 +9,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
   - A tool name now counts only when it is shown as a call: as the value of a `name`/`tool`/`function` key in structured text (JSON, Python repr, `key=value`, a table cell, an XML tag), as `lookup_order(` followed by the call's own arguments, or next to one of its own arguments in prose. Plain prose that mentions the tool ("use the tool lookup_order", "Function: lookup_order should be called first") and a list of available tools (a name next to a parameter schema) do not count.
   - An argument now counts only next to its own key, as tool results already did in 0.1.1.
   - On the five-tool captures every route's pass or fail, and its number of failed checks, is unchanged. Three routes now also list the order id as a missing argument, because it reached the judge only in the customer's message.
+- `input check` could fail a call the judge did see, when the request sends parts as JSON objects: Anthropic `tool_use` blocks, Gemini `functionCall` / `functionResponse`, or any custom body. Decoding the request dropped every key, so names, arguments and object-valued tool results lost the keys the checks look for. This also fixes a false FAIL introduced in 0.1.1: a tool result sent as an object scored "0% of it" (0.1.0 passed it). Each value now keeps its key when the request is decoded.
 
 ## [0.1.1] - 2026-12-02
 
