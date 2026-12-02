@@ -34,6 +34,7 @@ judgeproof = "judgeproof.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/woqsi/judgeproof"
+Website = "https://woq.si/tools/judgeproof/"
 Source = "https://github.com/woqsi/judgeproof"
 Issues = "https://github.com/woqsi/judgeproof/issues"
 Changelog = "https://github.com/woqsi/judgeproof/blob/main/CHANGELOG.md"

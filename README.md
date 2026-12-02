@@ -17,6 +17,8 @@ Every check exits non-zero when it fails, so it can gate a pull request. judgepr
 pip install judgeproof
 ```
 
+![judgeproof demo: an agreement report on 984 MT-Bench labels fails the kappa and recall gates, then an input check shows Inspect's default judge request is missing the agent's tool calls](https://raw.githubusercontent.com/woqsi/judgeproof/main/docs/demo.gif)
+
 Python 3.10+. The only dependency is numpy.
 
 ## Why
