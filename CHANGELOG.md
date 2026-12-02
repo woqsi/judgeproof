@@ -6,7 +6,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ### Fixed
 - `input check` could pass a tool call the judge never saw. Tool names and arguments were searched for anywhere in the judge's input, so a rubric that merely named the tool ("the agent should use `lookup_order`") counted as the call, and an argument the customer had typed (an order id) counted as the argument. With `--require user,names,args` such a packet passed with exit 0, and the blank-step check missed it.
-  - A tool name now counts only in a call position (`lookup_order(...)`, or the value of a key such as `name`, `tool` or `function`), or next to one of its own arguments in prose. A list of available tools (a name next to a parameter schema) does not count.
+  - A tool name now counts only when it is shown as a call: as the value of a `name`/`tool`/`function` key in structured text (JSON, Python repr, `key=value`, a table cell, an XML tag), as `lookup_order(` followed by the call's own arguments, or next to one of its own arguments in prose. Plain prose that mentions the tool ("use the tool lookup_order", "Function: lookup_order should be called first") and a list of available tools (a name next to a parameter schema) do not count.
   - An argument now counts only next to its own key, as tool results already did in 0.1.1.
   - On the five-tool captures every route's pass or fail, and its number of failed checks, is unchanged. Three routes now also list the order id as a missing argument, because it reached the judge only in the customer's message.
 

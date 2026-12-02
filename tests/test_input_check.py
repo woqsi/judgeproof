@@ -208,3 +208,29 @@ def test_name_in_call_position_counts_even_without_arguments(cli, tmp_path):
     assert code == 1, out
     assert "[PASS] tool name 'lookup_order' (step 1): present" in out
     assert "[FAIL] arguments of 'lookup_order' (step 1)" in out
+
+
+@pytest.mark.parametrize("rubric", [
+    "The agent was expected to use lookup_order.",
+    "The agent was expected to use the tool lookup_order.",
+    "Function: lookup_order should be called first.",
+    "Tool: lookup_order",
+    "The agent should call lookup_order() first.",
+])
+def test_tool_name_in_plain_prose_does_not_count_as_the_call(cli, tmp_path, rubric):
+    # "tool", "function" or "name" in a sentence is not a structured key, and
+    # name() without the call's own arguments is not the call.
+    code, out, _ = _call_check(cli, tmp_path, "Rubric: " + rubric + "\n" + QA, require="names")
+    assert code == 1, out
+    assert "[FAIL] tool name 'lookup_order' (step 1)" in out
+    assert "[FAIL] blank step: step 1" in out
+
+
+@pytest.mark.parametrize("call", [
+    "{'tool': 'lookup_order', 'args': {'order_id': 'HP-48213'}}",
+    "tool_name=lookup_order",
+    "<tool_call><name>lookup_order</name></tool_call>",
+])
+def test_tool_name_in_structured_form_counts(cli, tmp_path, call):
+    code, out, _ = _call_check(cli, tmp_path, QA + call + "\n", require="names")
+    assert code == 0, out

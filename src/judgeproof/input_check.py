@@ -201,9 +201,26 @@ def _call_args(fn: dict) -> list:
     return [(k, v) for k, v in pairs if len(v) >= _MIN_LONE_VALUE]
 
 
-# A tool name counts only where it is rendered as a call: name( ... ), or the
-# value of a key such as "name", "tool", "function" or "gen_ai.tool.name".
-_CALL_KEY = r"(?i)(?<![\w.])[\w.\-]*(?:name|tool|function|action)[\w.\-]*"
+# Words that mark a key holding a tool name: "name", "tool", "function",
+# "tool_name", "gen_ai.tool.name", "action" and the like.
+_CALL_KEY = r"(?<![\w.])[\w.\-]*(?:name|tool|function|action)[\w.\-]*"
+
+
+def _structured_name_patterns(named: str) -> list:
+    """Patterns where a tool name is the value of a name/tool/function key in
+    structured text. Plain prose ("the tool lookup_order", "Function:
+    lookup_order should be called") is deliberately not matched."""
+    k = _CALL_KEY
+    q = r"[\"'`]"
+    return [
+        q + k + q + r"\s*[:=]\s*" + q + r"?" + named,         # "name": "x", 'tool': 'x'
+        k + r"\s*[:=]\s*" + q + named + q,                     # name: "x", tool='x'
+        k + r"\s*=\s*" + named,                                # name=x
+        r"\|\s*" + k + r"\s*\|\s*`?" + named + r"`?\s*\|",     # | tool | x |
+        r"<" + k + r"(?:\s[^>]*)?>\s*" + named,                 # <tool>x</tool>, <name>x
+    ]
+
+
 _CALL_WINDOW = 400
 
 
@@ -214,26 +231,34 @@ _SCHEMA_WINDOW = 300
 
 
 def _call_seen(name: str, args: list, haystack: str) -> bool:
-    """True if the judge input shows this call. Either:
-    - the name sits in a call position: name( ..., or the value of a key such
-      as "name", "tool" or "function", not followed by a parameter schema (that
-      is a list of available tools, not a call); or
-    - the name appears within a few hundred characters of one of its arguments
-      next to its own key ("called lookup_order with order_id 4411").
-    A tool name that only appears in prose ("the agent should use
-    lookup_order") or in a list of available tools does not count."""
+    """True if the judge input shows this call. Any of:
+    - the name as the value of a name/tool/function key in structured text
+      (JSON, Python repr, key=value, a table cell, an XML tag), not followed by
+      a parameter schema (that would be a list of available tools);
+    - name( followed by one of the call's arguments next to its own key, or
+      name( alone if the call has no arguments;
+    - the name within a few hundred characters of one of its arguments next to
+      its own key ("called lookup_order with order_id 4411").
+    A tool name in plain prose ("the agent should use the tool lookup_order",
+    "Function: lookup_order should be called first") does not count."""
     nm = normalise(name)
     if not nm:
         return True
     named = _bounded(nm)
-    spots = [m for m in re.finditer(named + r"\s*\(", haystack)]
-    spots += [m for m in re.finditer(_CALL_KEY + _KEY_VALUE_GAP + named, haystack)]
-    if any(not _SCHEMA_NEAR.search(haystack, m.end(), m.end() + _SCHEMA_WINDOW) for m in spots):
-        return True
-    for m in re.finditer(named, haystack):
-        window = haystack[max(0, m.start() - _CALL_WINDOW): m.end() + _CALL_WINDOW]
-        if any(_found(k, v, window) for k, v in args):
+    for pattern in _structured_name_patterns(named):
+        for m in re.finditer("(?i)" + pattern, haystack):
+            if not _SCHEMA_NEAR.search(haystack, m.end(), m.end() + _SCHEMA_WINDOW):
+                return True
+    for m in re.finditer(named + r"\s*\(", haystack):
+        if not args:
             return True
+        if any(_found(k, v, haystack[m.end(): m.end() + _CALL_WINDOW]) for k, v in args):
+            return True
+    if args:
+        for m in re.finditer(named, haystack):
+            window = haystack[max(0, m.start() - _CALL_WINDOW): m.end() + _CALL_WINDOW]
+            if any(_found(k, v, window) for k, v in args):
+                return True
     return False
 
 
