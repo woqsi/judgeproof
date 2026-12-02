@@ -2,6 +2,14 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] - 2026-12-02
+
+### Fixed
+- `input check` could pass a tool call the judge never saw. Tool names and arguments were searched for anywhere in the judge's input, so a rubric that merely named the tool ("the agent should use `lookup_order`") counted as the call, and an argument the customer had typed (an order id) counted as the argument. With `--require user,names,args` such a packet passed with exit 0, and the blank-step check missed it.
+  - A tool name now counts only in a call position (`lookup_order(...)`, or the value of a key such as `name`, `tool` or `function`), or next to one of its own arguments in prose. A list of available tools (a name next to a parameter schema) does not count.
+  - An argument now counts only next to its own key, as tool results already did in 0.1.1.
+  - On the five-tool captures every route's pass or fail, and its number of failed checks, is unchanged. Three routes now also list the order id as a missing argument, because it reached the judge only in the customer's message.
+
 ## [0.1.1] - 2026-12-02
 
 ### Fixed
@@ -20,5 +28,6 @@ First release.
 - A GitHub Action (`woqsi/judgeproof@v0`) and an example workflow.
 - Examples: the MT-Bench judge-agreement reproduction, the five-tool judge-input experiment (DeepEval, Inspect, promptfoo, Opik, Phoenix), and the real-judge follow-up (does hiding the tool calls change a real judge's grade?).
 
+[0.1.2]: https://github.com/woqsi/judgeproof/releases/tag/v0.1.2
 [0.1.1]: https://github.com/woqsi/judgeproof/releases/tag/v0.1.1
 [0.1.0]: https://github.com/woqsi/judgeproof/releases/tag/v0.1.0

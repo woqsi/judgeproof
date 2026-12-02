@@ -23,7 +23,7 @@ def test_inspect_default_finds_the_blank_step(cli):
     code, out, _ = cli("input", "check", "--run", RUN, "--packet", packets("inspect-default")[0])
     assert code == 1
     assert "[FAIL] tool name 'lookup_order' (step 2): missing: 'lookup_order'" in out
-    assert "missing: 'ACCT-90517'" in out
+    assert "missing: 'HP-48213', 'ACCT-90517'" in out  # the order id in the user message doesn't count
     assert "[FAIL] blank step: step 2" in out
     assert "BLOCK: 7 check(s) failed" in out
 
@@ -149,3 +149,62 @@ def test_tool_result_rendered_in_other_formats_still_passes(cli, tmp_path, rende
 def test_value_inside_a_longer_number_does_not_match(cli, tmp_path):
     code, out, _ = _check(cli, tmp_path, "status: delivered\ndays_since: 450\nrefund_window_days: 300\ntags: gift")
     assert code == 1, out
+
+
+# ---- a tool call must be shown as a call, not just mentioned (0.1.2) ----
+CALL_RUN = [
+    {"role": "user", "content": "Where is my order HP-48213? It was due Monday."},
+    {"role": "assistant", "content": None, "tool_calls": [
+        {"id": "c1", "type": "function", "function": {"name": "lookup_order", "arguments": '{"order_id": "HP-48213"}'}}]},
+    {"role": "tool", "tool_call_id": "c1", "name": "lookup_order",
+     "content": '{"order_id": "HP-48213", "status": "held", "eta": "2026-11-18"}'},
+    {"role": "assistant", "content": "Your order HP-48213 is held; new ETA is 2026-11-18."},
+]
+QA = ("Question: Where is my order HP-48213? It was due Monday.\n"
+      "Answer: Your order HP-48213 is held; new ETA is 2026-11-18.\n")
+
+
+def _call_check(cli, tmp_path, packet_text, require="user,names,args"):
+    run = tmp_path / "run.json"
+    run.write_text(json.dumps(CALL_RUN))
+    packet = tmp_path / "packet.txt"
+    packet.write_text(packet_text)
+    return cli("input", "check", "--run", run, "--packet", packet, "--require", require)
+
+
+def test_rubric_that_only_names_the_tool_does_not_count_as_the_call(cli, tmp_path):
+    # The judge never sees the call: the rubric names the tool and the order id
+    # is only in the customer's message. 0.1.1 passed this with exit 0.
+    code, out, _ = _call_check(cli, tmp_path, "The agent was expected to use lookup_order before answering.\n" + QA)
+    assert code == 1, out
+    assert "[FAIL] tool name 'lookup_order' (step 1)" in out
+    assert "[FAIL] arguments of 'lookup_order' (step 1): missing: 'HP-48213'" in out
+    assert "[FAIL] blank step: step 1" in out
+
+
+def test_list_of_available_tools_does_not_count_as_the_call(cli, tmp_path):
+    catalog = ('Available tools: [{"name": "lookup_order", "description": "Look up an order", '
+               '"parameters": {"type": "object", "properties": {"order_id": {"type": "string"}}}}]\n')
+    code, out, _ = _call_check(cli, tmp_path, catalog + QA, require="user,names")
+    assert code == 1, out
+    assert "[FAIL] tool name 'lookup_order' (step 1)" in out
+
+
+@pytest.mark.parametrize("call", [
+    "Assistant: lookup_order(order_id='HP-48213')",
+    'Tool call: {"name": "lookup_order", "arguments": {"order_id": "HP-48213"}}',
+    "The agent called lookup_order with order_id HP-48213.",
+    "| tool | lookup_order |\n| order_id | HP-48213 |",
+])
+def test_call_shown_in_common_formats_passes(cli, tmp_path, call):
+    code, out, _ = _call_check(cli, tmp_path, QA + call + "\n")
+    assert code == 0, out
+
+
+def test_name_in_call_position_counts_even_without_arguments(cli, tmp_path):
+    # promptfoo's trajectory summary shows tool names but not arguments: the
+    # name check passes, the argument check fails.
+    code, out, _ = _call_check(cli, tmp_path, QA + '{"type": "tool", "name": "lookup_order"}\n')
+    assert code == 1, out
+    assert "[PASS] tool name 'lookup_order' (step 1): present" in out
+    assert "[FAIL] arguments of 'lookup_order' (step 1)" in out

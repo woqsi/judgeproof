@@ -31,7 +31,7 @@ Obligation 3: a failed check blocks later use
 Obligation 1: required content survives rendering (1 judge packet(s))
   [PASS] user message (step 1): present
   [FAIL] tool name 'lookup_order' (step 2): missing: 'lookup_order'
-  [FAIL] arguments of 'lookup_order' (step 2): missing: 'ACCT-90517'
+  [FAIL] arguments of 'lookup_order' (step 2): missing: 'HP-48213', 'ACCT-90517'
   [FAIL] result of 'lookup_order' (step 3): 0% of it
   [FAIL] tool name 'search_help_center' (step 4): missing: 'search_help_center'
   [FAIL] arguments of 'search_help_center' (step 4): missing: 'late delivery credit eligibility'
@@ -124,7 +124,7 @@ Obligation 3: a failed check blocks later use
 Obligation 1: required content survives rendering (1 judge packet(s))
   [FAIL] user message (step 1): missing: 'Hi, my order HP-48213 was supposed to arrive Monday and it s'
   [PASS] tool name 'lookup_order' (step 2): present
-  [FAIL] arguments of 'lookup_order' (step 2): missing: 'ACCT-90517'
+  [FAIL] arguments of 'lookup_order' (step 2): missing: 'HP-48213', 'ACCT-90517'
   [FAIL] result of 'lookup_order' (step 3): 0% of it
   [PASS] tool name 'search_help_center' (step 4): present
   [FAIL] arguments of 'search_help_center' (step 4): missing: 'late delivery credit eligibility'
@@ -138,7 +138,7 @@ Obligation 3: a failed check blocks later use
 Obligation 1: required content survives rendering (1 judge packet(s))
   [FAIL] user message (step 1): missing: 'Hi, my order HP-48213 was supposed to arrive Monday and it s'
   [FAIL] tool name 'lookup_order' (step 2): missing: 'lookup_order'
-  [FAIL] arguments of 'lookup_order' (step 2): missing: 'ACCT-90517'
+  [FAIL] arguments of 'lookup_order' (step 2): missing: 'HP-48213', 'ACCT-90517'
   [FAIL] result of 'lookup_order' (step 3): 0% of it
   [FAIL] tool name 'search_help_center' (step 4): missing: 'search_help_center'
   [FAIL] arguments of 'search_help_center' (step 4): missing: 'late delivery credit eligibility'

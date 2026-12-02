@@ -133,17 +133,12 @@ def required_items(messages: list[dict]) -> list[dict]:
             for call in m.get("tool_calls") or []:
                 fn = call.get("function", call)
                 name = fn.get("name", "")
-                items.append({"part": "names", "step": i, "label": f"tool name {name!r} (step {i})", "needles": [name]})
-                raw_args = fn.get("arguments", {})
-                try:
-                    args = json.loads(raw_args) if isinstance(raw_args, str) else raw_args
-                except json.JSONDecodeError:
-                    args = raw_args
-                # very short values ("1", "en") would match by accident, so they are skipped
-                leaves = [v for v in _leaves(args) if len(v.strip()) >= 3]
-                if leaves:
+                keyed = _call_args(fn)
+                items.append({"part": "names", "step": i, "label": f"tool name {name!r} (step {i})",
+                              "needles": [name], "call": (name, keyed)})
+                if keyed:
                     items.append({"part": "args", "step": i, "label": f"arguments of {name!r} (step {i})",
-                                  "needles": leaves})
+                                  "needles": [v for _, v in keyed], "keyed": keyed})
         elif role == "tool":
             text = _content_text(m.get("content"))
             if text.strip():
@@ -193,6 +188,55 @@ def _found(key, value: str, haystack: str) -> bool:
     return re.search(pattern, haystack) is not None
 
 
+def _call_args(fn: dict) -> list:
+    """(key, value) pairs of a tool call's arguments, normalised. Values shorter
+    than 3 characters ("1", "en") are skipped: renderers format them too
+    differently to check reliably."""
+    raw = fn.get("arguments", {})
+    try:
+        args = json.loads(raw) if isinstance(raw, str) else raw
+    except json.JSONDecodeError:
+        args = raw
+    pairs = [(k, normalise(v)) for k, v in _keyed_leaves(args)]
+    return [(k, v) for k, v in pairs if len(v) >= _MIN_LONE_VALUE]
+
+
+# A tool name counts only where it is rendered as a call: name( ... ), or the
+# value of a key such as "name", "tool", "function" or "gen_ai.tool.name".
+_CALL_KEY = r"(?i)(?<![\w.])[\w.\-]*(?:name|tool|function|action)[\w.\-]*"
+_CALL_WINDOW = 400
+
+
+# A tool *definition* (a list of available tools) puts the name next to a
+# parameter schema; a tool *call* does not. Definitions don't count as calls.
+_SCHEMA_NEAR = re.compile(r"(?<![\w.])(?:parameters|properties|input_schema|inputSchema)(?![\w.])")
+_SCHEMA_WINDOW = 300
+
+
+def _call_seen(name: str, args: list, haystack: str) -> bool:
+    """True if the judge input shows this call. Either:
+    - the name sits in a call position: name( ..., or the value of a key such
+      as "name", "tool" or "function", not followed by a parameter schema (that
+      is a list of available tools, not a call); or
+    - the name appears within a few hundred characters of one of its arguments
+      next to its own key ("called lookup_order with order_id 4411").
+    A tool name that only appears in prose ("the agent should use
+    lookup_order") or in a list of available tools does not count."""
+    nm = normalise(name)
+    if not nm:
+        return True
+    named = _bounded(nm)
+    spots = [m for m in re.finditer(named + r"\s*\(", haystack)]
+    spots += [m for m in re.finditer(_CALL_KEY + _KEY_VALUE_GAP + named, haystack)]
+    if any(not _SCHEMA_NEAR.search(haystack, m.end(), m.end() + _SCHEMA_WINDOW) for m in spots):
+        return True
+    for m in re.finditer(named, haystack):
+        window = haystack[max(0, m.start() - _CALL_WINDOW): m.end() + _CALL_WINDOW]
+        if any(_found(k, v, window) for k, v in args):
+            return True
+    return False
+
+
 def coverage(needle: str, haystack: str) -> float:
     """Share of the needle's characters found in the judge input, measured
     line by line (JSON values leaf by leaf) so long tool results that were cut
@@ -227,7 +271,8 @@ def blank_steps(messages: list[dict], haystack: str) -> list[str]:
         if m.get("role") != "assistant" or _content_text(m.get("content")).strip():
             continue
         calls = m.get("tool_calls") or []
-        if calls and not any(normalise(c.get("function", c).get("name", "")) in haystack for c in calls):
+        if calls and not any(_call_seen(c.get("function", c).get("name", ""), _call_args(c.get("function", c)), haystack)
+                             for c in calls):
             found.append(f"step {i}: assistant step with only tool calls reached the judge with none of them")
     return found
 
@@ -253,7 +298,12 @@ def cmd_check(args) -> int:
     for item in required_items(messages):
         if item["part"] not in enabled:
             continue
-        scores = [coverage(n, haystack) for n in item["needles"]]
+        if "call" in item:
+            scores = [1.0 if _call_seen(*item["call"], haystack) else 0.0]
+        elif "keyed" in item:
+            scores = [1.0 if _found(k, v, haystack) else 0.0 for k, v in item["keyed"]]
+        else:
+            scores = [coverage(n, haystack) for n in item["needles"]]
         if item.get("fractional"):
             score = scores[0]
             ok = score >= args.min_result_coverage
