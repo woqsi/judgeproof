@@ -108,7 +108,7 @@ Obligation 1: required content survives rendering (1 judge packet(s))
   [PASS] user message (step 1): present
   [FAIL] tool name 'lookup_order' (step 2): missing: 'lookup_order'
   [FAIL] arguments of 'lookup_order' (step 2): missing: 'ACCT-90517'
-  [FAIL] result of 'lookup_order' (step 3): 9% of it
+  [FAIL] result of 'lookup_order' (step 3): 0% of it
   ...
   [FAIL] blank step: step 2: assistant step with only tool calls reached the judge with none of them
 Obligation 3: a failed check blocks later use

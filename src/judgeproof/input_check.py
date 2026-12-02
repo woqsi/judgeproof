@@ -156,24 +156,67 @@ def required_items(messages: list[dict]) -> list[dict]:
     return items
 
 
+# What renderers put between a key and its value: JSON, Python repr, YAML,
+# key=value, Markdown tables, XML tags.
+_KEY_VALUE_GAP = r"[\s\"'`:=|,<>/\[\]{}()\-]{1,12}"
+# Values shorter than this, matched on their own, would turn up by accident.
+_MIN_LONE_VALUE = 3
+
+
+def _keyed_leaves(value, key=None):
+    """(key, text) for every scalar leaf. The key is the dict key that holds
+    the leaf; None for items of a list (and for a bare top-level value)."""
+    if isinstance(value, dict):
+        for k, v in value.items():
+            yield from _keyed_leaves(v, str(k))
+    elif isinstance(value, list):
+        for v in value:
+            yield from _keyed_leaves(v, None)
+    elif value is not None and not isinstance(value, bool):
+        yield key, str(value)
+
+
+def _bounded(text: str) -> str:
+    """Regex for text that does not start or end inside a longer word or number."""
+    pattern = re.escape(text)
+    if re.match(r"\w", text):
+        pattern = r"(?<!\w)" + pattern
+    if re.search(r"\w$", text):
+        pattern += r"(?!\w)"
+    return pattern
+
+
+def _found(key, value: str, haystack: str) -> bool:
+    if key is None:
+        return value in haystack
+    pattern = _bounded(normalise(key)) + _KEY_VALUE_GAP + _bounded(value)
+    return re.search(pattern, haystack) is not None
+
+
 def coverage(needle: str, haystack: str) -> float:
-    """Share of the needle's characters found verbatim in the judge input,
-    measured line by line (JSON values leaf by leaf) so long tool results that
-    were cut short score below 1.0 instead of simply failing."""
+    """Share of the needle's characters found in the judge input, measured
+    line by line (JSON values leaf by leaf) so long tool results that were cut
+    short score below 1.0 instead of simply failing.
+
+    A JSON value only counts where it appears next to its own key, so a short
+    value such as 45 or an order id that the judge saw elsewhere (in the user
+    message, the reply or its own instructions) does not count as the tool
+    result. Lone values (list items, plain-text lines) shorter than 3
+    characters are not checked."""
     norm = normalise(needle)
     if not norm:
         return 1.0
     if norm in haystack:
         return 1.0
     try:
-        parsed = json.loads(needle)
-        units = [normalise(v) for v in _leaves(parsed) if normalise(v)]
+        units = [(k, normalise(v)) for k, v in _keyed_leaves(json.loads(needle))]
     except (json.JSONDecodeError, TypeError):
-        units = [normalise(line) for line in needle.splitlines() if normalise(line)]
+        units = [(None, normalise(line)) for line in needle.splitlines()]
+    units = [(k, v) for k, v in units if v and (k is not None or len(v) >= _MIN_LONE_VALUE)]
     if not units:
         return 0.0
-    total = sum(len(u) for u in units)
-    return sum(len(u) for u in units if u in haystack) / total
+    total = sum(len(v) for _, v in units)
+    return sum(len(v) for k, v in units if _found(k, v, haystack)) / total
 
 
 def blank_steps(messages: list[dict], haystack: str) -> list[str]:

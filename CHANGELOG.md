@@ -2,6 +2,11 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-02
+
+### Fixed
+- `input check` could pass a tool result the judge never saw. Values from a JSON tool result were searched for one by one anywhere in the judge's input, so short values (`45`, `30`) and values the judge saw elsewhere (an order id in the user message, figures repeated in the final reply) counted as the tool result. A value now only counts where it appears next to its own key, in any common rendering (JSON, Python repr, YAML, `key=value`, Markdown tables, XML). List items and plain-text lines shorter than 3 characters are no longer checked on their own. On the five-tool captures, the three routes that hide the order lookup now show 0% of it instead of 9%; every route's pass or fail is unchanged.
+
 ## [0.1.0] - 2026-12-01
 
 First release.
@@ -15,4 +20,5 @@ First release.
 - A GitHub Action (`woqsi/judgeproof@v0`) and an example workflow.
 - Examples: the MT-Bench judge-agreement reproduction, the five-tool judge-input experiment (DeepEval, Inspect, promptfoo, Opik, Phoenix), and the real-judge follow-up (does hiding the tool calls change a real judge's grade?).
 
+[0.1.1]: https://github.com/woqsi/judgeproof/releases/tag/v0.1.1
 [0.1.0]: https://github.com/woqsi/judgeproof/releases/tag/v0.1.0

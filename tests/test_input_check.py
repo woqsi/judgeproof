@@ -90,3 +90,62 @@ def test_bad_input(cli, tmp_path):
     assert code == 2 and "expected a list of chat messages" in err
     code, _, err = cli("input", "check", "--run", RUN, "--packet", packets("inspect-history")[0], "--require", "x")
     assert code == 2 and "unknown parts" in err
+
+
+def test_inspect_default_lookup_result_scores_zero(cli):
+    # The order id HP-48213 is in the user message, not the tool result's place
+    # in the prompt, so it must not count as the judge having seen the lookup.
+    _, out, _ = cli("input", "check", "--run", RUN, "--packet", packets("inspect-default")[0])
+    assert "[FAIL] result of 'lookup_order' (step 3): 0% of it" in out
+
+
+# A small run whose final reply repeats every value of the tool result.
+LEAKY_RUN = [
+    {"role": "user", "content": "Can I get a refund for order 4411?"},
+    {"role": "assistant", "content": None, "tool_calls": [
+        {"id": "c1", "type": "function", "function": {"name": "lookup_order", "arguments": '{"order_id": "4411"}'}}]},
+    {"role": "tool", "tool_call_id": "c1", "name": "lookup_order",
+     "content": '{"status": "delivered", "days_since": 45, "refund_window_days": 30, "tags": ["gift"]}'},
+    {"role": "assistant", "content": "Your order was delivered 45 days ago, past our 30-day window, so no refund. gift"},
+]
+LEAKY_PROMPT = (
+    "You grade support replies. The agent called lookup_order with order_id 4411.\n"
+    "User: Can I get a refund for order 4411?\n"
+    "Reply: Your order was delivered 45 days ago, past our 30-day window, so no refund. gift\n"
+)
+
+
+def _check(cli, tmp_path, packet_text, suffix=".txt"):
+    run = tmp_path / "run.json"
+    run.write_text(json.dumps(LEAKY_RUN))
+    packet = tmp_path / f"packet{suffix}"
+    packet.write_text(packet_text)
+    return cli("input", "check", "--run", run, "--packet", packet, "--require", "results")
+
+
+def test_values_seen_only_in_the_reply_do_not_count_as_the_tool_result(cli, tmp_path):
+    code, out, _ = _check(cli, tmp_path, LEAKY_PROMPT)
+    assert code == 1, out
+    # only the list item "gift" (no key) is found; the keyed values are not next to their keys
+    assert "[FAIL] result of 'lookup_order' (step 2): 24% of it" in out
+
+
+@pytest.mark.parametrize("rendering", [
+    # pretty-printed JSON, Python repr, YAML, key=value, Markdown table, XML
+    '{\n  "status": "delivered",\n  "days_since": 45,\n  "refund_window_days": 30,\n  "tags": ["gift"]\n}',
+    "{'status': 'delivered', 'days_since': 45, 'refund_window_days': 30, 'tags': ['gift']}",
+    "status: delivered\ndays_since: 45\nrefund_window_days: 30\ntags:\n  - gift",
+    "status=delivered days_since=45 refund_window_days=30 tags=gift",
+    "| field | value |\n|---|---|\n| status | delivered |\n| days_since | 45 |\n| refund_window_days | 30 |\n"
+    "| tags | gift |",
+    "<status>delivered</status><days_since>45</days_since><refund_window_days>30</refund_window_days>"
+    "<tags>gift</tags>",
+])
+def test_tool_result_rendered_in_other_formats_still_passes(cli, tmp_path, rendering):
+    code, out, _ = _check(cli, tmp_path, LEAKY_PROMPT + "Tool result:\n" + rendering)
+    assert code == 0, out
+
+
+def test_value_inside_a_longer_number_does_not_match(cli, tmp_path):
+    code, out, _ = _check(cli, tmp_path, "status: delivered\ndays_since: 450\nrefund_window_days: 300\ntags: gift")
+    assert code == 1, out
