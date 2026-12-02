@@ -10,11 +10,12 @@ permissions:
 
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
+    # Linux only, so the README badge reflects our code, not GitHub's macOS runner capacity.
+    # macOS runs weekly in macos.yml.
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
         python-version: ["3.10", "3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
