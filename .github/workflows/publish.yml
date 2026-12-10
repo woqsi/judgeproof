@@ -1,17 +1,62 @@
 # Publishes to PyPI with Trusted Publishing (no API tokens stored in GitHub).
-# Runs when a GitHub release is published. PyPI must list this repository,
-# workflow "publish.yml" and environment "pypi" as a trusted publisher.
+# PyPI must list this repository, workflow "publish.yml" and environment "pypi"
+# as a trusted publisher.
+#
+# Two ways in:
+#   1. A GitHub release published by hand: builds the release's tag and uploads it.
+#   2. The release train (woqsi/ops#113): on a schedule, releases the next entry of
+#      .github/release-train.json once its slot (LAUNCH_D0 + day, IST) has come.
+#      It tags the pinned commit, uploads to PyPI, then publishes the GitHub
+#      release, and refuses (red run, nothing released) on any mismatch.
+#      Armed only while the repo variable LAUNCH_D0 is set; paused while
+#      RELEASE_TRAIN_HOLD is set. Manual runs are dry runs unless dry_run is unticked.
 name: Publish
 
 on:
   release:
     types: [published]
+  schedule:
+    # Cron is UTC. IST = UTC+05:30. These ticks: 13:05, 13:15, ... 16:55 UTC = 18:35, 18:45, ... 22:25 IST.
+    # Off the hour on purpose: GitHub delays or drops ticks under load, and every tick re-plans,
+    # so a later tick picks up where an earlier one stopped. Slots are 18:45 IST (woqsi/ops#113).
+    - cron: "5-55/10 13-16 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: plan, run CI and build, but tag, upload and release nothing"
+        type: boolean
+        default: true
+      now:
+        description: "Dry runs only: pretend it is this time (ISO, with offset), e.g. 2026-12-13T19:05:00+05:30"
+        type: string
+        default: ""
+      d0:
+        description: "Dry runs only: pretend LAUNCH_D0 is this date (YYYY-MM-DD)"
+        type: string
+        default: ""
+      manifest_json:
+        description: "Dry runs only: use this manifest instead of .github/release-train.json"
+        type: string
+        default: ""
+      pretend_unpublished:
+        description: "Dry runs only: treat the entry as not yet tagged or uploaded (rehearse CI and build)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
+concurrency:
+  # Live train runs never overlap. GitHub keeps one waiting run per group and cancels an older
+  # waiting one; that is harmless for train ticks (each re-plans). A hand-made release and dry
+  # runs get their own groups, so a cron tick can't cancel them and a dry run can't displace a tick.
+  group: ${{ github.event_name == 'release' && format('publish-{0}', github.ref) || (github.event_name == 'workflow_dispatch' && inputs.dry_run) && 'release-train-dry' || 'release-train' }}
+  cancel-in-progress: false
+
 jobs:
+  # ------------------------------------------------------------------ hand-made release
   build:
+    if: github.event_name == 'release'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,6 +72,7 @@ jobs:
           path: dist/
 
   pypi:
+    if: github.event_name == 'release'
     needs: build
     runs-on: ubuntu-latest
     environment:
@@ -40,3 +86,236 @@ jobs:
           name: dist
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
+
+  # ------------------------------------------------------------------ release train
+  plan:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      action: ${{ steps.plan.outputs.action }}
+      package: ${{ steps.plan.outputs.package }}
+      version: ${{ steps.plan.outputs.version }}
+      commit: ${{ steps.plan.outputs.commit }}
+      tag: ${{ steps.plan.outputs.tag }}
+      notes: ${{ steps.plan.outputs.notes }}
+      need_tag: ${{ steps.plan.outputs.need_tag }}
+      need_pypi: ${{ steps.plan.outputs.need_pypi }}
+      need_release: ${{ steps.plan.outputs.need_release }}
+      move_tags: ${{ steps.plan.outputs.move_tags }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: The planner's own tests
+        run: |
+          python -m pip install --quiet pytest
+          python -m pytest -q .github/scripts
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LAUNCH_D0: ${{ vars.LAUNCH_D0 }}
+          RELEASE_TRAIN_HOLD: ${{ vars.RELEASE_TRAIN_HOLD }}
+          PYPI_INDEX: ${{ vars.PYPI_INDEX }}
+          EVENT: ${{ github.event_name }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          IN_NOW: ${{ inputs.now }}
+          IN_D0: ${{ inputs.d0 }}
+          IN_MANIFEST: ${{ inputs.manifest_json }}
+          IN_PRETEND: ${{ inputs.pretend_unpublished }}
+        run: |
+          args=()
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$DRY_RUN" != "false" ]; then
+            args+=(--dry-run)
+            [ -n "$IN_NOW" ] && args+=(--now "$IN_NOW")
+            [ -n "$IN_D0" ] && args+=(--d0 "$IN_D0")
+            [ -n "$IN_MANIFEST" ] && args+=(--manifest-json "$IN_MANIFEST")
+            [ "$IN_PRETEND" = "true" ] && args+=(--pretend-unpublished)
+          elif [ -n "$IN_NOW$IN_D0$IN_MANIFEST" ] || [ "$IN_PRETEND" = "true" ]; then
+            echo "REFUSED: now, d0, manifest_json and pretend_unpublished are for dry runs only" >&2
+            exit 1
+          fi
+          python .github/scripts/release_train.py "${args[@]}"
+
+  ci:
+    # The repo's own CI, on the exact commit being released, right now. Red means no release.
+    needs: plan
+    if: needs.plan.outputs.action == 'release'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: ${{ needs.plan.outputs.commit }}
+
+  train-build:
+    needs: [plan, ci]
+    if: needs.plan.outputs.action == 'release'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build twine
+      - run: python -m build
+      - run: twine check --strict dist/*
+      - name: The built files carry the manifest's version
+        env:
+          PKG: ${{ needs.plan.outputs.package }}
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          ls dist
+          test "$(ls dist | wc -l)" -eq 2
+          test -f "dist/${PKG}-${VERSION}-py3-none-any.whl"
+          test -f "dist/${PKG}-${VERSION}.tar.gz"
+          python -m venv /tmp/v
+          /tmp/v/bin/pip install --quiet "dist/${PKG}-${VERSION}-py3-none-any.whl"
+          /tmp/v/bin/${PKG} --version | tee /tmp/ver
+          grep -qF "$VERSION" /tmp/ver
+      - uses: actions/upload-artifact@v4
+        with:
+          name: train-dist
+          path: dist/
+
+  train-tag:
+    needs: [plan, train-build]
+    if: >-
+      needs.plan.outputs.action == 'release' && needs.plan.outputs.need_tag == 'true' &&
+      github.ref == 'refs/heads/main' && vars.RELEASE_TRAIN_HOLD == '' &&
+      (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.dry_run == false))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Annotated tag on the pinned commit (no force)
+        env:
+          PKG: ${{ needs.plan.outputs.package }}
+          VERSION: ${{ needs.plan.outputs.version }}
+          COMMIT: ${{ needs.plan.outputs.commit }}
+          TAG: ${{ needs.plan.outputs.tag }}
+        run: |
+          git config user.name "Woq"
+          git config user.email "hello@woq.si"
+          existing=$(git ls-remote --tags origin "refs/tags/${TAG}^{}" | cut -f1)
+          [ -z "$existing" ] && existing=$(git ls-remote --tags origin "refs/tags/${TAG}" | cut -f1)
+          if [ -n "$existing" ]; then
+            [ "$existing" = "$COMMIT" ] || { echo "REFUSED: ${TAG} exists on ${existing}" >&2; exit 1; }
+            echo "${TAG} already on ${COMMIT}"; exit 0
+          fi
+          git merge-base --is-ancestor "$COMMIT" origin/main || { echo "REFUSED: ${COMMIT} not on main" >&2; exit 1; }
+          git tag -a "$TAG" -m "${PKG} ${VERSION}" "$COMMIT"
+          git push origin "refs/tags/${TAG}"
+
+  train-pypi:
+    needs: [plan, train-build, train-tag]
+    if: >-
+      always() && needs.plan.outputs.action == 'release' && needs.plan.outputs.need_pypi == 'true' &&
+      needs.train-build.result == 'success' &&
+      (needs.train-tag.result == 'success' || (needs.train-tag.result == 'skipped' && needs.plan.outputs.need_tag == 'false')) &&
+      github.ref == 'refs/heads/main' && vars.RELEASE_TRAIN_HOLD == '' &&
+      (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.dry_run == false))
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/${{ needs.plan.outputs.package }}
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: train-dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          # Only the rehearsal sandbox sets PYPI_INDEX=testpypi.
+          repository-url: ${{ vars.PYPI_INDEX == 'testpypi' && 'https://test.pypi.org/legacy/' || 'https://upload.pypi.org/legacy/' }}
+          # A re-run after an upload whose result we never saw must not fail on "file exists".
+          skip-existing: true
+
+  train-release:
+    needs: [plan, train-build, train-tag, train-pypi]
+    if: >-
+      always() && needs.plan.outputs.action == 'release' && needs.plan.outputs.need_release == 'true' &&
+      needs.train-build.result == 'success' &&
+      (needs.train-tag.result == 'success' || (needs.train-tag.result == 'skipped' && needs.plan.outputs.need_tag == 'false')) &&
+      (needs.train-pypi.result == 'success' || (needs.train-pypi.result == 'skipped' && needs.plan.outputs.need_pypi == 'false')) &&
+      github.ref == 'refs/heads/main' && vars.RELEASE_TRAIN_HOLD == '' &&
+      (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.dry_run == false))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Smoke test from PyPI in a fresh venv (RELEASE-LINES rule 4)
+        env:
+          PKG: ${{ needs.plan.outputs.package }}
+          VERSION: ${{ needs.plan.outputs.version }}
+          INDEX: ${{ vars.PYPI_INDEX == 'testpypi' && 'https://test.pypi.org/simple/' || 'https://pypi.org/simple/' }}
+        run: |
+          python -m venv /tmp/smoke
+          for i in $(seq 1 30); do
+            if /tmp/smoke/bin/pip install --quiet --no-cache-dir --index-url "$INDEX" "${PKG}==${VERSION}"; then
+              /tmp/smoke/bin/${PKG} --version | tee /tmp/ver
+              grep -qF "$VERSION" /tmp/ver && exit 0
+              echo "REFUSED: installed ${PKG} does not report ${VERSION}" >&2; exit 1
+            fi
+            sleep 10
+          done
+          echo "REFUSED: ${PKG}==${VERSION} not installable from PyPI after 5 minutes" >&2; exit 1
+      - name: GitHub release, made with this workflow's token so it does not fire the release event
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PKG: ${{ needs.plan.outputs.package }}
+          VERSION: ${{ needs.plan.outputs.version }}
+          TAG: ${{ needs.plan.outputs.tag }}
+          NOTES: ${{ needs.plan.outputs.notes }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "release ${TAG} already exists"; exit 0; fi
+          gh release create "$TAG" --verify-tag --title "${PKG} ${VERSION}" --notes-file "$NOTES"
+
+  train-move-tags:
+    needs: [plan, train-release]
+    if: >-
+      always() && needs.plan.outputs.action == 'release' && needs.plan.outputs.move_tags != '' &&
+      (needs.train-release.result == 'success' || (needs.train-release.result == 'skipped' && needs.plan.outputs.need_release == 'false')) &&
+      github.ref == 'refs/heads/main' && vars.RELEASE_TRAIN_HOLD == '' &&
+      (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.dry_run == false))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Move the Action's major tag forward (never backwards or sideways)
+        env:
+          COMMIT: ${{ needs.plan.outputs.commit }}
+          MOVE_TAGS: ${{ needs.plan.outputs.move_tags }}
+        run: |
+          for t in $MOVE_TAGS; do
+            [ "$t" = "v0" ] || { echo "REFUSED: may only move v0, got $t" >&2; exit 1; }
+            cur=$(git ls-remote --tags origin "refs/tags/${t}^{}" | cut -f1)
+            [ -z "$cur" ] && cur=$(git ls-remote --tags origin "refs/tags/${t}" | cut -f1)
+            if [ -n "$cur" ]; then
+              if git merge-base --is-ancestor "$COMMIT" "$cur"; then echo "$t already at or past ${COMMIT}"; continue; fi
+              git merge-base --is-ancestor "$cur" "$COMMIT" || { echo "REFUSED: $t on $cur is not behind ${COMMIT}" >&2; exit 1; }
+            fi
+            git push --force origin "${COMMIT}:refs/tags/${t}"
+          done

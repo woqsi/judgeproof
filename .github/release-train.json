@@ -1,0 +1,8 @@
+{
+  "$comment": "Release train (woqsi/ops#113). Entries are added by PR once each line is merged and gated. publish.yml releases an entry at LAUNCH_D0 + day, not_before (IST).",
+  "package": "judgeproof",
+  "version_file": "src/judgeproof/__init__.py",
+  "window_minutes": 40,
+  "d0_version": "0.2.0",
+  "releases": []
+}
