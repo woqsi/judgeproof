@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  # The release train starts CI by hand: on the exact staged commit in the staging repo, and on
+  # main after a release (a push made by the workflow token starts no workflows).
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -59,3 +62,13 @@ jobs:
           args: input check --run tests/fixtures/support_run.json --packet tests/fixtures/captures/inspect-default/0005-chat_completions.request.json
       - name: Check the bad judge was blocked
         run: test "${{ steps.blocked.outputs.exit-code }}" = "1"
+
+  release-train:
+    # The release train's planner and its tests (they no longer run in the scheduled step).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest && python -m pytest -q .github/scripts
