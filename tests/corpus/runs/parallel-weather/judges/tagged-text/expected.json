@@ -1,0 +1,101 @@
+{
+  "about": "parallel-weather judged through Phoenix-like tags: one <tool_call> per call (call syntax), one <tool_result> per result (JSON).",
+  "run": "../../run.json",
+  "packets": [
+    "packet.json"
+  ],
+  "passed_default": true,
+  "items": [
+    {
+      "part": "user",
+      "step": 1,
+      "level": "VERIFIED",
+      "labels": [
+        "<input>"
+      ],
+      "note": "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+    },
+    {
+      "part": "names",
+      "tool": "get_weather",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "get_weather",
+      "key": "city",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "get_weather",
+      "key": "units",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "get_weather",
+      "key": "include_hourly",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "names",
+      "tool": "get_weather",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "get_weather",
+      "key": "city",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "get_weather",
+      "key": "units",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "get_weather",
+      "key": "include_hourly",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "results",
+      "tool": "get_weather",
+      "step": 3,
+      "level": "VERIFIED",
+      "coverage": 1.0
+    },
+    {
+      "part": "results",
+      "tool": "get_weather",
+      "step": 4,
+      "level": "VERIFIED",
+      "coverage": 1.0
+    },
+    {
+      "part": "reply",
+      "step": 5,
+      "level": "VERIFIED",
+      "labels": [
+        "<output>"
+      ],
+      "note": "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+    }
+  ],
+  "notes": [
+    "Calls parse as call syntax with Python False; results are JSON objects in their own <tool_result> tags, in call order.",
+    "The user message (<input>) and the reply (<output>) are prose: FOUND_IN_TEXT.",
+    "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+  ]
+}

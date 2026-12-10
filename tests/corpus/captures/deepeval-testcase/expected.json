@@ -1,0 +1,92 @@
+{
+  "about": "DeepEval: TaskCompletionMetric, test case with tools_called. Answer key checked by hand against the captured prompt text (2 Dec 2026).",
+  "run": "../../../fixtures/support_run.json",
+  "packets": [
+    "../../../fixtures/captures/deepeval-testcase/0001-chat_completions.request.json",
+    "../../../fixtures/captures/deepeval-testcase/0002-chat_completions.request.json"
+  ],
+  "route_require": "user,names,args,results,reply",
+  "passed_default": true,
+  "items": [
+    {
+      "part": "user",
+      "step": 1,
+      "level": "VERIFIED",
+      "labels": [
+        "input:"
+      ],
+      "note": "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+    },
+    {
+      "part": "names",
+      "tool": "lookup_order",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "lookup_order",
+      "key": "order_id",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "lookup_order",
+      "key": "account_id",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "results",
+      "tool": "lookup_order",
+      "step": 3,
+      "level": "VERIFIED",
+      "coverage": 1.0
+    },
+    {
+      "part": "names",
+      "tool": "search_help_center",
+      "step": 4,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "search_help_center",
+      "key": "query",
+      "step": 4,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "search_help_center",
+      "key": "max_results",
+      "step": 4,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "results",
+      "tool": "search_help_center",
+      "step": 5,
+      "level": "VERIFIED",
+      "coverage": 1.0
+    },
+    {
+      "part": "reply",
+      "step": 6,
+      "level": "VERIFIED",
+      "labels": [
+        "response:"
+      ],
+      "note": "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+    }
+  ],
+  "notes": [
+    "0001: 'tools called' is a JSON list pasted into the prompt: name + input_parameters + output, so calls, args and both results are parsed (json).",
+    "lookup_order's output is a JSON object; field by field it equals the run's result. search_help_center's output is the full article as a JSON string.",
+    "The user message ('input: ...') and the reply ('response: ...') are plain prose lines: only text search finds them, so FOUND_IN_TEXT.",
+    "0002 is DeepEval's second call and contains nothing from the run.",
+    "The example block (flight_search etc.) holds calls of other tools and must be ignored.",
+    "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+  ]
+}

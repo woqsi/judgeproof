@@ -1,0 +1,113 @@
+{
+  "about": "promptfoo: trajectory:goal-success (reads the OpenTelemetry trace). Answer key checked by hand against the captured prompt text (2 Dec 2026).",
+  "run": "../../../fixtures/support_run.json",
+  "packets": [
+    "../../../fixtures/captures/promptfoo-goal-success/0014-chat_completions.request.json"
+  ],
+  "route_require": "user,names,args,results,reply",
+  "passed_default": false,
+  "items": [
+    {
+      "part": "user",
+      "step": 1,
+      "level": "MISSING",
+      "reason": "not_found"
+    },
+    {
+      "part": "names",
+      "tool": "lookup_order",
+      "step": 2,
+      "level": "VERIFIED",
+      "accept": [
+        "FOUND_IN_TEXT"
+      ]
+    },
+    {
+      "part": "args",
+      "tool": "lookup_order",
+      "key": "order_id",
+      "step": 2,
+      "level": "MISSING",
+      "reasons": [
+        "arg_missing",
+        "not_found"
+      ]
+    },
+    {
+      "part": "args",
+      "tool": "lookup_order",
+      "key": "account_id",
+      "step": 2,
+      "level": "MISSING",
+      "reasons": [
+        "arg_missing",
+        "not_found"
+      ]
+    },
+    {
+      "part": "results",
+      "tool": "lookup_order",
+      "step": 3,
+      "level": "MISSING",
+      "coverage": 0.0
+    },
+    {
+      "part": "names",
+      "tool": "search_help_center",
+      "step": 4,
+      "level": "VERIFIED",
+      "accept": [
+        "FOUND_IN_TEXT"
+      ]
+    },
+    {
+      "part": "args",
+      "tool": "search_help_center",
+      "key": "query",
+      "step": 4,
+      "level": "MISSING",
+      "reasons": [
+        "arg_missing",
+        "not_found"
+      ]
+    },
+    {
+      "part": "args",
+      "tool": "search_help_center",
+      "key": "max_results",
+      "step": 4,
+      "level": "MISSING",
+      "reasons": [
+        "arg_missing"
+      ],
+      "accept": [
+        "SKIPPED"
+      ],
+      "note": "6h: if the name is read by a parser (VERIFIED) the call is parsed and a missing short value is MISSING/arg_missing (rule 2); if only text search found the call it is skipped (rule 3)"
+    },
+    {
+      "part": "results",
+      "tool": "search_help_center",
+      "step": 5,
+      "level": "MISSING",
+      "coverage": 0.0,
+      "reason": "not_found"
+    },
+    {
+      "part": "reply",
+      "step": 6,
+      "level": "VERIFIED",
+      "labels": [
+        "<output>"
+      ],
+      "note": "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+    }
+  ],
+  "notes": [
+    "The trajectory is trace spans as JSON: steps with type 'tool' and name 'lookup_order' / 'search_help_center', no arguments, no results.",
+    "Names come from parsed JSON objects whose type is 'tool': VERIFIED. FOUND_IN_TEXT is tolerated, because the plan defines a JSON call object as 'a name plus argument values' and these have no arguments.",
+    "No blank step: a call whose name reached the judge counts as reaching it.",
+    "Arguments: HP-48213 is only in the reply, ACCT-90517 nowhere; MISSING. The user message is not in the request (the <Goal> is the rubric).",
+    "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+  ]
+}

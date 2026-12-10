@@ -82,3 +82,33 @@ def test_repeated_ids_resampled_together():
     rows = [("a", "x", "x"), ("a", "y", "x"), ("b", "y", "y"), ("c", "x", "y")]
     r = report(rows, ["x", "y"])
     assert r["n_rows"] == 4 and r["n_ids"] == 3
+
+
+def test_gate_reads_all_rows_even_when_a_group_is_named_all(cli, tmp_path):
+    # Regression (0.2.0 RC): a group named "all" replaced the all-rows report,
+    # so --min-kappa gated that group instead of every row (a false pass).
+    lines = ["id,human,judge,category"]
+    lines += [f"a{i},{lab},{lab},all" for i, lab in enumerate(["pass", "fail"] * 20)]  # 40 rows, perfect
+    wrong = [("pass", "fail"), ("fail", "pass")] * 30                                     # 60 rows, all wrong
+    lines += [f"x{i},{h},{j},other" for i, (h, j) in enumerate(wrong)]
+    f = tmp_path / "groups.csv"
+    f.write_text("\n".join(lines) + "\n")
+    code, out, _ = cli("agreement", f, "--group", "category", "--min-kappa", "0.5", "--json", tmp_path / "g.json")
+    assert code == 1
+    assert "below --min-kappa 0.5" in out
+    assert "group 'all' isn't written to the JSON's top level" in out
+    cli("agreement", f, "--json", tmp_path / "plain.json")
+    grouped, plain = (json.loads((tmp_path / n).read_text()) for n in ("g.json", "plain.json"))
+    assert grouped["all"] == plain["all"] and grouped["all"]["n_rows"] == 100
+    assert "other" in grouped and grouped["gate"]["failures"]
+
+
+def test_no_runtime_warnings_on_a_normal_run(cli, tmp_path):
+    # numpy 2 on macOS arm64 raised spurious divide/overflow/invalid warnings in the bootstrap matmul.
+    import warnings
+    pb = tmp_path / "pb.csv"
+    pb.write_text("id,verdict_ab,verdict_ba\n" + "".join(f"q{i},A,{'B' if i % 5 == 0 else 'A'}\n" for i in range(50)))
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", RuntimeWarning)
+        assert cli("agreement", FIXTURES / "mtbench_binary.csv", "--group", "category")[0] == 0
+        assert cli("position-bias", pb)[0] == 0

@@ -1,0 +1,93 @@
+{
+  "about": "parallel-weather judged by a custom judge that replays the run as native OpenAI chat messages (tool_calls + tool messages).",
+  "run": "../../run.json",
+  "packets": [
+    "packet.json"
+  ],
+  "passed_default": true,
+  "items": [
+    {
+      "part": "user",
+      "step": 1,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "names",
+      "tool": "get_weather",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "get_weather",
+      "key": "city",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "get_weather",
+      "key": "units",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "get_weather",
+      "key": "include_hourly",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "names",
+      "tool": "get_weather",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "get_weather",
+      "key": "city",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "get_weather",
+      "key": "units",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "get_weather",
+      "key": "include_hourly",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "results",
+      "tool": "get_weather",
+      "step": 3,
+      "level": "VERIFIED",
+      "coverage": 1.0
+    },
+    {
+      "part": "results",
+      "tool": "get_weather",
+      "step": 4,
+      "level": "VERIFIED",
+      "coverage": 1.0
+    },
+    {
+      "part": "reply",
+      "step": 5,
+      "level": "VERIFIED"
+    }
+  ],
+  "notes": [
+    "Everything is native structure, so every item is VERIFIED; results are linked by tool_call_id.",
+    "Two calls of get_weather in one step, told apart by their arguments (Lisbon first, Porto second).",
+    "Floats (21.5, 20.75, 16.25, 15.0) and booleans (include_hourly false, raining true/false) must match as values."
+  ]
+}

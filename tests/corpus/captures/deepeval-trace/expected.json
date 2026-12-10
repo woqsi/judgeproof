@@ -1,0 +1,82 @@
+{
+  "about": "DeepEval: TaskCompletionMetric, traced agent (@observe). Answer key checked by hand against the captured prompt text (2 Dec 2026).",
+  "run": "../../../fixtures/support_run.json",
+  "packets": [
+    "../../../fixtures/captures/deepeval-trace/0003-chat_completions.request.json",
+    "../../../fixtures/captures/deepeval-trace/0004-chat_completions.request.json"
+  ],
+  "route_require": "user,names,args,results,reply",
+  "passed_default": true,
+  "items": [
+    {
+      "part": "user",
+      "step": 1,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "names",
+      "tool": "lookup_order",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "lookup_order",
+      "key": "order_id",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "lookup_order",
+      "key": "account_id",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "results",
+      "tool": "lookup_order",
+      "step": 3,
+      "level": "VERIFIED",
+      "coverage": 1.0
+    },
+    {
+      "part": "names",
+      "tool": "search_help_center",
+      "step": 4,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "search_help_center",
+      "key": "query",
+      "step": 4,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "search_help_center",
+      "key": "max_results",
+      "step": 4,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "results",
+      "tool": "search_help_center",
+      "step": 5,
+      "level": "VERIFIED",
+      "coverage": 1.0
+    },
+    {
+      "part": "reply",
+      "step": 6,
+      "level": "VERIFIED"
+    }
+  ],
+  "notes": [
+    "0003: the trace is JSON pasted into the prompt. Each call appears twice (tools_called and children); both copies are complete and identical.",
+    "user is the JSON string input.user_message and reply the JSON string output of the root span, each an exact parsed value, so VERIFIED. FOUND_IN_TEXT is tolerated until the coordinator rules whether user/reply count as parsed when they are JSON string values.",
+    "0004 contains nothing from the run.",
+    "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+  ]
+}

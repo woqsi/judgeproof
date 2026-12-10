@@ -1,0 +1,69 @@
+{
+  "about": "long-retrieval judged through the same trajectory, but the judge prompt keeps only the first 6,000 characters of the result.",
+  "run": "../../run.json",
+  "packets": [
+    "packet.json"
+  ],
+  "passed_default": false,
+  "items": [
+    {
+      "part": "user",
+      "step": 1,
+      "level": "VERIFIED",
+      "labels": [
+        "GOAL:"
+      ],
+      "note": "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+    },
+    {
+      "part": "names",
+      "tool": "search_manual",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "search_manual",
+      "key": "query",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "search_manual",
+      "key": "top_k",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "search_manual",
+      "key": "include_full_text",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "results",
+      "tool": "search_manual",
+      "step": 3,
+      "level": "CUT",
+      "coverage": 0.0662,
+      "coverage_tol": 0.02,
+      "reason": "truncated"
+    },
+    {
+      "part": "reply",
+      "step": 4,
+      "level": "VERIFIED",
+      "labels": [
+        "FINAL RESULT:"
+      ],
+      "note": "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+    }
+  ],
+  "notes": [
+    "The Observation holds the first 6,000 of 90,685 characters, then '…[truncated: 84685 more characters]'. Right answer: CUT, coverage 0.0662 (by characters; ±0.02 allows line-based counting).",
+    "Under the default settings (min_result_coverage 1.0, CUT not a pass level) the case fails, correctly.",
+    "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+  ]
+}

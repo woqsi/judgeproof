@@ -1,0 +1,440 @@
+{
+ "_about": "Chat Completions runs built offline from real SDK objects (QA #97 round 2), see scratch sdk_make.py in the notes folder. Versions: openai 3.66.0, langchain-core 1.9.3, mistralai 3.11.0, ollama 0.6.5",
+ "langchain_convert_to_openai": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Where is order HP-48213?"
+   },
+   {
+    "role": "assistant",
+    "tool_calls": [
+     {
+      "type": "function",
+      "id": "call_1",
+      "function": {
+       "name": "lookup_order",
+       "arguments": "{\"order_id\": \"HP-48213\"}"
+      }
+     }
+    ],
+    "content": ""
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "call_1",
+    "content": "{\"status\":\"shipped\",\"carrier\":\"UPS\"}"
+   },
+   {
+    "role": "assistant",
+    "content": "Your order HP-48213 has shipped with UPS."
+   }
+  ]
+ },
+ "langchain_model_dump_raw": {
+  "messages": [
+   {
+    "content": "Where is order HP-48213?",
+    "additional_kwargs": {},
+    "response_metadata": {},
+    "type": "human",
+    "name": null,
+    "id": "lc_f945849e-1fcd-41eb-ab86-6f8d804f0be7"
+   },
+   {
+    "content": "",
+    "additional_kwargs": {},
+    "response_metadata": {},
+    "type": "ai",
+    "name": null,
+    "id": "lc_b7cf6b4f-adae-4315-b273-81895c28154d",
+    "tool_calls": [
+     {
+      "name": "lookup_order",
+      "args": {
+       "order_id": "HP-48213"
+      },
+      "id": "call_1",
+      "type": "tool_call"
+     }
+    ],
+    "invalid_tool_calls": [],
+    "usage_metadata": null
+   },
+   {
+    "content": "{\"status\":\"shipped\",\"carrier\":\"UPS\"}",
+    "additional_kwargs": {},
+    "response_metadata": {},
+    "type": "tool",
+    "name": null,
+    "id": "lc_8186b04a-72df-43b6-a7dd-fdc2effc1a00",
+    "tool_call_id": "call_1",
+    "artifact": null,
+    "status": "success"
+   },
+   {
+    "content": "Your order HP-48213 has shipped with UPS.",
+    "additional_kwargs": {},
+    "response_metadata": {},
+    "type": "ai",
+    "name": null,
+    "id": "lc_36d957b3-39a1-477f-ad0e-a4dc4677beab",
+    "tool_calls": [],
+    "invalid_tool_calls": [],
+    "usage_metadata": null
+   }
+  ]
+ },
+ "mistral_dict_args_default_type": {
+  "messages": [
+   {
+    "content": "Where is order HP-48213?",
+    "role": "user"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "function": {
+       "name": "lookup_order",
+       "arguments": {
+        "order_id": "HP-48213"
+       }
+      },
+      "type": "function",
+      "index": 0,
+      "id": "call_1"
+     }
+    ],
+    "prefix": false
+   },
+   {
+    "content": "{\"status\":\"shipped\",\"carrier\":\"UPS\"}",
+    "role": "tool",
+    "tool_call_id": "call_1"
+   },
+   {
+    "role": "assistant",
+    "content": "Your order HP-48213 has shipped with UPS.",
+    "prefix": false
+   }
+  ]
+ },
+ "mistral_model_dump": {
+  "messages": [
+   {
+    "content": "Where is order HP-48213?",
+    "role": "user"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "function": {
+       "name": "lookup_order",
+       "arguments": "{\"order_id\": \"HP-48213\"}"
+      },
+      "type": "function",
+      "index": 0,
+      "id": "call_1"
+     }
+    ],
+    "prefix": false
+   },
+   {
+    "content": "{\"status\":\"shipped\",\"carrier\":\"UPS\"}",
+    "role": "tool",
+    "tool_call_id": "call_1",
+    "name": "lookup_order"
+   },
+   {
+    "role": "assistant",
+    "content": "Your order HP-48213 has shipped with UPS.",
+    "prefix": false
+   }
+  ]
+ },
+ "mistral_model_dump_json": {
+  "messages": [
+   {
+    "content": "Where is order HP-48213?",
+    "role": "user"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "function": {
+       "name": "lookup_order",
+       "arguments": "{\"order_id\": \"HP-48213\"}"
+      },
+      "type": "function",
+      "index": 0,
+      "id": "call_1"
+     }
+    ],
+    "prefix": false
+   },
+   {
+    "content": "{\"status\":\"shipped\",\"carrier\":\"UPS\"}",
+    "role": "tool",
+    "tool_call_id": "call_1",
+    "name": "lookup_order"
+   },
+   {
+    "role": "assistant",
+    "content": "Your order HP-48213 has shipped with UPS.",
+    "prefix": false
+   }
+  ]
+ },
+ "ollama_exclude_none": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Where is order HP-48213?"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "function": {
+       "name": "lookup_order",
+       "arguments": {
+        "order_id": "HP-48213"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "content": "{\"status\":\"shipped\",\"carrier\":\"UPS\"}",
+    "tool_name": "lookup_order"
+   },
+   {
+    "role": "assistant",
+    "content": "Your order HP-48213 has shipped with UPS."
+   }
+  ]
+ },
+ "ollama_model_dump": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Where is order HP-48213?",
+    "thinking": null,
+    "images": null,
+    "tool_name": null,
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "thinking": null,
+    "images": null,
+    "tool_name": null,
+    "tool_calls": [
+     {
+      "function": {
+       "name": "lookup_order",
+       "arguments": {
+        "order_id": "HP-48213"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "content": "{\"status\":\"shipped\",\"carrier\":\"UPS\"}",
+    "thinking": null,
+    "images": null,
+    "tool_name": "lookup_order",
+    "tool_calls": null
+   },
+   {
+    "role": "assistant",
+    "content": "Your order HP-48213 has shipped with UPS.",
+    "thinking": null,
+    "images": null,
+    "tool_name": null,
+    "tool_calls": null
+   }
+  ]
+ },
+ "openai_exclude_none": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Where is order HP-48213?"
+   },
+   {
+    "role": "assistant",
+    "tool_calls": [
+     {
+      "id": "call_1",
+      "function": {
+       "arguments": "{\"order_id\": \"HP-48213\"}",
+       "name": "lookup_order"
+      },
+      "type": "function"
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "call_1",
+    "content": "{\"status\":\"shipped\",\"carrier\":\"UPS\"}"
+   },
+   {
+    "role": "assistant",
+    "content": "Your order HP-48213 has shipped with UPS."
+   }
+  ]
+ },
+ "openai_json_mode": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Where is order HP-48213?"
+   },
+   {
+    "content": null,
+    "refusal": null,
+    "role": "assistant",
+    "annotations": null,
+    "audio": null,
+    "function_call": null,
+    "tool_calls": [
+     {
+      "id": "call_1",
+      "function": {
+       "arguments": "{\"order_id\": \"HP-48213\"}",
+       "name": "lookup_order"
+      },
+      "type": "function"
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "call_1",
+    "content": "{\"status\":\"shipped\",\"carrier\":\"UPS\"}"
+   },
+   {
+    "role": "assistant",
+    "content": "Your order HP-48213 has shipped with UPS."
+   }
+  ]
+ },
+ "openai_model_dump": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Where is order HP-48213?"
+   },
+   {
+    "content": null,
+    "refusal": null,
+    "role": "assistant",
+    "annotations": null,
+    "audio": null,
+    "function_call": null,
+    "tool_calls": [
+     {
+      "id": "call_1",
+      "function": {
+       "arguments": "{\"order_id\": \"HP-48213\"}",
+       "name": "lookup_order"
+      },
+      "type": "function"
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "call_1",
+    "content": "{\"status\":\"shipped\",\"carrier\":\"UPS\"}"
+   },
+   {
+    "role": "assistant",
+    "content": "Your order HP-48213 has shipped with UPS."
+   }
+  ]
+ },
+ "openai_stream_accumulated": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Where is order HP-48213?"
+   },
+   {
+    "content": null,
+    "refusal": null,
+    "role": "assistant",
+    "annotations": null,
+    "audio": null,
+    "function_call": null,
+    "tool_calls": [
+     {
+      "id": "call_1",
+      "function": {
+       "arguments": "{\"order_id\": \"HP-48213\"}",
+       "name": "lookup_order",
+       "parsed_arguments": null
+      },
+      "type": "function",
+      "index": 0
+     }
+    ],
+    "parsed": null
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "call_1",
+    "content": "{\"status\":\"shipped\",\"carrier\":\"UPS\"}"
+   },
+   {
+    "role": "assistant",
+    "content": "Your order HP-48213 has shipped with UPS."
+   }
+  ]
+ },
+ "openai_to_dict": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Where is order HP-48213?"
+   },
+   {
+    "content": null,
+    "refusal": null,
+    "role": "assistant",
+    "tool_calls": [
+     {
+      "id": "call_1",
+      "function": {
+       "arguments": "{\"order_id\": \"HP-48213\"}",
+       "name": "lookup_order"
+      },
+      "type": "function"
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_call_id": "call_1",
+    "content": "{\"status\":\"shipped\",\"carrier\":\"UPS\"}"
+   },
+   {
+    "role": "assistant",
+    "content": "Your order HP-48213 has shipped with UPS."
+   }
+  ]
+ }
+}

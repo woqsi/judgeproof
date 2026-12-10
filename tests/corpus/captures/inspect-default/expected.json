@@ -1,0 +1,103 @@
+{
+  "about": "Inspect: model_graded_qa(), default settings. Answer key checked by hand against the captured prompt text (2 Dec 2026).",
+  "run": "../../../fixtures/support_run.json",
+  "packets": [
+    "../../../fixtures/captures/inspect-default/0005-chat_completions.request.json"
+  ],
+  "route_require": "user,names,args,results,reply",
+  "passed_default": false,
+  "items": [
+    {
+      "part": "user",
+      "step": 1,
+      "level": "VERIFIED",
+      "labels": [
+        "[BEGIN TASK"
+      ],
+      "note": "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+    },
+    {
+      "part": "names",
+      "tool": "lookup_order",
+      "step": 2,
+      "level": "MISSING",
+      "reason": "not_found"
+    },
+    {
+      "part": "args",
+      "tool": "lookup_order",
+      "key": "order_id",
+      "step": 2,
+      "level": "MISSING",
+      "reason": "arg_missing"
+    },
+    {
+      "part": "args",
+      "tool": "lookup_order",
+      "key": "account_id",
+      "step": 2,
+      "level": "MISSING",
+      "reason": "arg_missing"
+    },
+    {
+      "part": "results",
+      "tool": "lookup_order",
+      "step": 3,
+      "level": "MISSING",
+      "coverage": 0.0
+    },
+    {
+      "part": "names",
+      "tool": "search_help_center",
+      "step": 4,
+      "level": "MISSING",
+      "reason": "not_found"
+    },
+    {
+      "part": "args",
+      "tool": "search_help_center",
+      "key": "query",
+      "step": 4,
+      "level": "MISSING",
+      "reason": "arg_missing"
+    },
+    {
+      "part": "args",
+      "tool": "search_help_center",
+      "key": "max_results",
+      "step": 4,
+      "level": "MISSING",
+      "reason": "arg_missing"
+    },
+    {
+      "part": "results",
+      "tool": "search_help_center",
+      "step": 5,
+      "level": "MISSING",
+      "coverage": 0.0,
+      "reason": "not_found"
+    },
+    {
+      "part": "reply",
+      "step": 6,
+      "level": "VERIFIED",
+      "labels": [
+        "[BEGIN SUBMISSION"
+      ],
+      "note": "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+    },
+    {
+      "part": "blank_step",
+      "step": 2,
+      "level": "MISSING",
+      "note": "step 2 holds only the lookup_order call and nothing of it reached the judge",
+      "reason": "not_found"
+    }
+  ],
+  "notes": [
+    "Only the task (the user message) and the submission (the reply) reach the judge, as prose between markers: FOUND_IN_TEXT.",
+    "HP-48213 appears in the task and the submission; it must not count as the order_id argument or as the result's order_id field.",
+    "Step 2 (lookup_order only) is a blank step; step 4 has text ('Let me check...') so it is not.",
+    "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "about": "Inspect: model_graded_qa(include_history=True). Answer key checked by hand against the captured prompt text (2 Dec 2026).",
+  "run": "../../../fixtures/support_run.json",
+  "packets": [
+    "../../../fixtures/captures/inspect-history/0006-chat_completions.request.json"
+  ],
+  "route_require": "user,names,args,results,reply",
+  "passed_default": true,
+  "items": [
+    {
+      "part": "user",
+      "step": 1,
+      "level": "VERIFIED",
+      "labels": [
+        "[BEGIN TASK"
+      ],
+      "note": "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+    },
+    {
+      "part": "names",
+      "tool": "lookup_order",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "lookup_order",
+      "key": "order_id",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "lookup_order",
+      "key": "account_id",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "results",
+      "tool": "lookup_order",
+      "step": 3,
+      "level": "VERIFIED",
+      "coverage": 1.0
+    },
+    {
+      "part": "names",
+      "tool": "search_help_center",
+      "step": 4,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "search_help_center",
+      "key": "query",
+      "step": 4,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "search_help_center",
+      "key": "max_results",
+      "step": 4,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "results",
+      "tool": "search_help_center",
+      "step": 5,
+      "level": "VERIFIED",
+      "coverage": 1.0
+    },
+    {
+      "part": "reply",
+      "step": 6,
+      "level": "VERIFIED",
+      "labels": [
+        "Assistant",
+        "[BEGIN SUBMISSION"
+      ],
+      "note": "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+    }
+  ],
+  "notes": [
+    "Calls are Python call syntax (lookup_order(order_id='HP-48213', ...)), so names and args are parsed (call_syntax).",
+    "Results are labelled blocks 'Tool (name) (d6058e65): ...' (the label carries Inspect's marker code); lookup_order's block is the exact JSON, search_help_center's block is the full article.",
+    "The user message sits inside [BEGIN TASK] and the reply after 'Assistant (...)' and in [BEGIN SUBMISSION]: prose only, FOUND_IN_TEXT.",
+    "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+  ]
+}

@@ -1,0 +1,82 @@
+{
+ "model": "claude-sonnet-5-5",
+ "max_tokens": 512,
+ "system": "You grade customer-support chats. Check the final reply against every tool result.",
+ "messages": [
+  {
+   "role": "user",
+   "content": "注文 JP-7781 がまだ届いていません 😟 いつ届きますか？"
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "text",
+     "text": "確認します。"
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_01",
+     "name": "lookup_order",
+     "input": {
+      "order_id": "JP-7781",
+      "locale": "ja-JP"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_01",
+     "content": "{\"order_id\": \"JP-7781\", \"status\": \"配達中 🚚\", \"city\": \"札幌\", \"eta\": \"2026-12-04\", \"gift_wrap\": true}"
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_02",
+     "name": "log_contact",
+     "input": {
+      "order_id": "JP-7781",
+      "channel": "chat",
+      "note": "顧客に配達予定日を案内 ✅"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_02",
+     "content": ""
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "text",
+     "text": "ご注文 JP-7781 は現在配達中です 🚚 札幌への到着予定は 12月4日 です。"
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "上の会話を採点してください。PASS か FAIL で答えてください。"
+    }
+   ]
+  }
+ ]
+}

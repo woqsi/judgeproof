@@ -1,0 +1,95 @@
+{
+  "about": "anthropic-multilingual judged through an Opik-like ReAct trajectory with Japanese text, emoji, and an empty Observation.",
+  "run": "../../run.json",
+  "packets": [
+    "packet.json"
+  ],
+  "passed_default": true,
+  "items": [
+    {
+      "part": "user",
+      "step": 0,
+      "level": "VERIFIED",
+      "labels": [
+        "GOAL:"
+      ],
+      "note": "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+    },
+    {
+      "part": "names",
+      "tool": "lookup_order",
+      "step": 1,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "lookup_order",
+      "key": "order_id",
+      "step": 1,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "lookup_order",
+      "key": "locale",
+      "step": 1,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "results",
+      "tool": "lookup_order",
+      "step": 2,
+      "level": "VERIFIED",
+      "coverage": 1.0
+    },
+    {
+      "part": "names",
+      "tool": "log_contact",
+      "step": 3,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "log_contact",
+      "key": "order_id",
+      "step": 3,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "log_contact",
+      "key": "channel",
+      "step": 3,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "log_contact",
+      "key": "note",
+      "step": 3,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "results",
+      "tool": "log_contact",
+      "step": 4,
+      "level": "VERIFIED",
+      "note": "empty string result; coverage not checked"
+    },
+    {
+      "part": "reply",
+      "step": 5,
+      "level": "VERIFIED",
+      "labels": [
+        "FINAL RESULT:"
+      ],
+      "note": "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+    }
+  ],
+  "notes": [
+    "Action: lines parse as call syntax with non-ASCII strings; the lookup Observation is the exact JSON (not escaped).",
+    "The second Observation is empty, which is exactly the empty result: VERIFIED.",
+    "GOAL and FINAL RESULT are prose: FOUND_IN_TEXT.",
+    "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+  ]
+}

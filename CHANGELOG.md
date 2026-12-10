@@ -2,6 +2,65 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.2.0]
+
+`input check` rebuilt: it now reads the tool calls and results out of the judge's request and compares them with the run, event by event, instead of searching flattened text.
+
+### Added
+- **Parsers for the judge's request, in layers.** Structured messages (OpenAI `tool_calls`, Anthropic `tool_use` / `tool_result`, Gemini `functionCall` / `functionResponse`); JSON pasted into the prompt, including JSON inside a JSON string (DeepEval) and Python dict reprs; calls written as code, `lookup_order(order_id='HP-48213')`, read with Python's `ast` (Inspect, Opik, Phoenix); and labelled result blocks (`Observation:`, `Tool (name):`, `<tool_result>`), linked to the call before them. The 0.1.2 text search stays as a fallback for text no parser could read.
+- **Event-to-event matching.** Arguments and results are compared value by value: `45` equals `"45"` and `45.0`, key order and whitespace don't matter. JSON results are compared field by field. A cut result is told apart from a changed or missing one, a result shown next to the wrong call is flagged, and so are steps shown out of order.
+- **Confidence levels** on every line: `VERIFIED`, `FOUND_IN_TEXT`, `CHANGED`, `CUT`, `MISSING`.
+- **Settings file and presets.** `judgeproof.toml`, `[tool.judgeproof]` in `pyproject.toml`, or `--config FILE`; presets `strict`, `default`, `lenient` (`--preset`). Settings: `require`, `pass_levels`, `min_result_coverage`, `number_tolerance`, `case_sensitive`, `ignore_fields`, `redaction_markers`, `extractors`, `text_min_value_length`, `run_format`. Precedence: flag > file > preset > default. An unknown setting is an error (exit 2) that names the closest valid one. Every setting and the reason for its default is in `docs/settings.md`.
+- **`--json report.json`**: a machine-readable report (`schema_version` 1) with the judgeproof version, the run's path and detected format, a summary (items passed, failed and not required, short values skipped, counts per level), the settings in effect, the list of short values not checked and, for every item, whether its part is required, its level, a `reason` code (`wrong_call`, `truncated`, `field_changed`, `field_removed`, `redacted`, `out_of_order`, `arg_missing`, `not_found`, and the hints `reply_only`, `tool_list_only`, `prose_only`), coverage, detail and where it was found (packet, extractor, path). The format is published as `report.schema.json`.
+- **Anthropic Messages runs.** `--run` now also accepts Anthropic Messages JSON (`tool_use` / `tool_result` blocks, optional `system`), as an object or a bare list of messages. The format is detected; `--run-format` / `run_format` overrides it.
+- **Any request envelope.** Every object and string in a JSON request body (except the judge's own settings such as `model` and `tools`) goes through the parsers, so OpenAI Responses, Gemini and custom bodies are read too. Finds outside the fields the model reads as its prompt (`messages`, `input`, `contents`, `system`, `instructions`, `prompt`, ...) are at most `FOUND_IN_TEXT`.
+- **Redaction markers.** A single value replaced by a listed marker is `CHANGED` with reason `redacted`, and passes.
+- **Canary check (experimental).** `judgeproof input canary` writes a copy of a run with every value it can replace changed (one consistent map for the whole file; keys, tool names and ids kept). `input check --canary-run --canary-packet` then drops calls, arguments and results that also show up in the judge's request for the canary: they come from the eval's own text (a rubric, a few-shot example, a reference trajectory), not the agent's run. They are `MISSING` with reason `template_only`, and `template_found_in` says where. `input canary` never writes over `--run`, and replaces an existing `--out` only if it is a canary of the same run (`--force` for any other file). The command and its flags may still change in 0.2.x.
+- `tomli` is a dependency on Python 3.10 only, to read the settings file (3.11+ has `tomllib`).
+
+### Changed
+- **Terminal output wording.** Each line now shows its level and, where it was found, the extractor (`[PASS] tool name 'lookup_order' (step 2): VERIFIED [call_syntax]: shown as a call`). Arguments get one line each (`argument 'order_id' of 'lookup_order' (step 2)`), so failed-check counts are higher than in 0.1.x when arguments are missing. The blank-step line reads `blank step (step 2): MISSING: ...`. A header line shows the preset and passing levels.
+- **Short arguments are checked.** 0.1.x skipped argument values shorter than 3 characters (`max_results: 1`) everywhere. Now a short argument of a parsed call is compared exactly, and the arguments of a call that is missing are reported missing. Only a short value in a call that the text search alone found is not checked; it is listed in the report's `skipped` list and the terminal says how many.
+- **`--min-result-coverage` below 1.0 adds `CUT` to the passing levels**, as in 0.1.x, and the report shows it. Combined with `--preset strict` it is an error.
+- **Numbers and ids.** Two strings always compare as strings, so `"00123"` never matches `123`; `number_tolerance` applies to JSON numbers only.
+- **A run whose tool messages yield no calls is an error** (exit 2), so a wrong `--run-format` can't pass by finding nothing to check.
+- **Tool data the reader can't read is an error, not dropped** (woqsi/ops#97). Before this fix, a run file the reader couldn't read passed with "OK: all checks passed": a Gemini run, a LangChain dump, `[]`, or a Chat Completions run with OpenAI Responses `function_call` items mixed in, whose calls were never checked. Now:
+  - A run with no user message, tool call, tool result or reply is an error (exit 2) that names the format it was read as.
+  - Tool-shaped data the reader doesn't read is an error (exit 2). The message names up to 5 of the entries and the format each looks like (`messages[3]: type 'function_call' (OpenAI Responses)`), and says which formats this version reads. That covers another format's items, roles or blocks (Responses items, Gemini `functionCall` / `functionResponse`, LangChain messages, Vercel AI SDK `tool-call` blocks, Bedrock `toolUse`, a `tool` role in an Anthropic run, `tool_use` in a Chat Completions run), Anthropic MCP-connector blocks (`mcp_tool_use` / `mcp_tool_result`), and any entry whose role the reader doesn't read.
+  - So is a call or result the reader would read only in part. Before, such a call was read with no name (which any text matches) or with no arguments, or it was dropped. This covers:
+    - a call with no name, a custom tool call or a call that isn't an object;
+    - arguments under another key than the format's own (`args`, `input`, `parameters`, `arguments`);
+    - `tool_calls` given as one object rather than a list;
+    - a tool block given as the whole `content`, or inside a nested list;
+    - a block type in another case or spelling (`Tool_Use`, `toolUse`, `functionCall`);
+    - call keys in another spelling (`toolCalls`, `functionCall`, `toolInvocations`);
+    - a tool result whose text is under `output`, `result` or `text` instead of `content`.
+
+    These apply to both readers: Chat Completions `tool_calls` and `function_call`, and Anthropic `tool_use` and `tool_result`.
+  - `system` and `developer` messages that carry tool data (`tool_calls`, `function_call`, a `tool_use` or `tool_result` block) are an error too.
+  - What is still skipped silently: `system` and `developer` messages without tool data, and content blocks that aren't tool calls (`text`, `thinking`, `redacted_thinking`, `image`, `image_url`, `input_audio`, `document`, `search_result`). Empty fields (`"tool_calls": null` or `[]`, as SDK dumps write them) don't count.
+  - Only each message and its direct content blocks or `parts` are looked at, never what's inside a tool result, an argument or message text. A result that holds another agent's trace is still a result.
+  - Every run that 0.2.0 read with something to check is read and checked as before. On the corpus, the five-tool captures and the MT-Bench files, all 292 command lines give the same exit code, output and JSON report.
+- **Legacy OpenAI `function_call` is read.** An assistant message with `"function_call": {"name", "arguments"}` (OpenAI function calling before `tool_calls`) is now a tool call, linked to its `role: "function"` result. Before, the result was checked but the call wasn't, so a judge that never saw the call could pass. A run of only such calls used to exit 2; now it is checked.
+- **Calls to Anthropic-hosted tools are named, not hidden.** `server_tool_use` blocks and hosted results (`web_search_tool_result`, `web_fetch_tool_result`, `code_execution_tool_result`, ...) aren't the agent's own tool calls and still aren't checked. The run now says so: a warning on stderr (`3 hosted-tool call(s) (web_search x2, ...) were not checked`) and a `warnings` list in the JSON report, present only when there is something to say. Exit codes are as before.
+- **Results the judge saw only partly, outside a parsed block**, are `MISSING` unless what's there is the start of the result (`CUT`). 0.1.x gave a share such as "24% of it" for values that turned up elsewhere, for example in the reply.
+- **Tool names must match exactly**, whatever `case_sensitive` says (it applies to values).
+- **An argument doesn't count when its call doesn't reach the judge.** A value that turns up elsewhere (in a tool result, say) no longer passes the argument check on its own.
+
+### Fixed
+- **No more spurious `RuntimeWarning`s with numpy 2 on Apple Silicon.** `agreement` (and `position-bias`) printed three "divide by zero / overflow / invalid value encountered in matmul" warnings on every run. The numbers were never affected; the warnings are now silenced around the bootstrap.
+- **`agreement`: a group named `all` no longer replaces the all-rows report.** With `--group` and a group value of `all`, `--min-kappa` and `--min-recall` were checked on that group's rows instead of every row, so a gate could pass by mistake, and the `--json` report's `all` held that group. The gate and the JSON's `all` now always hold all rows. A group named `all` or `gate` is still printed, but isn't written to the JSON's top level (a warning says so).
+
+### Known limits
+- Without the canary check, `input check` can't tell an example of a call (in a rubric, a few-shot block or an expected trajectory) from the call itself.
+- Even with it, a reworded copy of a result or the reply, text added after the trajectory that contradicts it, and values a canary can't change (`null`, an enum value with no other allowed value, some very short values, a call shown by name only) can still pass. An item the canary check can't decide keeps its normal result.
+- On our attack table, the only false passes are example calls: 31 of 88 example-call rows pass without the canary check.
+- Calls to Anthropic-hosted tools (web search, web fetch, code execution) are listed in a warning but not checked: whether the judge saw them doesn't change the exit code.
+
+### Unchanged
+- `--require`, `--min-result-coverage`, `--spec`, `--manifest`, `input verify` and exit codes 0, 1, 2.
+- On the five-tool captures every route passes or fails as in 0.1.2, under the `default`, `strict` and `lenient` presets alike. The failing routes list more failed checks (inspect-default 9 instead of 7, promptfoo-goal-success 7 instead of 5, promptfoo-llm-rubric 10 instead of 8), because each argument is now its own line.
+
 ## [0.1.2] - 2026-12-02
 
 ### Fixed
@@ -29,6 +88,7 @@ First release.
 - A GitHub Action (`woqsi/judgeproof@v0`) and an example workflow.
 - Examples: the MT-Bench judge-agreement reproduction, the five-tool judge-input experiment (DeepEval, Inspect, promptfoo, Opik, Phoenix), and the real-judge follow-up (does hiding the tool calls change a real judge's grade?).
 
+[0.2.0]: https://github.com/woqsi/judgeproof/releases/tag/v0.2.0
 [0.1.2]: https://github.com/woqsi/judgeproof/releases/tag/v0.1.2
 [0.1.1]: https://github.com/woqsi/judgeproof/releases/tag/v0.1.1
 [0.1.0]: https://github.com/woqsi/judgeproof/releases/tag/v0.1.0

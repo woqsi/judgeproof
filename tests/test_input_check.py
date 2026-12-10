@@ -22,10 +22,12 @@ def test_each_route_held_to_what_its_criterion_needs(cli, route):
 def test_inspect_default_finds_the_blank_step(cli):
     code, out, _ = cli("input", "check", "--run", RUN, "--packet", packets("inspect-default")[0])
     assert code == 1
-    assert "[FAIL] tool name 'lookup_order' (step 2): missing: 'lookup_order'" in out
-    assert "missing: 'HP-48213', 'ACCT-90517'" in out  # the order id in the user message doesn't count
-    assert "[FAIL] blank step: step 2" in out
-    assert "BLOCK: 7 check(s) failed" in out
+    assert "[FAIL] tool name 'lookup_order' (step 2): MISSING" in out
+    # the order id in the user message doesn't count as the argument
+    assert "[FAIL] argument 'order_id' of 'lookup_order' (step 2): MISSING" in out
+    assert "[FAIL] blank step (step 2)" in out
+    # 0.2.0 checks each argument on its own line, so 4 argument lines instead of 2
+    assert "BLOCK: 9 check(s) failed" in out
 
 
 def test_plain_text_packet(cli, tmp_path):
@@ -46,9 +48,11 @@ def test_truncated_result_scores_partial_coverage(cli, tmp_path):
     cut.write_text(json.dumps(packet))
     code, out, _ = cli("input", "check", "--run", RUN, "--packet", cut)
     assert code == 1
-    assert "of it" in out
+    assert "[FAIL] result of 'search_help_center' (step 5): CUT 50%" in out
     code, _, _ = cli("input", "check", "--run", RUN, "--packet", cut, "--min-result-coverage", "0.3")
     assert code == 0
+    code, _, _ = cli("input", "check", "--run", RUN, "--packet", cut, "--min-result-coverage", "0.6")
+    assert code == 1
 
 
 def test_spec_coverage(cli):
@@ -96,7 +100,7 @@ def test_inspect_default_lookup_result_scores_zero(cli):
     # The order id HP-48213 is in the user message, not the tool result's place
     # in the prompt, so it must not count as the judge having seen the lookup.
     _, out, _ = cli("input", "check", "--run", RUN, "--packet", packets("inspect-default")[0])
-    assert "[FAIL] result of 'lookup_order' (step 3): 0% of it" in out
+    assert "[FAIL] result of 'lookup_order' (step 3): MISSING" in out
 
 
 # A small run whose final reply repeats every value of the tool result.
@@ -127,7 +131,7 @@ def test_values_seen_only_in_the_reply_do_not_count_as_the_tool_result(cli, tmp_
     code, out, _ = _check(cli, tmp_path, LEAKY_PROMPT)
     assert code == 1, out
     # only the list item "gift" (no key) is found; the keyed values are not next to their keys
-    assert "[FAIL] result of 'lookup_order' (step 2): 24% of it" in out
+    assert "[FAIL] result of 'lookup_order' (step 2): MISSING" in out
 
 
 @pytest.mark.parametrize("rendering", [
@@ -178,8 +182,8 @@ def test_rubric_that_only_names_the_tool_does_not_count_as_the_call(cli, tmp_pat
     code, out, _ = _call_check(cli, tmp_path, "The agent was expected to use lookup_order before answering.\n" + QA)
     assert code == 1, out
     assert "[FAIL] tool name 'lookup_order' (step 1)" in out
-    assert "[FAIL] arguments of 'lookup_order' (step 1): missing: 'HP-48213'" in out
-    assert "[FAIL] blank step: step 1" in out
+    assert "[FAIL] argument 'order_id' of 'lookup_order' (step 1): MISSING" in out
+    assert "[FAIL] blank step (step 1)" in out
 
 
 def test_list_of_available_tools_does_not_count_as_the_call(cli, tmp_path):
@@ -206,8 +210,8 @@ def test_name_in_call_position_counts_even_without_arguments(cli, tmp_path):
     # name check passes, the argument check fails.
     code, out, _ = _call_check(cli, tmp_path, QA + '{"type": "tool", "name": "lookup_order"}\n')
     assert code == 1, out
-    assert "[PASS] tool name 'lookup_order' (step 1): present" in out
-    assert "[FAIL] arguments of 'lookup_order' (step 1)" in out
+    assert "[PASS] tool name 'lookup_order' (step 1): VERIFIED" in out
+    assert "[FAIL] argument 'order_id' of 'lookup_order' (step 1): MISSING" in out
 
 
 @pytest.mark.parametrize("rubric", [
@@ -223,7 +227,7 @@ def test_tool_name_in_plain_prose_does_not_count_as_the_call(cli, tmp_path, rubr
     code, out, _ = _call_check(cli, tmp_path, "Rubric: " + rubric + "\n" + QA, require="names")
     assert code == 1, out
     assert "[FAIL] tool name 'lookup_order' (step 1)" in out
-    assert "[FAIL] blank step: step 1" in out
+    assert "[FAIL] blank step (step 1)" in out
 
 
 @pytest.mark.parametrize("call", [
@@ -281,4 +285,4 @@ def test_json_packet_that_only_mentions_the_tool_still_fails(cli, tmp_path):
     code, out, _ = _json_check(cli, tmp_path, packet)
     assert code == 1, out
     assert "[FAIL] tool name 'lookup_order' (step 1)" in out
-    assert "[FAIL] result of 'lookup_order' (step 2): 0% of it" in out
+    assert "[FAIL] result of 'lookup_order' (step 2): MISSING" in out

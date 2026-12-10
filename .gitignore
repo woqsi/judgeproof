@@ -8,6 +8,7 @@ build/
 .ruff_cache/
 captures/
 !tests/fixtures/captures/
+!tests/corpus/captures/
 !examples/five-tools/captures/
 examples/mt-bench/data/
 examples/five-tools/work/

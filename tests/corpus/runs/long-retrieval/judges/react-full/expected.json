@@ -1,0 +1,67 @@
+{
+  "about": "long-retrieval (a 90,685-character tool result) judged through an Opik-like ReAct trajectory with the result in full.",
+  "run": "../../run.json",
+  "packets": [
+    "packet.json"
+  ],
+  "passed_default": true,
+  "items": [
+    {
+      "part": "user",
+      "step": 1,
+      "level": "VERIFIED",
+      "labels": [
+        "GOAL:"
+      ],
+      "note": "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+    },
+    {
+      "part": "names",
+      "tool": "search_manual",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "search_manual",
+      "key": "query",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "search_manual",
+      "key": "top_k",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "search_manual",
+      "key": "include_full_text",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "results",
+      "tool": "search_manual",
+      "step": 3,
+      "level": "VERIFIED",
+      "coverage": 1.0
+    },
+    {
+      "part": "reply",
+      "step": 4,
+      "level": "VERIFIED",
+      "labels": [
+        "FINAL RESULT:"
+      ],
+      "note": "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+    }
+  ],
+  "notes": [
+    "Action: call syntax with include_full_text=True; Observation: the whole manual, up to the blank line before FINAL RESULT.",
+    "GOAL and FINAL RESULT lines are prose: FOUND_IN_TEXT.",
+    "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+  ]
+}

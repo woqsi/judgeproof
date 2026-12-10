@@ -38,7 +38,9 @@ import os
 import pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent
-RUN = json.loads((HERE.parent.parent / "run" / "support_run.json").read_text())
+# FIVE_TOOLS_RUN: another run file to replay, e.g. a canary run (judgeproof input canary)
+RUN = json.loads(pathlib.Path(os.environ.get("FIVE_TOOLS_RUN") or HERE.parent.parent / "run" / "support_run.json")
+                 .read_text())
 PARTS = RUN["parts"]
 CALLS = PARTS["calls"]
 FAKE = os.environ.get("FAKE_JUDGE_URL", "http://127.0.0.1:8765")

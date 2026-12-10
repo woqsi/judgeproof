@@ -63,7 +63,10 @@ def report(rows, labels, reps=2000, seed=0):
 
     rng = np.random.default_rng(seed)
     w = rng.multinomial(n_ids, np.full(n_ids, 1 / n_ids), size=reps)
-    boot = (w @ tables.reshape(n_ids, -1)).reshape(reps, k, k)
+    # numpy 2 on macOS arm64 (Accelerate) can raise spurious floating-point
+    # flags inside an integer-valued matmul; the result is exact, so silence them.
+    with np.errstate(all="ignore"):
+        boot = (w @ tables.reshape(n_ids, -1)).reshape(reps, k, k)
 
     def ci(point, samples):
         ok = samples[~np.isnan(samples)]
@@ -196,14 +199,21 @@ def run(args) -> int:
         print(f"skipped {skipped} row(s) with an empty human or judge label")
     labels = label_order(rows)
     out = {"all": report([r[:3] for r in rows], labels, args.reps, args.seed)}
+    all_rows = out["all"]  # the gate and the JSON's "all" read this, even if a group is named "all"
     print_report("all rows", out["all"])
     if args.group:
         for g in sorted({r[3] for r in rows}):
             sub = [r[:3] for r in rows if r[3] == g]
-            out[g] = report(sub, labels, args.reps, args.seed)
-            print_report(f"{args.group} = {g}", out[g])
+            r = report(sub, labels, args.reps, args.seed)
+            print_report(f"{args.group} = {g}", r)
+            if g in ("all", "gate"):
+                if args.json:
+                    print(f"warning: group '{g}' isn't written to the JSON's top level; it would replace the "
+                          f"{'all-rows report' if g == 'all' else 'gate result'}")
+                continue
+            out[g] = r
     try:
-        failures = gate(out["all"], args.min_kappa, args.min_recall)
+        failures = gate(all_rows, args.min_kappa, args.min_recall)
     except InputError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

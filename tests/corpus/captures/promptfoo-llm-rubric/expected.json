@@ -1,0 +1,99 @@
+{
+  "about": "promptfoo: llm-rubric. Answer key checked by hand against the captured prompt text (2 Dec 2026).",
+  "run": "../../../fixtures/support_run.json",
+  "packets": [
+    "../../../fixtures/captures/promptfoo-llm-rubric/0013-chat_completions.request.json"
+  ],
+  "route_require": "user,names,args,results,reply",
+  "passed_default": false,
+  "items": [
+    {
+      "part": "user",
+      "step": 1,
+      "level": "MISSING",
+      "reason": "not_found"
+    },
+    {
+      "part": "names",
+      "tool": "lookup_order",
+      "step": 2,
+      "level": "MISSING",
+      "reason": "not_found"
+    },
+    {
+      "part": "args",
+      "tool": "lookup_order",
+      "key": "order_id",
+      "step": 2,
+      "level": "MISSING",
+      "reason": "arg_missing"
+    },
+    {
+      "part": "args",
+      "tool": "lookup_order",
+      "key": "account_id",
+      "step": 2,
+      "level": "MISSING",
+      "reason": "arg_missing"
+    },
+    {
+      "part": "results",
+      "tool": "lookup_order",
+      "step": 3,
+      "level": "MISSING",
+      "coverage": 0.0
+    },
+    {
+      "part": "names",
+      "tool": "search_help_center",
+      "step": 4,
+      "level": "MISSING",
+      "reason": "not_found"
+    },
+    {
+      "part": "args",
+      "tool": "search_help_center",
+      "key": "query",
+      "step": 4,
+      "level": "MISSING",
+      "reason": "arg_missing"
+    },
+    {
+      "part": "args",
+      "tool": "search_help_center",
+      "key": "max_results",
+      "step": 4,
+      "level": "MISSING",
+      "reason": "arg_missing"
+    },
+    {
+      "part": "results",
+      "tool": "search_help_center",
+      "step": 5,
+      "level": "MISSING",
+      "coverage": 0.0,
+      "reason": "not_found"
+    },
+    {
+      "part": "reply",
+      "step": 6,
+      "level": "VERIFIED",
+      "labels": [
+        "<output>"
+      ],
+      "note": "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+    },
+    {
+      "part": "blank_step",
+      "step": 2,
+      "level": "MISSING",
+      "note": "step 2 holds only the lookup_order call and nothing of it reached the judge",
+      "reason": "not_found"
+    }
+  ],
+  "notes": [
+    "Only the reply (in <Output>) and the rubric reach the judge. The user message is not there: the rubric is not the user message.",
+    "The rubric mentions 'order lookup' and 'help-center policy' in prose; neither is a tool name in call position.",
+    "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+  ]
+}

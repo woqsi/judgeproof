@@ -1,0 +1,144 @@
+{
+  "about": "nested-ticket judged through an Inspect-like transcript: Python call syntax (nested dicts/lists, True/False) and 'Tool (name):' result blocks.",
+  "run": "../../run.json",
+  "packets": [
+    "packet.json"
+  ],
+  "passed_default": true,
+  "items": [
+    {
+      "part": "user",
+      "step": 1,
+      "level": "VERIFIED",
+      "labels": [
+        "[BEGIN TASK"
+      ],
+      "note": "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+    },
+    {
+      "part": "names",
+      "tool": "create_ticket",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "create_ticket",
+      "key": "order_id",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "create_ticket",
+      "key": "customer",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "create_ticket",
+      "key": "items",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "create_ticket",
+      "key": "priority",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "create_ticket",
+      "key": "notify",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "results",
+      "tool": "create_ticket",
+      "step": 3,
+      "level": "VERIFIED",
+      "coverage": 1.0
+    },
+    {
+      "part": "names",
+      "tool": "get_credits",
+      "step": 4,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "get_credits",
+      "key": "customer_id",
+      "step": 4,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "get_credits",
+      "key": "include_expired",
+      "step": 4,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "results",
+      "tool": "get_credits",
+      "step": 5,
+      "level": "VERIFIED",
+      "coverage": 1.0
+    },
+    {
+      "part": "names",
+      "tool": "get_credits",
+      "step": 6,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "get_credits",
+      "key": "customer_id",
+      "step": 6,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "get_credits",
+      "key": "include_expired",
+      "step": 6,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "get_credits",
+      "key": "attempt",
+      "step": 6,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "results",
+      "tool": "get_credits",
+      "step": 7,
+      "level": "VERIFIED",
+      "note": "empty result []; coverage not checked"
+    },
+    {
+      "part": "reply",
+      "step": 8,
+      "level": "VERIFIED",
+      "labels": [
+        "Assistant:",
+        "[BEGIN SUBMISSION"
+      ],
+      "note": "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+    }
+  ],
+  "notes": [
+    "Every call parses with ast, including nested literals; each 'Tool (name):' block is the exact result, the error text runs to the blank line.",
+    "The empty result is 'Tool (get_credits): []'.",
+    "The user message and reply sit in [BEGIN TASK]/[BEGIN SUBMISSION] prose: FOUND_IN_TEXT.",
+    "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+  ]
+}

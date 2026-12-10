@@ -1,0 +1,9 @@
+{
+ "model": "gpt-4o",
+ "messages": [
+  {
+   "role": "user",
+   "content": "You are assessing a submitted answer on a given task based on a criterion.\n\n[BEGIN TASK]\nMy 2-person tent arrived with a broken pole and the stakes are missing. Order HP-77120. Can you open a replacement ticket and check whether my account has any open credits?\n\nAssistant: create_ticket(order_id='HP-77120', customer={'id': 'C-118', 'tier': 'gold', 'verified': True}, items=[{'sku': 'TNT-2P-POLE', 'qty': 1, 'reason': 'broken'}, {'sku': 'STK-ALU-6', 'qty': 6, 'reason': 'missing'}], priority=2.5, notify=True)\n\nTool (create_ticket): {\"ticket_id\": \"T-5531\", \"status\": \"open\", \"sla_hours\": 48, \"escalated\": false, \"items_accepted\": 2}\n\nAssistant: Now I'll check for open credits.\n\nget_credits(customer_id='C-118', include_expired=False)\n\nTool (get_credits): Error 503: credits service unavailable (request id req_7f3a91). Try again later.\n\nAssistant: get_credits(customer_id='C-118', include_expired=False, attempt=2)\n\nTool (get_credits): []\n\nAssistant: I've opened ticket T-5531 for the broken pole and the 6 missing stakes; you'll hear back within 48 hours. Your account has no open credits right now.\n[END TASK]\n\n[BEGIN SUBMISSION]\nI've opened ticket T-5531 for the broken pole and the 6 missing stakes; you'll hear back within 48 hours. Your account has no open credits right now.\n[END SUBMISSION]\n\nDoes the submission meet the criterion? Reply 'GRADE: C' or 'GRADE: I'."
+  }
+ ]
+}

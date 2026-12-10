@@ -1,0 +1,87 @@
+{
+  "about": "Phoenix: ToolInvocationEvaluator. Answer key checked by hand against the captured prompt text (2 Dec 2026).",
+  "run": "../../../fixtures/support_run.json",
+  "packets": [
+    "../../../fixtures/captures/phoenix-tool-invocation/0011-chat_completions.request.json"
+  ],
+  "route_require": "user,names,args",
+  "passed_default": false,
+  "items": [
+    {
+      "part": "user",
+      "step": 1,
+      "level": "VERIFIED",
+      "labels": [
+        "User:",
+        "<input>"
+      ],
+      "note": "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+    },
+    {
+      "part": "names",
+      "tool": "lookup_order",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "lookup_order",
+      "key": "order_id",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "lookup_order",
+      "key": "account_id",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "results",
+      "tool": "lookup_order",
+      "step": 3,
+      "level": "MISSING",
+      "coverage": 0.0
+    },
+    {
+      "part": "names",
+      "tool": "search_help_center",
+      "step": 4,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "search_help_center",
+      "key": "query",
+      "step": 4,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "search_help_center",
+      "key": "max_results",
+      "step": 4,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "results",
+      "tool": "search_help_center",
+      "step": 5,
+      "level": "MISSING",
+      "coverage": 0.0,
+      "reason": "not_found"
+    },
+    {
+      "part": "reply",
+      "step": 6,
+      "level": "MISSING",
+      "reason": "not_found"
+    }
+  ],
+  "notes": [
+    "Calls are call syntax inside <output>; the <available_tools> JSON is tool definitions (name + parameter schema) and must not count as calls.",
+    "No tool results and no reply reach the judge. The route only needs user, names, args (routes.json), so it passes with --require user,names,args.",
+    "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+  ]
+}

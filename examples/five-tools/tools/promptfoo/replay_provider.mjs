@@ -33,7 +33,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const RUN = JSON.parse(readFileSync(join(HERE, '..', '..', 'run', 'support_run.json'), 'utf8'));
+// FIVE_TOOLS_RUN: another run file to replay, e.g. a canary run (judgeproof input canary)
+const RUN = JSON.parse(readFileSync(process.env.FIVE_TOOLS_RUN || join(HERE, '..', '..', 'run', 'support_run.json'), 'utf8'));
 const OTLP = process.env.WOQ_OTLP_URL || 'http://127.0.0.1:4318/v1/traces';
 
 const hex = (n) => randomBytes(n).toString('hex');

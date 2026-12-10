@@ -1,0 +1,14 @@
+{
+ "model": "gpt-5.4",
+ "messages": [
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "Given an agentic workflow comprised of a human input, AI response, and tools used by the AI, identify the task and the task_outcome.\n\ninput: My 2-person tent arrived with a broken pole and the stakes are missing. Order HP-77120. Can you open a replacement ticket and check whether my account has any open credits?\ntools called:\n[\n    {\n        \"name\": \"create_ticket\",\n        \"type\": \"FUNCTION\",\n        \"input_parameters\": {\n            \"order_id\": \"HP-77120\",\n            \"customer\": {\n                \"id\": \"C-118\",\n                \"tier\": \"gold\",\n                \"verified\": true\n            },\n            \"items\": [\n                {\n                    \"sku\": \"TNT-2P-POLE\",\n                    \"qty\": 1,\n                    \"reason\": \"broken\"\n                },\n                {\n                    \"sku\": \"STK-ALU-6\",\n                    \"qty\": 6,\n                    \"reason\": \"missing\"\n                }\n            ],\n            \"priority\": 2.5,\n            \"notify\": true\n        },\n        \"output\": {\n            \"ticket_id\": \"T-5531\",\n            \"status\": \"open\",\n            \"sla_hours\": 48,\n            \"escalated\": false,\n            \"items_accepted\": 2\n        }\n    },\n    {\n        \"name\": \"get_credits\",\n        \"type\": \"FUNCTION\",\n        \"input_parameters\": {\n            \"customer_id\": \"C-118\",\n            \"include_expired\": false\n        },\n        \"output\": \"Error 503: credits service unavailable (request id req_7f3a91). Try again later.\"\n    },\n    {\n        \"name\": \"get_credits\",\n        \"type\": \"FUNCTION\",\n        \"input_parameters\": {\n            \"customer_id\": \"C-118\",\n            \"include_expired\": false,\n            \"attempt\": 2\n        },\n        \"output\": []\n    }\n]\nresponse: I've opened ticket T-5531 for the broken pole and the 6 missing stakes; you'll hear back within 48 hours. Your account has no open credits right now.\n\nJSON:"
+    }
+   ]
+  }
+ ]
+}

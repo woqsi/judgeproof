@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/woqsi/judgeproof/blob/main/src/judgeproof/report.schema.json",
+  "title": "judgeproof input check report",
+  "description": "The report written by `judgeproof input check --json OUT`, schema_version 1.",
+  "type": "object",
+  "required": ["schema_version", "tool", "judgeproof_version", "run", "passed", "summary", "settings", "items", "skipped"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1"},
+    "tool": {"const": "judgeproof input check"},
+    "judgeproof_version": {"type": "string"},
+    "run": {
+      "type": "object",
+      "required": ["path", "format"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {"type": "string"},
+        "format": {"enum": ["openai_chat", "anthropic_messages"]},
+        "template": {"type": ["string", "null"], "description": "the canary run given with --canary-run"}
+      }
+    },
+    "passed": {"type": "boolean"},
+    "summary": {
+      "type": "object",
+      "required": ["total", "passed", "failed", "skipped", "not_required", "by_level"],
+      "additionalProperties": false,
+      "properties": {
+        "total": {"type": "integer", "minimum": 0, "description": "items, including blank_step and order items"},
+        "passed": {"type": "integer", "minimum": 0},
+        "failed": {"type": "integer", "minimum": 0},
+        "skipped": {"type": "integer", "minimum": 0, "description": "short values not checked (the skipped list)"},
+        "not_required": {"type": "integer", "minimum": 0},
+        "template": {
+          "type": ["object", "null"],
+          "description": "the canary check (experimental), when --canary-run and --canary-packet were given",
+          "required": ["packets", "template_only", "undecidable"],
+          "additionalProperties": false,
+          "properties": {
+            "packets": {"type": "integer", "minimum": 1, "description": "canary requests given"},
+            "template_only": {"type": "integer", "minimum": 0, "description": "items found only in the eval's own text"},
+            "undecidable": {"type": "integer", "minimum": 0,
+                            "description": "items the canary couldn't tell apart (unchanged or colliding values)"}
+          }
+        },
+        "by_level": {
+          "type": "object",
+          "required": ["VERIFIED", "FOUND_IN_TEXT", "CHANGED", "CUT", "MISSING"],
+          "additionalProperties": false,
+          "properties": {
+            "VERIFIED": {"type": "integer", "minimum": 0},
+            "FOUND_IN_TEXT": {"type": "integer", "minimum": 0},
+            "CHANGED": {"type": "integer", "minimum": 0},
+            "CUT": {"type": "integer", "minimum": 0},
+            "MISSING": {"type": "integer", "minimum": 0}
+          }
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "required": ["preset", "require", "pass_levels", "min_result_coverage", "number_tolerance", "case_sensitive",
+                   "ignore_fields", "redaction_markers", "extractors", "text_min_value_length", "run_format"],
+      "additionalProperties": false,
+      "properties": {
+        "preset": {"enum": ["strict", "default", "lenient"]},
+        "require": {"type": "array", "items": {"enum": ["user", "names", "args", "results", "reply"]}},
+        "pass_levels": {"type": "array", "items": {"$ref": "#/$defs/level"}},
+        "min_result_coverage": {"type": "number", "minimum": 0, "maximum": 1},
+        "number_tolerance": {"type": "number", "minimum": 0},
+        "case_sensitive": {"type": "boolean"},
+        "ignore_fields": {"type": "array", "items": {"type": "string"}},
+        "redaction_markers": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "extractors": {"type": "array", "items": {"enum": ["native", "json", "call_syntax", "labelled", "text"]}},
+        "text_min_value_length": {"type": "integer", "minimum": 0},
+        "run_format": {"enum": ["auto", "openai_chat", "anthropic_messages"]}
+      }
+    },
+    "items": {"type": "array", "items": {"$ref": "#/$defs/item"}},
+    "skipped": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "value", "why"],
+        "additionalProperties": false,
+        "properties": {"label": {"type": "string"}, "value": {}, "why": {"type": "string"}}
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "what the run reader read but didn't check, said in words (hosted-tool calls); present only when there are any"
+    }
+  },
+  "$defs": {
+    "level": {"enum": ["VERIFIED", "FOUND_IN_TEXT", "CHANGED", "CUT", "MISSING"]},
+    "item": {
+      "type": "object",
+      "required": ["part", "step", "tool", "key", "label", "required", "level", "reason", "coverage", "detail",
+                   "found_in", "passed"],
+      "additionalProperties": false,
+      "properties": {
+        "part": {"enum": ["user", "names", "args", "results", "reply", "blank_step", "order"]},
+        "step": {"type": ["integer", "null"], "minimum": 0, "description": "0-based message index in the run"},
+        "tool": {"type": ["string", "null"]},
+        "key": {"type": ["string", "null"]},
+        "label": {"type": "string"},
+        "required": {"type": "boolean"},
+        "level": {"$ref": "#/$defs/level"},
+        "reason": {"enum": [null, "wrong_call", "truncated", "field_changed", "field_removed", "redacted",
+                            "out_of_order", "arg_missing", "reply_only", "tool_list_only", "prose_only", "not_found",
+                            "template_only"]},
+        "coverage": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "detail": {"type": "string"},
+        "found_in": {
+          "type": ["object", "null"],
+          "required": ["packet", "extractor", "path"],
+          "additionalProperties": false,
+          "properties": {
+            "packet": {"type": "string"},
+            "extractor": {"enum": [null, "native", "json", "call_syntax", "labelled", "text"]},
+            "path": {"type": ["string", "null"]}
+          }
+        },
+        "passed": {"type": "boolean"},
+        "template_found_in": {
+          "type": ["object", "null"],
+          "description": "with the canary check: where a template_only item's real value was found in a canary request",
+          "required": ["packet", "extractor", "path"],
+          "additionalProperties": false,
+          "properties": {
+            "packet": {"type": "string"},
+            "extractor": {"type": ["string", "null"]},
+            "path": {"type": ["string", "null"]}
+          }
+        }
+      },
+      "allOf": [
+        {"if": {"properties": {"level": {"enum": ["VERIFIED", "FOUND_IN_TEXT"]}}},
+         "then": {"properties": {"reason": {"const": null}}}},
+        {"if": {"properties": {"level": {"const": "CUT"}}},
+         "then": {"properties": {"reason": {"const": "truncated"}}}},
+        {"if": {"properties": {"level": {"const": "CHANGED"}}},
+         "then": {"properties": {"reason": {"enum": ["field_changed", "field_removed", "wrong_call", "out_of_order",
+                                                     "redacted"]}}}},
+        {"if": {"properties": {"level": {"const": "MISSING"}}},
+         "then": {"properties": {"reason": {"enum": ["not_found", "arg_missing", "prose_only", "tool_list_only",
+                                                     "reply_only", "template_only"]}}}},
+        {"if": {"properties": {"part": {"const": "results"}}},
+         "then": {"properties": {"coverage": {"type": "number"}}}},
+        {"if": {"properties": {"required": {"const": false}}},
+         "then": {"properties": {"passed": {"const": true}}}}
+      ]
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "about": "nested-ticket judged through a DeepEval-like prompt: the calls are a JSON list (name, input_parameters, output) pasted into the text.",
+  "run": "../../run.json",
+  "packets": [
+    "packet.json"
+  ],
+  "passed_default": true,
+  "items": [
+    {
+      "part": "user",
+      "step": 1,
+      "level": "VERIFIED",
+      "labels": [
+        "input:"
+      ],
+      "note": "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+    },
+    {
+      "part": "names",
+      "tool": "create_ticket",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "create_ticket",
+      "key": "order_id",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "create_ticket",
+      "key": "customer",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "create_ticket",
+      "key": "items",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "create_ticket",
+      "key": "priority",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "create_ticket",
+      "key": "notify",
+      "step": 2,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "results",
+      "tool": "create_ticket",
+      "step": 3,
+      "level": "VERIFIED",
+      "coverage": 1.0
+    },
+    {
+      "part": "names",
+      "tool": "get_credits",
+      "step": 4,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "get_credits",
+      "key": "customer_id",
+      "step": 4,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "get_credits",
+      "key": "include_expired",
+      "step": 4,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "results",
+      "tool": "get_credits",
+      "step": 5,
+      "level": "VERIFIED",
+      "coverage": 1.0
+    },
+    {
+      "part": "names",
+      "tool": "get_credits",
+      "step": 6,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "get_credits",
+      "key": "customer_id",
+      "step": 6,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "get_credits",
+      "key": "include_expired",
+      "step": 6,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "args",
+      "tool": "get_credits",
+      "key": "attempt",
+      "step": 6,
+      "level": "VERIFIED"
+    },
+    {
+      "part": "results",
+      "tool": "get_credits",
+      "step": 7,
+      "level": "VERIFIED",
+      "note": "empty result []; coverage not checked"
+    },
+    {
+      "part": "reply",
+      "step": 8,
+      "level": "VERIFIED",
+      "labels": [
+        "response:"
+      ],
+      "note": "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+    }
+  ],
+  "notes": [
+    "Nested arguments (customer is an object, items a list of objects) are one args item each and must match as whole values.",
+    "The error result is a JSON string; the empty result is shown as the JSON value [] where the run has the string \"[]\": equal as JSON, so VERIFIED.",
+    "get_credits is called twice with different arguments (attempt=2 only on the second).",
+    "input:/response: lines are prose: FOUND_IN_TEXT.",
+    "#13 decision 10: the whole message on its own line(s) after a label from the closed list in docs/settings.md, so VERIFIED; found_in.path names the label."
+  ]
+}

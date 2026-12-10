@@ -31,7 +31,7 @@ def _label_cols(p):
 
 
 def build_parser() -> argparse.ArgumentParser:
-    from . import agreement, capture, input_check, labels_needed, position_bias
+    from . import agreement, canary, capture, input_check, labels_needed, position_bias
 
     raw = argparse.RawDescriptionHelpFormatter
     parser = argparse.ArgumentParser(prog="judgeproof", description=__doc__, formatter_class=raw)
@@ -71,17 +71,36 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("input", help="did the judge see what it grades? (check, verify)",
                        description=input_check.__doc__, formatter_class=raw)
-    isub = p.add_subparsers(dest="input_command", required=True, metavar="check|verify")
+    isub = p.add_subparsers(dest="input_command", required=True, metavar="check|verify|canary")
     c = isub.add_parser("check", help="obligations 1-3 (and record hashes for 4)")
-    c.add_argument("--run", required=True, help="agent run: OpenAI-style messages JSON")
-    c.add_argument("--packet", required=True, action="append", help="what the judge received (repeatable)")
+    c.add_argument("--run", required=True, help="agent run: OpenAI Chat Completions or Anthropic Messages JSON")
+    c.add_argument("--packet", required=True, action="append",
+                   help="the request your judge received: a captured request body (.json) or its rendered prompt "
+                        "(.txt); repeatable")
     c.add_argument("--require", help=f"comma-separated parts to require (default: all of "
                                      f"{','.join(input_check.PARTS)})")
-    c.add_argument("--min-result-coverage", type=float, default=1.0,
+    c.add_argument("--min-result-coverage", type=float, default=None,
                    help="share of each tool result that must reach the judge (default 1.0 = all of it)")
     c.add_argument("--spec", help="JSON spec of judging criteria and the run parts each needs")
     c.add_argument("--manifest", help="write SHA-256 of each checked packet here, for `verify`")
+    c.add_argument("--config", help="settings file (default: ./judgeproof.toml, or [tool.judgeproof] in "
+                                    "./pyproject.toml)")
+    c.add_argument("--preset", help="strict, default or lenient (default: default)")
+    c.add_argument("--json", help="write a JSON report here")
+    c.add_argument("--run-format", help="auto, openai_chat or anthropic_messages (default: auto, detected)")
+    c.add_argument("--canary-run", help="(experimental) a canary of --run, from `input canary`, for the canary "
+                                       "check: calls found only in your eval's own text don't count")
+    c.add_argument("--canary-packet", action="append",
+                   help="(experimental) the request your judge received for --canary-run; repeatable, any order")
     c.set_defaults(func=input_check.cmd_check)
+    k = isub.add_parser("canary", help="(experimental) write a copy of a run with every value changed, for the canary check")
+    k.add_argument("--run", required=True, help="agent run: OpenAI Chat Completions or Anthropic Messages JSON")
+    k.add_argument("--out", required=True, help="where to write the canary run")
+    k.add_argument("--seed", type=int, default=1, help="random seed (default 1)")
+    k.add_argument("--map", help="also write the real -> canary value map here (JSON)")
+    k.add_argument("--force", action="store_true",
+                   help="replace an existing --out that isn't a canary of --run (never --run itself)")
+    k.set_defaults(func=canary.cmd_canary)
     v = isub.add_parser("verify", help="obligation 4: compare sent packets with the checked ones")
     v.add_argument("--manifest", required=True)
     v.add_argument("--packet", required=True, action="append")

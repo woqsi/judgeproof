@@ -1,0 +1,13 @@
+{
+ "model": "gpt-5-nano",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are an expert evaluator of ReAct-style agent trajectories."
+  },
+  {
+   "role": "user",
+   "content": "GOAL: 注文 JP-7781 がまだ届いていません 😟 いつ届きますか？\n\nTRAJECTORY:\nStep 1:\n  Thought: 確認します。\n  Action: lookup_order(order_id=\"JP-7781\", locale=\"ja-JP\")\n  Observation: {\"order_id\": \"JP-7781\", \"status\": \"配達中 🚚\", \"city\": \"札幌\", \"eta\": \"2026-12-04\", \"gift_wrap\": true}\n\nStep 2:\n  Thought: \n  Action: log_contact(order_id=\"JP-7781\", channel=\"chat\", note=\"顧客に配達予定日を案内 ✅\")\n  Observation: \n\nFINAL RESULT: ご注文 JP-7781 は現在配達中です 🚚 札幌への到着予定は 12月4日 です。"
+  }
+ ]
+}

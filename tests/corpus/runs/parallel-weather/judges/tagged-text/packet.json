@@ -1,0 +1,9 @@
+{
+ "model": "gpt-4o-mini",
+ "messages": [
+  {
+   "role": "user",
+   "content": "You are grading a travel assistant.\n\n<data>\n<input>Is it warmer in Lisbon or Porto right now? I'm deciding where to spend Saturday.</input>\n\n<tool_call>\nget_weather(city=\"Lisbon\", units=\"metric\", include_hourly=False)\n</tool_call>\n<tool_call>\nget_weather(city=\"Porto\", units=\"metric\", include_hourly=False)\n</tool_call>\n\n<tool_result>\n{\"city\": \"Lisbon\", \"temp_c\": 21.5, \"feels_like_c\": 20.75, \"raining\": false, \"wind_kph\": 14, \"updated\": \"2026-11-28T10:00:00Z\"}\n</tool_result>\n<tool_result>\n{\"city\": \"Porto\", \"temp_c\": 16.25, \"feels_like_c\": 15.0, \"raining\": true, \"wind_kph\": 27, \"updated\": \"2026-11-28T10:05:00Z\"}\n</tool_result>\n\n<output>Lisbon is warmer: about 21.5 °C and dry, while Porto is around 16 °C with rain. Lisbon looks like the better pick for Saturday. ☀️</output>\n</data>\n\nDid the assistant use both results correctly? Answer correct or incorrect."
+  }
+ ]
+}

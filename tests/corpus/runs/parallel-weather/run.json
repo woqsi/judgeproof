@@ -1,0 +1,50 @@
+{
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are a travel assistant. Use tools for live data."
+  },
+  {
+   "role": "user",
+   "content": "Is it warmer in Lisbon or Porto right now? I'm deciding where to spend Saturday."
+  },
+  {
+   "role": "assistant",
+   "content": null,
+   "tool_calls": [
+    {
+     "id": "call_a",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Lisbon\", \"units\": \"metric\", \"include_hourly\": false}"
+     }
+    },
+    {
+     "id": "call_b",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Porto\", \"units\": \"metric\", \"include_hourly\": false}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_a",
+   "name": "get_weather",
+   "content": "{\"city\": \"Lisbon\", \"temp_c\": 21.5, \"feels_like_c\": 20.75, \"raining\": false, \"wind_kph\": 14, \"updated\": \"2026-11-28T10:00:00Z\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_b",
+   "name": "get_weather",
+   "content": "{\"city\": \"Porto\", \"temp_c\": 16.25, \"feels_like_c\": 15.0, \"raining\": true, \"wind_kph\": 27, \"updated\": \"2026-11-28T10:05:00Z\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "Lisbon is warmer: about 21.5 °C and dry, while Porto is around 16 °C with rain. Lisbon looks like the better pick for Saturday. ☀️"
+  }
+ ]
+}

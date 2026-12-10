@@ -59,8 +59,10 @@ def analyse(rows, a="A", b="B", reps=2000, seed=0) -> dict:
 
     rng = np.random.default_rng(seed)
     w = rng.multinomial(n, np.full(n, 1 / n), size=reps)
-    boot_flip = (w @ flips) / n
-    with np.errstate(divide="ignore", invalid="ignore"):
+    # numpy 2 on macOS arm64 (Accelerate) can raise spurious floating-point
+    # flags inside these matmuls; the results are exact, so silence them.
+    with np.errstate(all="ignore"):
+        boot_flip = (w @ flips) / n
         boot_first = (w @ first) / (w @ decided)
 
     def ci(samples):
