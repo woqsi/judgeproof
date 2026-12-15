@@ -17,6 +17,7 @@ import json
 import re
 from dataclasses import dataclass
 
+from . import closest
 from . import textsearch as ts
 from .events import (
     EXTRACTOR_RANK,
@@ -818,6 +819,16 @@ def check(run: Run, packets: list[Packet], settings: Settings,
             if g is not None and g.level == f.level:
                 union.extend(g.copies)
         f.copies = tuple(union)
+    # A user message or reply that didn't arrive as written: say where it differs (0.3.1).
+    texts = {("user", m.step): m.text for m in run.users}
+    if run.reply is not None:
+        texts[("reply",)] = run.reply.text
+    for fid, text in texts.items():
+        f = best.get(fid)
+        if f is not None and f.level == "MISSING" and f.reason == "not_found" and f.detail == "not found":
+            better = closest.describe(text, fid[0], packets, settings, cmp.case_sensitive)
+            if better:
+                f.detail = better
 
     req = set(settings.require)
     items: list[Item] = []

@@ -66,6 +66,8 @@ class Packet:
     is_body: bool = False    # a JSON request body (not a rendered .txt prompt)
     # JSON blocks that looked like JSON but couldn't be parsed (likely cut): (path, char)
     broken_blobs: list = field(default_factory=list)
+    # for each piece: (role, path of the message that holds it), or None when the request has no roles
+    piece_roles: list = field(default_factory=list)
 
     def trusted(self, path: str | None) -> bool:
         """Whether a find at this path is in a field the model reads as its prompt."""
@@ -458,6 +460,27 @@ def _texts_of_body(body, sink: _Sink | None, pieces: list) -> None:
             _collect_strings(value, path, pieces)
 
 
+_PATH_TOKEN = re.compile(r"([^.\[\]]+)|\[(\d+)\]")
+
+
+def _role_of(body, path: str):
+    """(role, message path) of the nearest object with a string "role" on the way
+    to this piece of the request body, or None. Cheap: it walks one path."""
+    node, found, walked = body, None, ""
+    for m in _PATH_TOKEN.finditer(path.split(" ", 1)[0]):
+        key, index = m.group(1), m.group(2)
+        if key == "$":
+            continue
+        try:
+            node = node[int(index)] if index is not None else node[key]
+        except (KeyError, IndexError, TypeError):
+            break
+        walked += f"[{index}]" if index is not None else (f".{key}" if walked else key)
+        if isinstance(node, dict) and isinstance(node.get("role"), str):
+            found = (node["role"], walked)
+    return found
+
+
 def _collect_strings(node, path, out):
     if isinstance(node, str):
         out.append((node, path))
@@ -500,6 +523,7 @@ def read_packet(path: pathlib.Path, raw: bytes, extractors) -> Packet:
         text = body if isinstance(body, str) else raw.decode("utf-8", "replace")
         pieces.append((text, "text"))
     packet.pieces = pieces
+    packet.piece_roles = [_role_of(body, where) for _, where in pieces] if body is not None else []
     if body is not None and not isinstance(body, str) and "native" in extractors:
         for text, where in pieces:   # whole message texts of a structured request
             packet.fields.append((text, "native", where, (-1, 0, 0)))

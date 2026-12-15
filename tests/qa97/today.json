@@ -1,5 +1,5 @@
 {
- "judgeproof_version": "0.3.0",
+ "judgeproof_version": "0.3.1",
  "pairs": {
   "R5/corpus/captures/deepeval-testcase/default": {
    "crash": false,

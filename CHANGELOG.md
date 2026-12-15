@@ -2,6 +2,20 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.3.1]
+
+A patch: clearer messages, examples that work after `pip install`, and a check on Python 3.10. No new flag, setting, command, input format or JSON field; every 0.3.0 command line gives the same exit code and the same numbers in its report. Version strings, and the warnings and details below, change.
+
+### Changed
+- **`agreement`, no disagreements on a few items:** with 6 or fewer labeled *items* (3 / n of 50% or more), the warning now says the data says almost nothing, instead of "could still be up to about 100%". The rule-of-three number now counts items, not human labels, so several labelers per item no longer shrink it.
+- **`agreement`, few resamples:** the tail count in the warning is rounded down (`only 49 resamples` at `--reps 1999`, where 0.3.0 printed "50" while saying it was below 50).
+- **`position-bias` warns when `--reps` leaves fewer than 50 resamples in each tail of its CI** (under 2,000), with the same tail-count rule as `agreement`. The run, its numbers and its exit code don't change.
+- **`input check`, a user message or reply that didn't reach the judge as written** now says where it stops matching (`it matches for 65 characters, then differs. run: "…"  judge: "…"`), or that it is there only as plain text under `--preset strict`. Its level, reason and exit code don't change.
+- **README:** copy-paste blocks that fetch the sample files by URLs pinned to this release and run both checks in an empty folder.
+
+### Deprecated
+- `position-bias --reps` below 400 (fewer than 10 resamples per tail) will be an error from 0.4.0, as it is for `agreement` since 0.3.0. In 0.3.1 it runs, and the warning says so.
+
 ## [0.3.0]
 
 `agreement` made pro: a regression gate against a saved report, weighted kappa for ordered scores, several labelers per item, label aliases, more gates, and settings in the file.
@@ -120,6 +134,7 @@ First release.
 - A GitHub Action (`woqsi/judgeproof@v0`) and an example workflow.
 - Examples: the MT-Bench judge-agreement reproduction, the five-tool judge-input experiment (DeepEval, Inspect, promptfoo, Opik, Phoenix), and the real-judge follow-up (does hiding the tool calls change a real judge's grade?).
 
+[0.3.1]: https://github.com/woqsi/judgeproof/releases/tag/v0.3.1
 [0.3.0]: https://github.com/woqsi/judgeproof/releases/tag/v0.3.0
 [0.2.0]: https://github.com/woqsi/judgeproof/releases/tag/v0.2.0
 [0.1.2]: https://github.com/woqsi/judgeproof/releases/tag/v0.1.2

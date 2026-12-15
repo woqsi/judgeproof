@@ -3,10 +3,9 @@
 
 1. `tests/qa/floats.py` lets only a float's last bits move: ints, strings, booleans, None, keys and list
    lengths stay exact, and NaN, infinities and zero keep `==`'s meaning.
-2. Headroom, on any machine: the goldens that are compared within 16 ULP (the R5 agreement pairs) still match
-   when z is moved by up to 2 ULP either way. CPython builds differ by 1 ULP in `NormalDist().inv_cdf` (fused or
-   unfused multiply-add in `_statistics`), so this test fails on QA's own Mac for anything that would fail on
-   another build.
+2. Headroom, on any machine: the goldens that are compared within 16 ULP still match when z is moved by up to
+   2 ULP either way. CPython builds differ by 1 ULP in `NormalDist().inv_cdf` (fused or unfused multiply-add
+   in `_statistics`), so this test fails on QA's own Mac for anything that would fail on another build.
 3. `labels-needed`'s exact mode is on where its goldens were recorded and off on every other platform key.
 """
 from __future__ import annotations
@@ -22,6 +21,7 @@ import pytest
 import judgeproof.agreement as agreement
 
 from . import test_attack_097 as t097
+from . import test_contract_031_compat as c031
 from .qa import mc
 from .qa.floats import ULPS, close, same
 
@@ -119,10 +119,23 @@ def test_r5_agreement_pairs_hold_with_z_moved(monkeypatch, tmp_path, pid, argv, 
     t097.test_behaviour_diff(pid, argv, tmp_path)
 
 
+C031_AGREEMENT = sorted(n for n, g in c031.GOLDEN.items() if g["argv"][0] == "agreement")
+
+
+@pytest.mark.parametrize("k", NUDGES)
+@pytest.mark.parametrize("name", C031_AGREEMENT)
+def test_031_compat_holds_with_z_moved(monkeypatch, tmp_path, name, k):
+    _patch_z(monkeypatch, k)
+    c031.test_only_the_listed_strings_change(tmp_path, name)
+
+
 def test_headroom_covers_the_cases_that_failed_on_staging_ci():
-    """The 2 R5 pairs staging CI failed on (run 48576404812) are both above."""
+    """The 2 R5 pairs and 12 compat cases staging CI failed on (runs 48576404812, 48576421412) are all above."""
     r5 = {pid for pid, _ in R5_AGREEMENT}
     assert {"R5/mt-bench/fixtures/mtbench_binary.csv", "R5/mt-bench/mt-bench/example.csv"} <= r5
+    assert {"messy", "mtbench-binary", "mtbench-binary-gate-pass", "mtbench-binary-groups", "renamed-cols",
+            "scale-1to10", "scores-gate", "scores-groups", "small-plain", "v3-groups-reserved",
+            "v3-no-disagreement-50", "v3-weights"} <= set(C031_AGREEMENT)
 
 
 # ----------------------------------------------------------------------------- 3. the labels-needed key

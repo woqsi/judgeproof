@@ -116,6 +116,15 @@ The user message and the final reply are `VERIFIED` when they reach the judge as
 
 Case is ignored. `found_in.path` names the label. Anywhere else, the message is `FOUND_IN_TEXT`. Why a closed list: a parser rule has to say what it reads, and a label outside it may be part of the judge's own instructions. Why 20 characters: a short message ("Hi", "Yes, please") is a whole line in too many places, few-shot examples included.
 
+**When the message isn't found as written**, the line still says `MISSING (not_found)`, and the detail says where it stops matching, so you can tell a trimmed or templated message from a rewritten one:
+
+- `not found as written; it matches for 65 characters, then differs. run: "…hasn't shown up…"  judge: "…Xasn't shown up…"`, when the first 24 characters or more of the message are in the judge's request;
+- `not found as written; the last 125 characters match; before that it differs. run: "Hi, my…"  judge: "…Hi, mX…"`, when only the end matches (a change in the first 24 characters);
+- `not found in a parsed field; it appears only as plain text, which this preset doesn't count`, when the whole message is there but the settings leave out the `text` extractor (`--preset strict`): there's nothing to diff;
+- plain `not found` when nothing of at least 24 characters matches, or the message is shorter than that.
+
+The snippets are up to 40 characters from each side, from the text as compared (whitespace collapsed, one level of JSON escaping undone, case-folded when `case_sensitive = false`), written as JSON strings. judgeproof looks first in the request's messages with the same role (the user's messages, or the last assistant message for the reply), then in the whole request; the longest match wins, then the first occurrence. Why 24: about four words, long enough that a chance match is unlikely and short enough to survive a change near either end.
+
 ### Copies of the user message and reply
 
 The user's message and the agent's reply are neither a tool call, an argument nor a result. When the text search finds a value, it checks whether the value sits inside a copy of the user message or the reply; if it does, the find doesn't count. So a reply quoted mid-sentence ("The agent wrote \"status: delivered, days_since: 45\"") can't stand in for the tool result, and an order id typed by the user can't stand in for the call's argument. If any value of a result is found only inside such a copy, the whole result is `MISSING`: the copy explains the rest of it too.
@@ -403,7 +412,7 @@ max_flip_rate = 0.1
 | `ba_col` | string | `"verdict_ba"` | `--ba-col` | The 0.2.0 default: the verdict with answer B shown first. |
 | `a_label` | string | `"A"` | `--a-label` | The 0.2.0 default; MT-Bench and most pairwise judges name the answers A and B. |
 | `b_label` | string | `"B"` | `--b-label` | As above. |
-| `reps` | whole number, 1 or more | `2000` | `--reps` | The same as `agreement`'s, for the same reason. |
+| `reps` | whole number, 1 or more | `2000` | `--reps` | The same as `agreement`'s, for the same reason: 2,000 leaves 50 resamples in each tail of the 95% CI. Fewer warns (`only 25 resamples in each tail…`, the count rounded down). **From 0.4.0, fewer than 400 (under 10 per tail) will be an error**, as it already is for `agreement`; until then such a run works and its warning says so. |
 | `seed` | whole number, 0 or more | `0` | `--seed` | The same input gives the same CI. |
 | `max_flip_rate` | share, 0 to 1 | unset | `--max-flip-rate` | No gate has a default threshold. GPT-4 changed its verdict on 15.8% of MT-Bench items when the answers swapped; what your judge may get away with depends on what a wrong verdict costs you. The gate reads the point estimate, as in 0.2.0. |
 

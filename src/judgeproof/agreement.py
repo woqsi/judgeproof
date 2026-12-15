@@ -210,9 +210,15 @@ def report(rows, labels, reps=2000, seed=0, confidence=0.95, positions=None, wei
             warnings.append(f"only {s['human_count']} human '{lab}' labels: its recall is very uncertain")
     disagreements = int(cm.sum() - np.trace(cm))
     if disagreements == 0:
-        warnings.append(
-            "no disagreements at all, so the bootstrap CI collapses to a point; "
-            f"the true disagreement rate could still be up to about {min(1, 3 / len(rows)):.0%} (rule of three)")
+        # The rule of three bounds the rate after 0 events in n independent tries; the tries are
+        # items, not pairs. At 50% or more the bound says nothing, so say that instead of a number.
+        if 3 / n_ids >= 0.5:
+            warnings.append(f"no disagreements at all, but only {n_ids} labeled items: that says almost nothing "
+                            "about how often the judge and your humans would disagree on more data")
+        else:
+            warnings.append(
+                "no disagreements at all, so the bootstrap CI collapses to a point; "
+                f"the true disagreement rate could still be up to about {3 / n_ids:.0%} (rule of three)")
     if np.isnan(kappa(cm)):
         warnings.append("kappa is undefined: human and judge each used only one label")
     kw = None
@@ -285,6 +291,28 @@ def _human_baseline(rows, ids, labels, tables, w, confidence, positions, weights
             warnings.append(f"your double-labeled items may not be a random sample: the judge agrees with the humans "
                             f"{p1:.1%} of the time on them and {p2:.1%} on the other items")
     return hb
+
+
+TAIL_WARN = 50     # resamples per CI tail below which the ends move from seed to seed (docs/settings.md, reps)
+TAIL_ERROR = 10    # below this the "lower bound" is just the most extreme draw
+
+
+def tail_warning(reps: int, confidence: float | None = None) -> str | None:
+    """The few-resamples warning, shared by `agreement` and `position-bias`.
+    `confidence` None means a fixed 95% CI (position-bias), not shown in the text.
+    The tail count is rounded down: 49.975 resamples is "49", never "50"."""
+    c = 0.95 if confidence is None else confidence
+    tail = reps * (1 - c) / 2
+    if tail + 1e-9 >= TAIL_WARN:
+        return None
+    k = math.floor(tail + 1e-9)
+    need = math.ceil(2 * TAIL_WARN / (1 - c) - 1e-9)
+    where = f"reps {reps}" if confidence is None else f"reps {reps}, confidence {c:g}"
+    msg = f"only {k} resamples in each tail of the CI ({where}): its ends move from seed to seed; use at least {need} reps"
+    if confidence is None and tail + 1e-9 < TAIL_ERROR:
+        msg += (f"; from judgeproof 0.4.0, fewer than {math.ceil(2 * TAIL_ERROR / (1 - c) - 1e-9)} reps "
+                "will be an error, as it is for agreement")
+    return msg
 
 
 def _pct(confidence) -> str:
@@ -616,11 +644,9 @@ def run(args) -> int:
     if ds.format == "long" and ds.rater_col is None and ds.n_items_multi:
         all_rows["warnings"].append("no human baseline: ids repeat without a rater column, and a duplicated row would "
                                     "look like two labelers who agree; pass --rater-col")
-    tail = s["reps"] * (1 - s["confidence"]) / 2
-    if tail + 1e-9 < 50:
-        all_rows["warnings"].append(
-            f"only {tail:.0f} resamples in each tail of the CI (reps {s['reps']}, confidence {s['confidence']:g}): "
-            f"its ends move from seed to seed; use at least {math.ceil(100 / (1 - s['confidence']) - 1e-9)} reps")
+    note = tail_warning(s["reps"], s["confidence"])
+    if note:
+        all_rows["warnings"].append(note)
     groups = {}
     if args.group:
         for g in sorted({p[3] for p in ds.pairs}, key=lambda x: (x is None, x or "")):

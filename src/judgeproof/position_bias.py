@@ -26,7 +26,7 @@ import sys
 
 import numpy as np
 
-from .agreement import InputError
+from .agreement import InputError, tail_warning
 from .settings import POSITION_BIAS_KEYS, SettingsError, layered, load_tables
 
 
@@ -117,6 +117,9 @@ def run(args) -> int:
     if p["decided_verdicts"]:
         print(f"picked the answer shown first: {p['value']:.1%} of {p['decided_verdicts']} non-tie verdicts"
               f"  (95% CI {p['ci95'][0]:.1%} to {p['ci95'][1]:.1%}; 50% = no preference)")
+    note = tail_warning(args.reps)
+    if note:
+        r["warnings"].append(note)
     for msg in r["warnings"]:
         print(f"warning: {msg}")
     failures = []
