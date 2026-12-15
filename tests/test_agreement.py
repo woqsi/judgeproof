@@ -96,11 +96,15 @@ def test_gate_reads_all_rows_even_when_a_group_is_named_all(cli, tmp_path):
     code, out, _ = cli("agreement", f, "--group", "category", "--min-kappa", "0.5", "--json", tmp_path / "g.json")
     assert code == 1
     assert "below --min-kappa 0.5" in out
-    assert "group 'all' isn't written to the JSON's top level" in out
+    # 0.2.0 said "group 'all' isn't written to the JSON's top level"; 0.3.0 puts every group under
+    # `groups` and says so in the all-rows warnings.
+    assert "group 'all' is only under `groups` in the JSON report" in out
     cli("agreement", f, "--json", tmp_path / "plain.json")
     grouped, plain = (json.loads((tmp_path / n).read_text()) for n in ("g.json", "plain.json"))
-    assert grouped["all"] == plain["all"] and grouped["all"]["n_rows"] == 100
-    assert "other" in grouped and grouped["gate"]["failures"]
+    def no_warnings(r):
+        return {k: v for k, v in r.items() if k != "warnings"}
+    assert no_warnings(grouped["all"]) == no_warnings(plain["all"]) and grouped["all"]["n_rows"] == 100
+    assert "other" in grouped and grouped["groups"]["all"]["n_rows"] == 40 and grouped["gate"]["failures"]
 
 
 def test_no_runtime_warnings_on_a_normal_run(cli, tmp_path):

@@ -27,7 +27,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.6", "hypothesis>=6.100", "jsonschema>=4.17"]
+dev = ["pytest>=8", "ruff>=0.6", "hypothesis>=6.100", "jsonschema>=4.17", "scikit-learn>=1.2", "krippendorff>=0.9; python_version >= '3.11'"]
 
 [project.scripts]
 judgeproof = "judgeproof.cli:main"
@@ -43,7 +43,7 @@ Changelog = "https://github.com/woqsi/judgeproof/blob/main/CHANGELOG.md"
 path = "src/judgeproof/__init__.py"
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "tests", "README.md", "CHANGELOG.md", "LICENSE"]
+include = ["src", "tests", "README.md", "CHANGELOG.md", "/LICENSE", "/THIRD_PARTY_NOTICES.md", "/LICENSES"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -2,6 +2,38 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.3.0]
+
+`agreement` made pro: a regression gate against a saved report, weighted kappa for ordered scores, several labelers per item, label aliases, more gates, and settings in the file.
+
+### Added
+- **Regression gate.** `--baseline report.json` with `--max-kappa-drop` and/or `--max-recall-drop` fails when kappa (and weighted kappa) or the recall of a label with 10+ human labels dropped by more than the margin against a saved report. It compares point estimates on the same human labels: the report's `fingerprint` of the human labels and the label settings (`aliases`, `case_sensitive`, `missing_values`, `label_order`, `weights`) must match, else exit 2 (`--baseline-data any` opts out). A run that analyses fewer judge-vs-human pairs than the baseline, or leaves any pair the baseline analysed blank now, fails (`baseline_items`), whatever `--baseline-data` says, so a judge that goes blank on hard items can't look better. The report lists those blank pairs as `dataset.judge_blank`. The margins have no default, and `--baseline` needs at least one.
+- **Human baseline and `--within-humans X`.** With items labeled by two or more people, the report adds Krippendorff's alpha for the humans with each other and for the judge with the humans, on the same items, and their difference with a CI. `--within-humans X` fails unless the difference's CI lower bound is at least −X, and needs 100+ double-labeled items. Warnings for labelers who disagree with each other (alpha below 0.667) and for double-labeled items that don't look like a random sample.
+- **Weighted kappa.** `--weights linear|quadratic`, with the scale from `--label-order` / `label_order`, or from the numbers themselves when every label is a plain decimal. Gate: `--min-weighted-kappa`.
+- **Several labelers per item.** Wide format (repeat `--human-col`, one column per labeler) and long format (one row per labeler; `--rater-col` makes a duplicate (id, labeler) row an error).
+- **Label matching.** `--ignore-case` / `case_sensitive`, `aliases` and `missing_values`, applied to the data and to every label a setting names. Look-alike labels warn (case, inner spaces, Unicode form, invisible characters, `4` vs `4.0`, missing-value markers such as `N/A`); they are never merged without your say. Look-alike ids (`a` and `a `) warn too, and are never merged.
+- **More gates and options:** `--min-precision LABEL=P`, `--min-items N`, `--gate-basis point|lower` (recall and precision on the CI lower bound), `--confidence`, and `--reps` / `--seed` as settings.
+- **Settings file for `agreement`:** `[labels]` and `[agreement]` tables in `judgeproof.toml` or `[tool.judgeproof.*]` in `pyproject.toml`, `--config FILE`. Flag > file > default. An unknown setting or table name exits 2 and names the closest one.
+- **Settings file for `labels-needed` and `position-bias`:** `[labels_needed]` (plus the shared `[labels]` table, so a pilot CSV can be wide or long, with aliases and case matching) and `[position_bias]`, with `--config`. Every setting has a flag of the same name; flag > file > default. `labels-needed` gains `--human-col` (repeatable) and `--ignore-case`. The reasons for `sims` and `reps` are now measured (docs/settings.md).
+- **JSON report `schema_version` "1"** for `agreement`, published as `agreement.schema.json`: `settings`, `dataset` (shape, counts, `label_order`, `fingerprint`), `groups`, `gate.checks` (kind, label, basis, confidence, threshold, value, passed), `baseline`; `ci` at the chosen confidence next to `ci95`; `recall_ci` and `precision_ci` per label (the wider of the item bootstrap and the Wilson score interval, with Wilson counting items, not labels, when items carry several human labels; the bootstrap alone is too optimistic for rare labels the judge almost always catches); `kappa_weighted`; `dataset.judge_blank`.
+
+### Changed
+- **`agreement` now reads the settings file** (`judgeproof.toml` or `[tool.judgeproof]` in `pyproject.toml`). A broken or unknown table in that file now makes `agreement` exit 2; 0.2.0's `agreement` ignored the file.
+- **Undefined numbers are `null` in the JSON report**, not `NaN`, which isn't valid JSON (`JSON.parse` and strict parsers rejected 0.2.0's report when kappa was undefined).
+- **Groups are also under `groups`.** Each group still appears at the top level as in 0.2.0, unless its name is a report key (`all`, `gate`, `tool`, `settings`, ...): then only under `groups`, with a warning.
+- **Tighter input checks (exit 2 instead of a crash or a gate that always fails):** a threshold that isn't a number (`--min-recall fail=abc` gave a traceback and exit 1), a share above 1 (`fail=80`), `--min-kappa` outside −1..1, a negative `--seed` (a numpy traceback), and `--reps` so low that a CI tail holds fewer than 10 resamples (under 400 at 95%); under 50 per tail warns.
+- **CIs with many undefined resamples are `null`.** When more than (1 − confidence)/2 of the bootstrap resamples leave a number undefined (kappa on a resample with one label, recall on a resample without the label), its interval is `null` and a gate on it fails. 0.2.0 dropped those resamples and could print `[1.0, 1.0]`: `--min-kappa 0.8` passed on 20 items with a single `fail`. `ci95` changes against 0.2.0 only in that case.
+- **Rows with an empty id exit 2** ("N row(s) have an empty id"). 0.2.0 merged them all into one item.
+- **Unexpected errors exit 2** with "internal error, please report", for every command. Exit 1 now only ever means a gate printed `[FAIL]`.
+- **CSV files with a UTF-8 byte-order mark** (Excel's "CSV UTF-8") are read correctly by `agreement`, `labels-needed` and `position-bias`; 0.2.0 reported "missing column(s): id".
+- **`labels-needed` and `position-bias` now read the settings file** too, and check their flags: a negative `--seed` or an out-of-range `--minority` / `--width` / `--max-flip-rate` is exit 2.
+- A warning when weighted kappa is above 0.8 on fewer than 200 items: the lower end of its CI then misses the true value about 7% of the time, not 2.5%.
+- A warning when fewer than 100 items are analysed even though there are 100+ human labels (several labelers per item).
+
+### Unchanged
+- Every 0.2.0 `labels-needed` and `position-bias` command line gives the same output and JSON (checked against the 0.2.0 build on five command lines).
+- Every 0.2.0 `agreement` command line, its defaults, exit codes and `gate.failures` wording for `--min-kappa` and `--min-recall`. With no new flag or setting, `ci95`, `kappa`, `agreement`, `per_label` and the confusion matrix equal 0.2.0's for the same input and seed (checked on the MT-Bench files and the examples: 87.4%, kappa 0.352, CI 0.266–0.437, 29.1% recall on `weaker`). The recall gate stays a point-estimate gate unless `gate_basis = lower`.
+
 ## [0.2.0]
 
 `input check` rebuilt: it now reads the tool calls and results out of the judge's request and compares them with the run, event by event, instead of searching flattened text.
@@ -88,6 +120,7 @@ First release.
 - A GitHub Action (`woqsi/judgeproof@v0`) and an example workflow.
 - Examples: the MT-Bench judge-agreement reproduction, the five-tool judge-input experiment (DeepEval, Inspect, promptfoo, Opik, Phoenix), and the real-judge follow-up (does hiding the tool calls change a real judge's grade?).
 
+[0.3.0]: https://github.com/woqsi/judgeproof/releases/tag/v0.3.0
 [0.2.0]: https://github.com/woqsi/judgeproof/releases/tag/v0.2.0
 [0.1.2]: https://github.com/woqsi/judgeproof/releases/tag/v0.1.2
 [0.1.1]: https://github.com/woqsi/judgeproof/releases/tag/v0.1.1

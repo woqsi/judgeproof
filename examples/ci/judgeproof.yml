@@ -20,7 +20,7 @@ jobs:
       #    judge catches fewer than 80% of the failures your humans found.
       - uses: woqsi/judgeproof@v0
         with:
-          args: agreement evals/labels.csv --min-kappa 0.6 --min-recall fail=0.8
+          args: agreement evals/labels.csv --min-kappa 0.6 --min-recall fail=0.8 --min-items 200
 
       # 2. Did the judge see the tool calls, results and reply it grades?
       #    Capture the packets in an earlier step with `judgeproof capture`

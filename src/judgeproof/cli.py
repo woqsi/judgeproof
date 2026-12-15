@@ -16,18 +16,13 @@ from __future__ import annotations
 
 import argparse
 import sys
+import traceback
 
 from . import __version__
 
 
 def _first_line(doc: str) -> str:
     return doc.strip().splitlines()[0]
-
-
-def _label_cols(p):
-    p.add_argument("--id-col", default="id", help="id column (default: id)")
-    p.add_argument("--human-col", default="human", help="human label column (default: human)")
-    p.add_argument("--judge-col", default="judge", help="judge label column (default: judge)")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -42,30 +37,71 @@ def build_parser() -> argparse.ArgumentParser:
                        formatter_class=raw)
     p.add_argument("csv", help="CSV with columns id, human, judge (plus any group column)")
     p.add_argument("--group", help="optional column to break the report down by")
-    _label_cols(p)
-    p.add_argument("--reps", type=int, default=2000, help="bootstrap resamples (default 2000)")
-    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--config", help="settings file (default: ./judgeproof.toml, or [tool.judgeproof] in "
+                                    "./pyproject.toml); agreement reads its [labels] and [agreement] tables")
+    g = p.add_argument_group("input")
+    g.add_argument("--id-col", help="id column (default: id)")
+    g.add_argument("--human-col", action="append", metavar="C",
+                   help="human label column (default: human); repeat it for one column per labeler")
+    g.add_argument("--judge-col", help="judge label column (default: judge)")
+    g.add_argument("--rater-col", metavar="C", help="long format: the column naming the labeler, so a duplicate "
+                                                    "(id, labeler) row is an error")
+    g.add_argument("--ignore-case", action=argparse.BooleanOptionalAction, default=None,
+                   help="treat Pass, PASS and pass as one label (default: no)")
+    g.add_argument("--label-order", metavar="A,B,C", help="ordered labels, lowest first, for --weights")
+    g = p.add_argument_group("statistics")
+    g.add_argument("--weights", choices=("none", "linear", "quadratic"),
+                   help="also report weighted kappa for ordered labels (default: none)")
+    g.add_argument("--confidence", type=float, help="CI level, e.g. 0.9 or 0.99 (default 0.95)")
+    g.add_argument("--reps", type=int, help="bootstrap resamples (default 2000)")
+    g.add_argument("--seed", type=int, help="random seed (default 0)")
     p.add_argument("--json", help="also write the full report to this JSON file")
-    p.add_argument("--min-kappa", type=float, metavar="K",
-                   help="fail (exit 1) if the lower end of kappa's 95%% CI is below K")
-    p.add_argument("--min-recall", action="append", metavar="LABEL=R",
+    g = p.add_argument_group("gates (exit 1 when missed)")
+    g.add_argument("--min-kappa", type=float, metavar="K",
+                   help="fail if the lower end of kappa's CI is below K")
+    g.add_argument("--min-weighted-kappa", type=float, metavar="K",
+                   help="fail if the lower end of weighted kappa's CI is below K (needs --weights)")
+    g.add_argument("--min-recall", action="append", metavar="LABEL=R",
                    help="fail if the judge's recall on LABEL is below R, e.g. fail=0.8 (repeatable)")
+    g.add_argument("--min-precision", action="append", metavar="LABEL=P",
+                   help="fail if the judge's precision on LABEL is below P (repeatable)")
+    g.add_argument("--min-items", type=int, metavar="N", help="fail if fewer than N items were analysed")
+    g.add_argument("--within-humans", type=float, metavar="X",
+                   help="fail unless the judge agrees with your labelers within X of how they agree with each "
+                        "other (needs 100+ items with 2+ human labels)")
+    g.add_argument("--gate-basis", choices=("point", "lower"),
+                   help="recall/precision gates on the point estimate (default) or the CI lower bound (the "
+                        "wider of the bootstrap and Wilson intervals)")
+    g = p.add_argument_group("regression gate")
+    g.add_argument("--baseline", metavar="REPORT.json", help="a saved --json report to compare with")
+    g.add_argument("--max-kappa-drop", type=float, metavar="D", help="fail if kappa dropped by more than D")
+    g.add_argument("--max-recall-drop", type=float, metavar="D",
+                   help="fail if any label's recall dropped by more than D (labels with 10+ human labels)")
+    g.add_argument("--baseline-data", choices=("same", "any"),
+                   help="same (default): the baseline must use the same human labels and label settings")
     p.set_defaults(func=agreement.run)
 
     p = sub.add_parser("labels-needed", help=_first_line(labels_needed.__doc__), description=labels_needed.__doc__,
                        formatter_class=raw)
     p.add_argument("--pilot", metavar="CSV", help="labels you already have (columns id, human, judge)")
-    _label_cols(p)
+    p.add_argument("--config", help="settings file (default: ./judgeproof.toml, or [tool.judgeproof] in "
+                                    "./pyproject.toml); labels-needed reads its [labels] and [labels_needed] tables")
+    p.add_argument("--id-col", help="id column (default: id)")
+    p.add_argument("--human-col", action="append", metavar="C",
+                   help="human label column (default: human); repeat it for one column per labeler")
+    p.add_argument("--judge-col", help="judge label column (default: judge)")
+    p.add_argument("--ignore-case", action=argparse.BooleanOptionalAction, default=None,
+                   help="treat Pass, PASS and pass as one label (default: no)")
     p.add_argument("--kappa", type=float, help="expected kappa, if you have no pilot labels")
     p.add_argument("--minority", type=float, help="share of the rarer label among human labels, e.g. 0.15")
     p.add_argument("--judge-minority", type=float, help="share of the rarer label among judge labels "
                                                         "(default: same as --minority)")
-    p.add_argument("--width", type=float, default=0.2, help="target width of kappa's 95%% CI (default 0.2)")
+    p.add_argument("--width", type=float, help="target width of kappa's 95%% CI (default 0.2)")
     p.add_argument("--n", type=int, action="append", help="label counts to simulate (repeatable; default "
                                                           "25 50 100 200 400 800 1600)")
-    p.add_argument("--sims", type=int, default=200, help="simulated label sets per count (default 200)")
-    p.add_argument("--reps", type=int, default=1000, help="bootstrap resamples per set (default 1000)")
-    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--sims", type=int, help="simulated label sets per count (default 200)")
+    p.add_argument("--reps", type=int, help="bootstrap resamples per set (default 1000)")
+    p.add_argument("--seed", type=int, help="random seed (default 0)")
     p.add_argument("--json", help="also write the result to this JSON file")
     p.set_defaults(func=labels_needed.run)
 
@@ -109,13 +145,15 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("position-bias", help=_first_line(position_bias.__doc__), description=position_bias.__doc__,
                        formatter_class=raw)
     p.add_argument("csv", help="CSV with columns id, verdict_ab, verdict_ba")
-    p.add_argument("--id-col", default="id")
-    p.add_argument("--ab-col", default="verdict_ab", help="verdict with A shown first (default: verdict_ab)")
-    p.add_argument("--ba-col", default="verdict_ba", help="verdict with B shown first (default: verdict_ba)")
-    p.add_argument("--a-label", default="A", help="label meaning answer A won (default: A)")
-    p.add_argument("--b-label", default="B", help="label meaning answer B won (default: B)")
-    p.add_argument("--reps", type=int, default=2000)
-    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--config", help="settings file (default: ./judgeproof.toml, or [tool.judgeproof] in "
+                                    "./pyproject.toml); position-bias reads its [position_bias] table")
+    p.add_argument("--id-col", help="id column (default: id)")
+    p.add_argument("--ab-col", help="verdict with A shown first (default: verdict_ab)")
+    p.add_argument("--ba-col", help="verdict with B shown first (default: verdict_ba)")
+    p.add_argument("--a-label", help="label meaning answer A won (default: A)")
+    p.add_argument("--b-label", help="label meaning answer B won (default: B)")
+    p.add_argument("--reps", type=int, help="bootstrap resamples (default 2000)")
+    p.add_argument("--seed", type=int, help="random seed (default 0)")
     p.add_argument("--json", help="also write the result to this JSON file")
     p.add_argument("--max-flip-rate", type=float, metavar="R", help="fail (exit 1) if the flip rate is above R")
     p.set_defaults(func=position_bias.run)
@@ -131,7 +169,15 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv=None) -> int:
     args = build_parser().parse_args(argv)
-    return args.func(args)
+    try:
+        return args.func(args)
+    except KeyboardInterrupt:
+        raise
+    except Exception:  # exit 1 only ever means a gate printed [FAIL]
+        traceback.print_exc()
+        print("error: internal error, please report it at https://github.com/woqsi/judgeproof/issues",
+              file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":

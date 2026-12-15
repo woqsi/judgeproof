@@ -27,7 +27,10 @@ import warnings
 
 import numpy as np
 
-from .agreement import InputError, kappa, label_order, read_labels
+from .agreement import InputError, kappa, label_order
+from .labels import LabelMatcher
+from .labels import read as read_dataset
+from .settings import SettingsError, layered, load_tables
 
 DEFAULT_GRID = (25, 50, 100, 200, 400, 800, 1600)
 
@@ -88,10 +91,30 @@ def estimate(cells: np.ndarray, grid=DEFAULT_GRID, width: float = 0.2, sims: int
     return {"grid": rows, "c": c, "target_width": width, "labels_needed": needed}
 
 
+def resolve(args):
+    """Settings for one run: flag > file ([labels], [labels_needed]) > default."""
+    tables, where = load_tables(["labels", "labels_needed"], getattr(args, "config", None))
+    g = lambda name: getattr(args, name, None)                                    # noqa: E731
+    s, _ = layered("labels_needed", tables, where, {
+        "pilot": (g("pilot"), "--pilot"), "kappa": (g("kappa"), "--kappa"), "minority": (g("minority"), "--minority"),
+        "judge_minority": (g("judge_minority"), "--judge-minority"), "width": (g("width"), "--width"),
+        "n": (g("n"), "--n"), "sims": (g("sims"), "--sims"), "reps": (g("reps"), "--reps"), "seed": (g("seed"), "--seed")})
+    lab, _ = layered("labels", tables, where, {
+        "id_col": (g("id_col"), "--id-col"), "human_cols": (g("human_col"), "--human-col"),
+        "judge_col": (g("judge_col"), "--judge-col")})
+    if g("ignore_case") is not None:
+        lab["case_sensitive"] = not args.ignore_case
+    return s, lab, where
+
+
 def run(args) -> int:
     try:
-        if args.pilot:
-            rows, _ = read_labels(args.pilot, None, args.human_col, args.judge_col, args.id_col)
+        s, lab, where = resolve(args)
+        if s["pilot"]:
+            matcher = LabelMatcher(lab["case_sensitive"], lab["aliases"], lab["missing_values"])
+            ds = read_dataset(s["pilot"], id_col=lab["id_col"], human_cols=lab["human_cols"], judge_col=lab["judge_col"],
+                              rater_col=lab["rater_col"], matcher=matcher)
+            rows = ds.pairs
             labels = label_order(rows)
             ix = {lab: i for i, lab in enumerate(labels)}
             cm = np.zeros((len(labels), len(labels)))
@@ -99,22 +122,28 @@ def run(args) -> int:
                 cm[ix[h], ix[j]] += 1
             cells = cm / cm.sum()
             pilot_kappa = float(kappa(cm))
-            source = (f"pilot {args.pilot}: {len(rows)} labels, kappa {pilot_kappa:.3f}, "
+            source = (f"pilot {s['pilot']}: {len(rows)} labels, kappa {pilot_kappa:.3f}, "
                       "human label shares " + ", ".join(f"{lab} {cm[i].sum() / cm.sum():.0%}" for lab, i in ix.items()))
+            notes = ds.warnings
         else:
-            if args.kappa is None or args.minority is None:
+            if s["kappa"] is None or s["minority"] is None:
                 raise InputError("give either --pilot labels.csv, or both --kappa and --minority")
-            cells = binary_cells(args.kappa, args.minority, args.judge_minority)
-            jm = args.minority if args.judge_minority is None else args.judge_minority
-            source = (f"assumed: kappa {args.kappa}, minority label {args.minority:.0%} of human labels, "
+            cells = binary_cells(s["kappa"], s["minority"], s["judge_minority"])
+            jm = s["minority"] if s["judge_minority"] is None else s["judge_minority"]
+            source = (f"assumed: kappa {s['kappa']}, minority label {s['minority']:.0%} of human labels, "
                       f"{jm:.0%} of judge labels (two labels)")
-        if not 0 < args.width < 2:
-            raise InputError("--width must be between 0 and 2")
-    except (OSError, InputError) as exc:
+            notes = []
+    except (OSError, InputError, SettingsError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 
-    grid = sorted(set(args.n)) if args.n else DEFAULT_GRID
+    if where:
+        print(f"settings: {where}")
+    for msg in notes:
+        print(f"warning: {msg}")
+    args.width, args.sims, args.reps, args.seed = s["width"], s["sims"], s["reps"], s["seed"]
+    args.n = s["n"]
+    grid = args.n
     result = estimate(cells, grid, args.width, args.sims, args.reps, args.seed)
     print("labels needed for a usable kappa CI")
     print(source)

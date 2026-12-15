@@ -1,0 +1,674 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/woqsi/judgeproof/blob/main/src/judgeproof/agreement.schema.json",
+  "title": "judgeproof agreement report",
+  "description": "The report written by `judgeproof agreement --json OUT`, schema_version 1. An undefined number (a value or either CI end) is null, never NaN; the report's warnings say why. For backward compatibility each group report also appears at the top level under its own name, unless the name is one of the keys below.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "tool",
+    "judgeproof_version",
+    "passed",
+    "settings",
+    "dataset",
+    "all",
+    "groups",
+    "gate",
+    "baseline"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "tool": {
+      "const": "judgeproof agreement"
+    },
+    "judgeproof_version": {
+      "type": "string"
+    },
+    "passed": {
+      "type": "boolean",
+      "description": "false when any gate failed"
+    },
+    "settings": {
+      "$ref": "#/$defs/settings"
+    },
+    "dataset": {
+      "$ref": "#/$defs/dataset"
+    },
+    "all": {
+      "$ref": "#/$defs/report"
+    },
+    "groups": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/report"
+      }
+    },
+    "gate": {
+      "type": "object",
+      "required": [
+        "failures",
+        "checks"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "failures": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/check"
+          }
+        }
+      }
+    },
+    "baseline": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/baseline"
+        }
+      ]
+    }
+  },
+  "additionalProperties": {
+    "$ref": "#/$defs/report"
+  },
+  "$defs": {
+    "num": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "interval": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "estimate": {
+      "type": "object",
+      "required": [
+        "value",
+        "ci95",
+        "ci"
+      ],
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/num"
+        },
+        "ci95": {
+          "$ref": "#/$defs/interval",
+          "description": "always the 95% interval"
+        },
+        "ci": {
+          "$ref": "#/$defs/interval",
+          "description": "the interval at settings.confidence"
+        }
+      }
+    },
+    "report": {
+      "type": "object",
+      "required": [
+        "n_rows",
+        "n_ids",
+        "labels",
+        "agreement",
+        "kappa",
+        "kappa_weighted",
+        "confusion_rows_human_cols_judge",
+        "per_label",
+        "always_majority_baseline",
+        "human_baseline",
+        "warnings"
+      ],
+      "properties": {
+        "n_rows": {
+          "type": "integer",
+          "description": "judge-vs-human pairs"
+        },
+        "n_ids": {
+          "type": "integer",
+          "description": "items (distinct ids)"
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "agreement": {
+          "$ref": "#/$defs/estimate"
+        },
+        "kappa": {
+          "$ref": "#/$defs/estimate"
+        },
+        "kappa_weighted": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/estimate"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "weights"
+                  ],
+                  "properties": {
+                    "weights": {
+                      "enum": [
+                        "linear",
+                        "quadratic"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "confusion_rows_human_cols_judge": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "per_label": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "human_count",
+              "judge_count",
+              "precision",
+              "recall",
+              "precision_ci",
+              "recall_ci"
+            ],
+            "properties": {
+              "human_count": {
+                "type": "integer"
+              },
+              "judge_count": {
+                "type": "integer"
+              },
+              "precision": {
+                "$ref": "#/$defs/num"
+              },
+              "recall": {
+                "$ref": "#/$defs/num"
+              },
+              "precision_ci": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/interval"
+                  }
+                ]
+              },
+              "recall_ci": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/interval"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "always_majority_baseline": {
+          "type": "object",
+          "required": [
+            "label",
+            "agreement",
+            "kappa"
+          ],
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "agreement": {
+              "type": "number"
+            },
+            "kappa": {
+              "type": "number"
+            }
+          }
+        },
+        "human_baseline": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/human_baseline"
+            }
+          ]
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "required": [
+        "id_col",
+        "human_cols",
+        "judge_col",
+        "rater_col",
+        "case_sensitive",
+        "aliases",
+        "label_order",
+        "missing_values",
+        "confidence",
+        "reps",
+        "seed",
+        "weights",
+        "min_kappa",
+        "min_weighted_kappa",
+        "min_recall",
+        "min_precision",
+        "min_items",
+        "within_humans",
+        "gate_basis",
+        "baseline",
+        "max_kappa_drop",
+        "max_recall_drop",
+        "baseline_data"
+      ],
+      "properties": {
+        "id_col": {
+          "type": "string"
+        },
+        "human_cols": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "judge_col": {
+          "type": "string"
+        },
+        "rater_col": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "case_sensitive": {
+          "type": "boolean"
+        },
+        "aliases": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "label_order": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "missing_values": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "reps": {
+          "type": "integer"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "weights": {
+          "enum": [
+            "none",
+            "linear",
+            "quadratic"
+          ]
+        },
+        "min_kappa": {
+          "$ref": "#/$defs/num"
+        },
+        "min_weighted_kappa": {
+          "$ref": "#/$defs/num"
+        },
+        "min_recall": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "min_precision": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "min_items": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "within_humans": {
+          "$ref": "#/$defs/num"
+        },
+        "gate_basis": {
+          "enum": [
+            "point",
+            "lower"
+          ]
+        },
+        "baseline": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "max_kappa_drop": {
+          "$ref": "#/$defs/num"
+        },
+        "max_recall_drop": {
+          "$ref": "#/$defs/num"
+        },
+        "baseline_data": {
+          "enum": [
+            "same",
+            "any"
+          ]
+        }
+      }
+    },
+    "dataset": {
+      "type": "object",
+      "required": [
+        "format",
+        "human_cols",
+        "rater_col",
+        "n_rows_read",
+        "n_items",
+        "n_items_multi",
+        "n_human_labels",
+        "skipped",
+        "label_order",
+        "fingerprint",
+        "judge_blank"
+      ],
+      "properties": {
+        "format": {
+          "enum": [
+            "single",
+            "wide",
+            "long"
+          ]
+        },
+        "human_cols": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rater_col": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "n_rows_read": {
+          "type": "integer"
+        },
+        "n_items": {
+          "type": "integer",
+          "description": "items analysed: a judge label and at least one human label"
+        },
+        "n_items_multi": {
+          "type": "integer",
+          "description": "items with 2+ human labels"
+        },
+        "n_human_labels": {
+          "type": "integer"
+        },
+        "skipped": {
+          "type": "object",
+          "required": [
+            "no_judge_label",
+            "no_human_label"
+          ],
+          "properties": {
+            "no_judge_label": {
+              "type": "integer"
+            },
+            "no_human_label": {
+              "type": "integer"
+            }
+          },
+          "description": "input rows"
+        },
+        "label_order": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 of one JSON line [id, sorted human labels] per item, sorted by id"
+        },
+        "judge_blank": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": "sorted [id, rater or column] for each human label whose row has no judge label; the regression gate checks that no pair the baseline analysed is blank now"
+        }
+      }
+    },
+    "check": {
+      "type": "object",
+      "required": [
+        "kind",
+        "label",
+        "basis",
+        "confidence",
+        "threshold",
+        "value",
+        "passed",
+        "detail"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "min_kappa",
+            "min_weighted_kappa",
+            "min_recall",
+            "min_precision",
+            "min_items",
+            "within_humans",
+            "baseline_kappa",
+            "baseline_recall",
+            "baseline_items"
+          ]
+        },
+        "measure": {
+          "type": "string",
+          "description": "baseline checks: kappa, kappa_weighted, recall or n_items"
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "point",
+            "lower"
+          ]
+        },
+        "confidence": {
+          "$ref": "#/$defs/num"
+        },
+        "threshold": {
+          "type": "number"
+        },
+        "value": {
+          "$ref": "#/$defs/num"
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "detail": {
+          "type": "string",
+          "description": "for people; may change between versions"
+        }
+      }
+    },
+    "baseline": {
+      "type": "object",
+      "required": [
+        "path",
+        "schema_version",
+        "judgeproof_version",
+        "fingerprint_match",
+        "n_items",
+        "kappa_drop",
+        "kappa_weighted_drop",
+        "recall_drop",
+        "warnings"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "schema_version": {
+          "type": "string",
+          "description": "\"0\" for a 0.2.0 report without one"
+        },
+        "judgeproof_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fingerprint_match": {
+          "type": "boolean"
+        },
+        "n_items": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "kappa_drop": {
+          "$ref": "#/$defs/num"
+        },
+        "kappa_weighted_drop": {
+          "$ref": "#/$defs/num"
+        },
+        "recall_drop": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "human_baseline": {
+      "type": "object",
+      "description": "Krippendorff's alpha on the items with 2+ human labels: humans with each other, the judge with each human, and the difference (judge minus humans). null unless 2+ items have 2+ human labels, the format is wide or long with a rater column, and every item has one judge label.",
+      "required": [
+        "n_items_overlap",
+        "n_pairs_human_human",
+        "metric",
+        "alpha_human_human",
+        "alpha_judge_human",
+        "alpha_difference",
+        "agreement_human_human",
+        "agreement_judge_human"
+      ],
+      "properties": {
+        "n_items_overlap": {
+          "type": "integer"
+        },
+        "n_pairs_human_human": {
+          "type": "integer"
+        },
+        "metric": {
+          "enum": [
+            "nominal",
+            "linear",
+            "quadratic"
+          ]
+        },
+        "alpha_human_human": {
+          "$ref": "#/$defs/estimate"
+        },
+        "alpha_judge_human": {
+          "$ref": "#/$defs/estimate"
+        },
+        "alpha_difference": {
+          "$ref": "#/$defs/estimate"
+        },
+        "agreement_human_human": {
+          "$ref": "#/$defs/estimate"
+        },
+        "agreement_judge_human": {
+          "$ref": "#/$defs/estimate"
+        }
+      }
+    }
+  }
+}

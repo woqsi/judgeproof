@@ -27,10 +27,11 @@ import sys
 import numpy as np
 
 from .agreement import InputError
+from .settings import POSITION_BIAS_KEYS, SettingsError, layered, load_tables
 
 
 def read_swaps(path, id_col="id", ab_col="verdict_ab", ba_col="verdict_ba"):
-    with open(path, newline="", encoding="utf-8") as f:
+    with open(path, newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
         missing = {id_col, ab_col, ba_col} - set(reader.fieldnames or [])
         if missing:
@@ -59,8 +60,8 @@ def analyse(rows, a="A", b="B", reps=2000, seed=0) -> dict:
 
     rng = np.random.default_rng(seed)
     w = rng.multinomial(n, np.full(n, 1 / n), size=reps)
-    # numpy 2 on macOS arm64 (Accelerate) can raise spurious floating-point
-    # flags inside these matmuls; the results are exact, so silence them.
+    # numpy 2 on macOS arm64 (Accelerate) can raise spurious floating-point flags inside these
+    # integer-valued matmuls; the results are exact, so silence them.
     with np.errstate(all="ignore"):
         boot_flip = (w @ flips) / n
         boot_first = (w @ first) / (w @ decided)
@@ -85,12 +86,25 @@ def analyse(rows, a="A", b="B", reps=2000, seed=0) -> dict:
     }
 
 
+def resolve(args):
+    """Settings for one run: flag > file ([position_bias]) > default."""
+    tables, where = load_tables(["position_bias"], getattr(args, "config", None))
+    flags = {key: (getattr(args, key, None), "--" + key.replace("_", "-")) for key in POSITION_BIAS_KEYS}
+    s, _ = layered("position_bias", tables, where, flags)
+    return s, where
+
+
 def run(args) -> int:
     try:
+        s, where = resolve(args)
+        for key, value in s.items():
+            setattr(args, key, value)
         rows, skipped = read_swaps(args.csv, args.id_col, args.ab_col, args.ba_col)
-    except (OSError, InputError) as exc:
+    except (OSError, InputError, SettingsError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    if where:
+        print(f"settings: {where}")
     if skipped:
         print(f"skipped {skipped} row(s) with a missing verdict")
     r = analyse(rows, args.a_label, args.b_label, args.reps, args.seed)

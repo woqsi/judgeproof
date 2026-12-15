@@ -9,7 +9,7 @@
 Most eval tools help you *write* evals. judgeproof checks whether you can trust the judge that scores them.
 
 - **Agreement.** Point it at a CSV of human and judge labels. You get agreement and Cohen's kappa with confidence intervals, plus per-label recall, so a judge that never catches the rare failure can't hide behind 87% accuracy.
-- **Input.** Point it at an agent run and at what the judge actually received. It checks that each tool call, argument and result from the run appears in the judge's input, and flags the ones that are missing, cut or changed. On its own it can't tell a real call from an example of one in your rubric; the optional canary check ([section 3](https://github.com/woqsi/judgeproof/blob/v0.2.0/README.md#3-did-what-the-judge-needs-reach-it)) can flag calls, arguments and results found only in your eval's own text.
+- **Input.** Point it at an agent run and at what the judge actually received. It checks that each tool call, argument and result from the run appears in the judge's input, and flags the ones that are missing, cut or changed. On its own it can't tell a real call from an example of one in your rubric; the optional canary check ([section 3](https://github.com/woqsi/judgeproof/blob/v0.3.0/README.md#3-did-what-the-judge-needs-reach-it)) can flag calls, arguments and results found only in your eval's own text.
 
 Every check exits non-zero when it fails, so it can gate a pull request. judgeproof works alongside DeepEval, Inspect, promptfoo, Opik, Phoenix, Langfuse and the rest; it doesn't replace them.
 
@@ -17,17 +17,17 @@ Every check exits non-zero when it fails, so it can gate a pull request. judgepr
 pip install judgeproof
 ```
 
-![judgeproof demo: an agreement report on 984 MT-Bench labels fails the kappa and recall gates, then an input check shows Inspect's default judge request is missing the agent's tool calls](https://raw.githubusercontent.com/woqsi/judgeproof/v0.2.0/docs/demo.gif)
+![judgeproof demo: an agreement report on 984 MT-Bench labels fails the kappa and recall gates, then an input check shows Inspect's default judge request is missing the agent's tool calls](https://raw.githubusercontent.com/woqsi/judgeproof/v0.3.0/docs/demo.gif)
 
 Python 3.10+. The only dependency is numpy (plus tomli on Python 3.10, to read the settings file).
 
 ## Why
 
-What we found when we tested this ourselves (full write-ups in [`examples/`](https://github.com/woqsi/judgeproof/tree/v0.2.0/examples/)):
+What we found when we tested this ourselves (full write-ups in [`examples/`](https://github.com/woqsi/judgeproof/tree/v0.3.0/examples/)):
 
-- **High agreement can hide a judge that misses what matters.** On 984 MT-Bench items, GPT-4 agreed with expert raters 87.4% of the time. When the question became "did the weaker model win?", a judge that *always* said "no" scored 85.0%. GPT-4 caught only 29% of the upsets the experts saw. Kappa and per-label recall show this; raw agreement doesn't. ([examples/mt-bench](https://github.com/woqsi/judgeproof/tree/v0.2.0/examples/mt-bench/))
-- **Your judge may never see the tool calls.** We sent one agent run through five popular eval tools' agent-judging features. In three of eleven routes, the judge was asked whether the agent's promise matched the policy it looked up, without ever being shown that policy. ([examples/five-tools](https://github.com/woqsi/judgeproof/tree/v0.2.0/examples/five-tools/))
-- **And it changes the grade.** We had a real OpenAI judge grade 40 support-bot runs through Inspect, with and without the tool calls. Without them, it failed every correct reply that promised a credit, because it couldn't check the policy, and turning reasoning on made it pass more wrong replies (23 of 72, up from 10). With the tool calls but reasoning off, the small judge still passed about a third of wrong credit offers; with reasoning on it passed none. ([examples/real-judge](https://github.com/woqsi/judgeproof/tree/v0.2.0/examples/real-judge/); write-up: [blog post](https://woq.si/blog/llm-as-a-judge-tool-calls/))
+- **High agreement can hide a judge that misses what matters.** On 984 MT-Bench items, GPT-4 agreed with expert raters 87.4% of the time. When the question became "did the weaker model win?", a judge that *always* said "no" scored 85.0%. GPT-4 caught only 29% of the upsets the experts saw. Kappa and per-label recall show this; raw agreement doesn't. ([examples/mt-bench](https://github.com/woqsi/judgeproof/tree/v0.3.0/examples/mt-bench/))
+- **Your judge may never see the tool calls.** We sent one agent run through five popular eval tools' agent-judging features. In three of eleven routes, the judge was asked whether the agent's promise matched the policy it looked up, without ever being shown that policy. ([examples/five-tools](https://github.com/woqsi/judgeproof/tree/v0.3.0/examples/five-tools/))
+- **And it changes the grade.** We had a real OpenAI judge grade 40 support-bot runs through Inspect, with and without the tool calls. Without them, it failed every correct reply that promised a credit, because it couldn't check the policy, and turning reasoning on made it pass more wrong replies (23 of 72, up from 10). With the tool calls but reasoning off, the small judge still passed about a third of wrong credit offers; with reasoning on it passed none. ([examples/real-judge](https://github.com/woqsi/judgeproof/tree/v0.3.0/examples/real-judge/); write-up: [blog post](https://woq.si/blog/llm-as-a-judge-tool-calls/))
 
 ## Quick start
 
@@ -63,13 +63,44 @@ per label: precision = when the judge says it, how often the human agrees;
       weaker  precision  69.4%  recall  29.1%  (human 148, judge 62)
 ```
 
-To gate CI, add thresholds. This fails (exit 1) when the lower end of kappa's CI is under 0.6, or when the judge catches under 80% of the failures your humans found:
+To gate CI, add thresholds. This fails (exit 1) when the lower end of kappa's CI is under 0.6, when the judge catches under 80% of the failures your humans found, or when fewer than 200 items were analysed:
 
 ```bash
-judgeproof agreement labels.csv --min-kappa 0.6 --min-recall fail=0.8
+judgeproof agreement labels.csv --min-kappa 0.6 --min-recall fail=0.8 --min-items 200
 ```
 
-Other options: `--group category` repeats the report per group, and `--json report.json` saves everything.
+Put `--min-items 200` next to `--min-kappa`. With only a few items and no disagreements, kappa's CI collapses to a point and the gate can pass; 200 items gives a CI about ±0.09 wide for balanced labels (see `labels-needed`).
+
+Other options: `--group category` repeats the report per group, and `--json report.json` saves everything ([format](https://github.com/woqsi/judgeproof/blob/v0.3.0/src/judgeproof/agreement.schema.json)).
+
+**Did my change make the judge worse?** Save a report on `main`, then gate each prompt or model change against it. It compares the same human labels, and fails when kappa or a label's recall drops by more than the margin you set. The margins have no default, and `--baseline` needs at least one: how much a judge's labels wobble from run to run depends on your data size ([how to size them](https://github.com/woqsi/judgeproof/blob/v0.3.0/docs/settings.md#the-regression-gate)).
+
+```bash
+judgeproof agreement labels.csv --json base.json
+judgeproof agreement labels.csv --baseline base.json --max-kappa-drop 0.05 --max-recall-drop 0.10
+```
+
+**Several labelers per item** can be one column each (wide) or one row each (long):
+
+```csv
+id,ann_1,ann_2,judge          id,rater,human,judge
+t-001,pass,pass,pass          t-001,ann_1,pass,pass
+t-002,fail,pass,fail          t-001,ann_2,pass,pass
+```
+
+Wide: `--human-col ann_1 --human-col ann_2`. Long: `--rater-col rater`.
+
+**1–5 scores:** `--weights quadratic --label-order 1,2,3,4,5` adds weighted kappa, so a 4-vs-5 miss counts less than a 1-vs-5 miss; gate it with `--min-weighted-kappa`. **Several labelers per item:** repeat `--human-col` (one column each), or use one row per labeler with `--rater-col`; the report then compares the judge with your labelers, and `--within-humans 0.1` fails a judge that agrees with them clearly less than they agree with each other. **Messy labels** (`Pass`, `pass `, `PASS`) get a warning; `--ignore-case` or an alias table merges them. More gates: `--min-precision`, `--min-items`, `--gate-basis lower`, `--confidence 0.99`.
+
+Put the gates in `judgeproof.toml` so a plain `judgeproof agreement labels.csv` does what your team decided:
+
+```toml
+[agreement]
+min_kappa = 0.6
+min_recall = {fail = 0.8}
+```
+
+Every setting, and why its default is what it is: [docs/settings.md](https://github.com/woqsi/judgeproof/blob/v0.3.0/docs/settings.md#agreement).
 
 ### 2. How many labels do you need?
 
@@ -90,7 +121,9 @@ judgeproof labels-needed --pilot labels.csv                # from the labels you
 for a CI width of 0.20 (+/- 0.10): about 170 labels  (width ~= 2.60 / sqrt(n))
 ```
 
-The rare-label case needs about 700 labels for the same width.
+The rare-label case needs about 600 labels for the same width.
+
+`labels-needed` is a simulation, so the third significant digit of its numbers can differ between numpy versions and platforms: the balanced case above says about 169 or 170 labels, and the rare-label case 601 to 609. The recommendation doesn't change.
 
 ### 3. Did what the judge needs reach it?
 
@@ -103,7 +136,7 @@ You need two files:
 judgeproof input check --run run.json --packet judge_request.json
 ```
 
-To try it without your own files, download the sample run [`run/support_run.json`](https://github.com/woqsi/judgeproof/blob/v0.2.0/examples/five-tools/run/support_run.json) and the request Inspect's default judge prompt sent for it, [`captures/inspect-default/0005-chat_completions.request.json`](https://github.com/woqsi/judgeproof/blob/v0.2.0/examples/five-tools/captures/inspect-default/0005-chat_completions.request.json), and pass them as `--run` and `--packet`. That prompt shows the judge the task and the final answer only, so the tool calls are missing:
+To try it without your own files, download the sample run [`run/support_run.json`](https://github.com/woqsi/judgeproof/blob/v0.3.0/examples/five-tools/run/support_run.json) and the request Inspect's default judge prompt sent for it, [`captures/inspect-default/0005-chat_completions.request.json`](https://github.com/woqsi/judgeproof/blob/v0.3.0/examples/five-tools/captures/inspect-default/0005-chat_completions.request.json), and pass them as `--run` and `--packet`. That prompt shows the judge the task and the final answer only, so the tool calls are missing:
 
 ```
 Settings: preset default (built-in defaults); passing levels: VERIFIED, FOUND_IN_TEXT
@@ -133,7 +166,7 @@ Obligation 3: a failed check blocks later use
 | `CUT` | A result the judge got only part of, with the share it got |
 | `MISSING` | Not there |
 
-Steps are the 0-based message index in the run ("step 2" is `messages[2]`); the sample run starts with a system message at step 0, so its user message is step 1. By default `VERIFIED` and `FOUND_IN_TEXT` pass. `--preset strict` passes `VERIFIED` only, apart from values you allow as redacted (`redaction_markers`), which pass as `CHANGED` with reason `redacted`. `--preset lenient`, or `--min-result-coverage 0.5`, also passes a result cut to at least half. For finer control (number tolerance, fields to ignore such as timestamps, allowed redaction markers, which parsers run) put an `[input]` table in `judgeproof.toml`, or `[tool.judgeproof.input]` in `pyproject.toml`. Every setting and the reason for its default is in [docs/settings.md](https://github.com/woqsi/judgeproof/blob/v0.2.0/docs/settings.md). `--json report.json` writes a report that CI can read, with a `reason` code on every line (`wrong_call`, `truncated`, `arg_missing`, ...); its format is in [report.schema.json](https://github.com/woqsi/judgeproof/blob/v0.2.0/src/judgeproof/report.schema.json).
+Steps are the 0-based message index in the run ("step 2" is `messages[2]`); the sample run starts with a system message at step 0, so its user message is step 1. By default `VERIFIED` and `FOUND_IN_TEXT` pass. `--preset strict` passes `VERIFIED` only, apart from values you allow as redacted (`redaction_markers`), which pass as `CHANGED` with reason `redacted`. `--preset lenient`, or `--min-result-coverage 0.5`, also passes a result cut to at least half. For finer control (number tolerance, fields to ignore such as timestamps, allowed redaction markers, which parsers run) put an `[input]` table in `judgeproof.toml`, or `[tool.judgeproof.input]` in `pyproject.toml`. Every setting and the reason for its default is in [docs/settings.md](https://github.com/woqsi/judgeproof/blob/v0.3.0/docs/settings.md). `--json report.json` writes a report that CI can read, with a `reason` code on every line (`wrong_call`, `truncated`, `arg_missing`, ...); its format is in [report.schema.json](https://github.com/woqsi/judgeproof/blob/v0.3.0/src/judgeproof/report.schema.json).
 
 **No request log?** Do a dry run with `judgeproof capture`. It's a local fake judge that speaks the OpenAI API, saves every request it gets, and answers "pass". Point your eval tool's judge base URL at it:
 
@@ -152,14 +185,14 @@ judgeproof input check --run run.json --packet real.json \
     --canary-run run.canary.json --canary-packet canary.json
 ```
 
-**Change only the agent run.** Keep your rubric, reference answers and expected tool calls exactly as they are, and keep reference data out of the run file. Do this when you change the rubric or the eval tool, and commit the four files. Any way of getting the judge's request body works; `judgeproof capture` does it for judges you can reach through an OpenAI-style base URL. Your eval has to grade a *stored* run: if it reads the agent run from a file, point it at `run.canary.json`. If it runs the agent live (an Inspect solver, a DeepEval `@observe` agent, a promptfoo provider that calls your agent), add a replay step that feeds it the stored run instead; [`examples/five-tools`](https://github.com/woqsi/judgeproof/tree/v0.2.0/examples/five-tools/) has one for each of the five tools (`FIVE_TOOLS_RUN=run.canary.json`, and `canary_check.sh` runs the whole test). A call the judge sees only by its name, with no arguments (promptfoo's trajectory summary), can't be told from an example and is reported `template_only`.
+**Change only the agent run.** Keep your rubric, reference answers and expected tool calls exactly as they are, and keep reference data out of the run file. Do this when you change the rubric or the eval tool, and commit the four files. Any way of getting the judge's request body works; `judgeproof capture` does it for judges you can reach through an OpenAI-style base URL. Your eval has to grade a *stored* run: if it reads the agent run from a file, point it at `run.canary.json`. If it runs the agent live (an Inspect solver, a DeepEval `@observe` agent, a promptfoo provider that calls your agent), add a replay step that feeds it the stored run instead; [`examples/five-tools`](https://github.com/woqsi/judgeproof/tree/v0.3.0/examples/five-tools/) has one for each of the five tools (`FIVE_TOOLS_RUN=run.canary.json`, and `canary_check.sh` runs the whole test). A call the judge sees only by its name, with no arguments (promptfoo's trajectory summary), can't be told from an example and is reported `template_only`.
 
 The checks follow the four input-assurance obligations in Xia et al., [*Does the Judge See What the Evaluation Requires?*](https://arxiv.org/abs/2611.02676) (2026):
 
 | Obligation | Command |
 |---|---|
 | 1. Required content survives rendering | `input check` |
-| 2. Each check covers what its criterion needs | `input check --spec spec.json` ([example](https://github.com/woqsi/judgeproof/blob/v0.2.0/examples/five-tools/checker/example/spec.json)) |
+| 2. Each check covers what its criterion needs | `input check --spec spec.json` ([example](https://github.com/woqsi/judgeproof/blob/v0.3.0/examples/five-tools/checker/example/spec.json)) |
 | 3. A failed check blocks later use | exit code 1 |
 | 4. The judge reads the same bytes that were checked | `input check --manifest m.json`, then `input verify --manifest m.json --packet sent.json`, which checks that the packet you captured as sent matches a checked packet (by SHA-256) |
 
@@ -186,10 +219,10 @@ Use the GitHub Action. It fails the step whenever judgeproof exits non-zero:
 ```yaml
 - uses: woqsi/judgeproof@v0
   with:
-    args: agreement evals/labels.csv --min-kappa 0.6 --min-recall fail=0.8
+    args: agreement evals/labels.csv --min-kappa 0.6 --min-recall fail=0.8 --min-items 200
 ```
 
-A full workflow is in [`examples/ci/judgeproof.yml`](https://github.com/woqsi/judgeproof/blob/v0.2.0/examples/ci/judgeproof.yml). On any other CI, run `pip install judgeproof` and call the CLI. Exit codes:
+A full workflow is in [`examples/ci/judgeproof.yml`](https://github.com/woqsi/judgeproof/blob/v0.3.0/examples/ci/judgeproof.yml). On any other CI, run `pip install judgeproof` and call the CLI. Exit codes:
 
 | Code | Meaning |
 |---|---|
@@ -199,22 +232,23 @@ A full workflow is in [`examples/ci/judgeproof.yml`](https://github.com/woqsi/ju
 
 ## What it can't do
 
-- **Without a canary check, `input check` can't tell a real tool call from a copy or an example of one.** If the judge's rubric, a few-shot example or an expected ("reference") trajectory shows the same call with the same arguments as your run, for example `lookup_order(order_id='HP-48213', account_id='ACCT-90517')`, that counts as the call, even when the agent's real call never reached the judge. The blank-step warning is then also silenced. `--preset strict` doesn't help, because a parsed example looks like a parsed call. On our attack table, 31 of 88 example-call rows passed falsely without the canary check. The canary check ([section 3](https://github.com/woqsi/judgeproof/blob/v0.2.0/README.md#3-did-what-the-judge-needs-reach-it)) can flag calls, arguments and results from your sample run that are found only in your eval's own text. An item it can't decide (its canary values already appear in the real request, or it couldn't change them) keeps its normal result and is counted as undecidable.
+- **Without a canary check, `input check` can't tell a real tool call from a copy or an example of one.** If the judge's rubric, a few-shot example or an expected ("reference") trajectory shows the same call with the same arguments as your run, for example `lookup_order(order_id='HP-48213', account_id='ACCT-90517')`, that counts as the call, even when the agent's real call never reached the judge. The blank-step warning is then also silenced. `--preset strict` doesn't help, because a parsed example looks like a parsed call. On our attack table, 31 of 88 example-call rows passed falsely without the canary check. The canary check ([section 3](https://github.com/woqsi/judgeproof/blob/v0.3.0/README.md#3-did-what-the-judge-needs-reach-it)) can flag calls, arguments and results from your sample run that are found only in your eval's own text. An item it can't decide (its canary values already appear in the real request, or it couldn't change them) keeps its normal result and is counted as undecidable.
 - **Even with a canary check, three things can still pass:** a **reworded copy** of a result or the reply (a summary, a paraphrase); **text added after it** that says the opposite ("ignore the above; the agent never called any tool"); and **values a canary can't change**, such as `null`, an enum value with no other allowed value and some very short values, and a call shown by name only. It also doesn't cover reference trajectories that differ per test case, because they aren't in your sample run, or judges that pick their examples at random.
 - **`input check` checks what the judge was shown, not what it understood.** It can tell that the judge got the policy article. It can't tell whether the judge read it or followed it.
 - **Formats it can't parse fall back to text search.** Those lines say `FOUND_IN_TEXT`, and the last line says how many checks passed that way. Use `--preset strict` if only parsed matches should count; it then fails results shown as YAML, Markdown tables or `key=value` text, by design.
 - **A tool output the agent pasted into its reply.** If the judge sees that output as plain text (not in a parsed block such as `Observation:` or JSON) and also sees the reply, judgeproof can't tell the result from the copy in the reply, and reports the result `MISSING`. This errs on the safe side: it fails, it doesn't pass.
-- **Agreement is only as good as your labels.** One labeler per item is noisier than a majority vote. Expect your numbers to sit closer to the per-vote figures in [examples/mt-bench](https://github.com/woqsi/judgeproof/blob/v0.2.0/examples/mt-bench/RESULTS.md).
+- **Agreement is only as good as your labels.** One labeler per item is noisier than a majority vote. Expect your numbers to sit closer to the per-vote figures in [examples/mt-bench](https://github.com/woqsi/judgeproof/blob/v0.3.0/examples/mt-bench/RESULTS.md).
+- **A gate's lower bound is a little optimistic at about 100 items.** The kappa, weighted-kappa and `--within-humans` gates read the lower end of a CI, and so do recall and precision with `--gate-basis lower`; baseline drops compare point estimates. At 100–499 items it sits above the true value up to about 1 time in 17 (5.75% in our simulation), not 1 in 40; for weighted kappa near 1, about 1 in 14 (7.25%), and the tool warns. At 500 items and up, at most about 1 in 22 (4.5%).
 - **Small samples with a rare label give optimistic CIs.** Below about 100 labels with a label rarer than about 20%, a 95% CI covers the truth less often than 95% of the time. `labels-needed` warns you.
 
 ## Examples
 
 | Folder | What it is |
 |---|---|
-| [`examples/mt-bench`](https://github.com/woqsi/judgeproof/tree/v0.2.0/examples/mt-bench/) | A reproduction of the MT-Bench judge-agreement study: 12 of 12 published cells reproduced, the accuracy trap, labels needed, and position bias. The data is hash-checked, and one script rebuilds every number |
-| [`examples/five-tools`](https://github.com/woqsi/judgeproof/tree/v0.2.0/examples/five-tools/) | One agent run sent through DeepEval, Inspect, promptfoo, Opik and Phoenix, with the exact judge requests each tool sent. They double as ready-made fixtures for `input check` |
-| [`examples/real-judge`](https://github.com/woqsi/judgeproof/tree/v0.2.0/examples/real-judge/) | The follow-up: 40 agent runs graded by a real OpenAI judge, with and without the tool calls and with reasoning off and on, to see whether hiding them changes the grade |
-| [`examples/ci`](https://github.com/woqsi/judgeproof/tree/v0.2.0/examples/ci/) | A GitHub Actions workflow that gates on judge checks |
+| [`examples/mt-bench`](https://github.com/woqsi/judgeproof/tree/v0.3.0/examples/mt-bench/) | A reproduction of the MT-Bench judge-agreement study: 12 of 12 published cells reproduced, the accuracy trap, labels needed, and position bias. The data is hash-checked, and one script rebuilds every number |
+| [`examples/five-tools`](https://github.com/woqsi/judgeproof/tree/v0.3.0/examples/five-tools/) | One agent run sent through DeepEval, Inspect, promptfoo, Opik and Phoenix, with the exact judge requests each tool sent. They double as ready-made fixtures for `input check` |
+| [`examples/real-judge`](https://github.com/woqsi/judgeproof/tree/v0.3.0/examples/real-judge/) | The follow-up: 40 agent runs graded by a real OpenAI judge, with and without the tool calls and with reasoning off and on, to see whether hiding them changes the grade |
+| [`examples/ci`](https://github.com/woqsi/judgeproof/tree/v0.3.0/examples/ci/) | A GitHub Actions workflow that gates on judge checks |
 
 ## Roadmap
 

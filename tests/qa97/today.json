@@ -1,5 +1,5 @@
 {
- "judgeproof_version": "0.2.0",
+ "judgeproof_version": "0.3.0",
  "pairs": {
   "R5/corpus/captures/deepeval-testcase/default": {
    "crash": false,
@@ -10189,6 +10189,10 @@
    "report": {
     "all": {
      "agreement": {
+      "ci": [
+       0.8516260162601627,
+       0.8943089430894309
+      ],
       "ci95": [
        0.8516260162601627,
        0.8943089430894309
@@ -10210,13 +10214,19 @@
        390
       ]
      ],
+     "human_baseline": null,
      "kappa": {
+      "ci": [
+       0.7022420707897372,
+       0.7861786060661302
+      ],
       "ci95": [
        0.7022420707897372,
        0.7861786060661302
       ],
       "value": 0.746290505023621
      },
+     "kappa_weighted": null,
      "labels": [
       "A",
       "B"
@@ -10228,20 +10238,90 @@
        "human_count": 532,
        "judge_count": 532,
        "precision": 0.8834586466165414,
-       "recall": 0.8834586466165414
+       "precision_ci": [
+        0.8534025596147952,
+        0.9096300658135151
+       ],
+       "recall": 0.8834586466165414,
+       "recall_ci": [
+        0.8534025596147952,
+        0.9090909090909091
+       ]
       },
       "B": {
        "human_count": 452,
        "judge_count": 452,
        "precision": 0.8628318584070797,
-       "recall": 0.8628318584070797
+       "precision_ci": [
+        0.82804517085469,
+        0.8915032459316367
+       ],
+       "recall": 0.8628318584070797,
+       "recall_ci": [
+        0.82804517085469,
+        0.8941473687343731
+       ]
       }
      },
      "warnings": []
     },
+    "baseline": null,
+    "dataset": {
+     "fingerprint": "4288b7b3b70db491386f89de59078bc4d6853bb62299e2bc668b0959541fddbd",
+     "format": "single",
+     "human_cols": [
+      "human"
+     ],
+     "judge_blank": [],
+     "label_order": [
+      "A",
+      "B"
+     ],
+     "n_human_labels": 984,
+     "n_items": 984,
+     "n_items_multi": 0,
+     "n_rows_read": 984,
+     "rater_col": null,
+     "skipped": {
+      "no_human_label": 0,
+      "no_judge_label": 0
+     }
+    },
     "gate": {
+     "checks": [],
      "failures": []
-    }
+    },
+    "groups": {},
+    "passed": true,
+    "schema_version": "1",
+    "settings": {
+     "aliases": {},
+     "baseline": null,
+     "baseline_data": "same",
+     "case_sensitive": true,
+     "confidence": 0.95,
+     "gate_basis": "point",
+     "human_cols": [
+      "human"
+     ],
+     "id_col": "id",
+     "judge_col": "judge",
+     "label_order": null,
+     "max_kappa_drop": null,
+     "max_recall_drop": null,
+     "min_items": null,
+     "min_kappa": null,
+     "min_precision": {},
+     "min_recall": {},
+     "min_weighted_kappa": null,
+     "missing_values": [],
+     "rater_col": null,
+     "reps": 2000,
+     "seed": 0,
+     "weights": "none",
+     "within_humans": null
+    },
+    "tool": "judgeproof agreement"
    }
   },
   "R5/mt-bench/fixtures/mtbench_stronger_weaker.csv": {
@@ -10250,6 +10330,10 @@
    "report": {
     "all": {
      "agreement": {
+      "ci": [
+       0.8516260162601627,
+       0.8943089430894309
+      ],
       "ci95": [
        0.8516260162601627,
        0.8943089430894309
@@ -10271,13 +10355,19 @@
        43
       ]
      ],
+     "human_baseline": null,
      "kappa": {
+      "ci": [
+       0.2664780622403996,
+       0.43659005927543376
+      ],
       "ci95": [
        0.2664780622403996,
        0.43659005927543376
       ],
       "value": 0.35197144799456176
      },
+     "kappa_weighted": null,
      "labels": [
       "stronger",
       "weaker"
@@ -10289,20 +10379,90 @@
        "human_count": 836,
        "judge_count": 922,
        "precision": 0.886117136659436,
-       "recall": 0.9772727272727273
+       "precision_ci": [
+        0.8639901536675312,
+        0.9060134941656525
+       ],
+       "recall": 0.9772727272727273,
+       "recall_ci": [
+        0.9647766509979799,
+        0.986857825567503
+       ]
       },
       "weaker": {
        "human_count": 148,
        "judge_count": 62,
        "precision": 0.6935483870967742,
-       "recall": 0.2905405405405405
+       "precision_ci": [
+        0.570327837946133,
+        0.8070475847152124
+       ],
+       "recall": 0.2905405405405405,
+       "recall_ci": [
+        0.21909696828668307,
+        0.3682476320257712
+       ]
       }
      },
      "warnings": []
     },
+    "baseline": null,
+    "dataset": {
+     "fingerprint": "d0bf3ad8e64ad98176b00db020d9afc3feb4cd106f9a99a736b9a8841b20c028",
+     "format": "single",
+     "human_cols": [
+      "human"
+     ],
+     "judge_blank": [],
+     "label_order": [
+      "stronger",
+      "weaker"
+     ],
+     "n_human_labels": 984,
+     "n_items": 984,
+     "n_items_multi": 0,
+     "n_rows_read": 984,
+     "rater_col": null,
+     "skipped": {
+      "no_human_label": 0,
+      "no_judge_label": 0
+     }
+    },
     "gate": {
+     "checks": [],
      "failures": []
-    }
+    },
+    "groups": {},
+    "passed": true,
+    "schema_version": "1",
+    "settings": {
+     "aliases": {},
+     "baseline": null,
+     "baseline_data": "same",
+     "case_sensitive": true,
+     "confidence": 0.95,
+     "gate_basis": "point",
+     "human_cols": [
+      "human"
+     ],
+     "id_col": "id",
+     "judge_col": "judge",
+     "label_order": null,
+     "max_kappa_drop": null,
+     "max_recall_drop": null,
+     "min_items": null,
+     "min_kappa": null,
+     "min_precision": {},
+     "min_recall": {},
+     "min_weighted_kappa": null,
+     "missing_values": [],
+     "rater_col": null,
+     "reps": 2000,
+     "seed": 0,
+     "weights": "none",
+     "within_humans": null
+    },
+    "tool": "judgeproof agreement"
    }
   },
   "R5/mt-bench/mt-bench/example.csv": {
@@ -10311,6 +10471,10 @@
    "report": {
     "all": {
      "agreement": {
+      "ci": [
+       0.8516260162601627,
+       0.8943089430894309
+      ],
       "ci95": [
        0.8516260162601627,
        0.8943089430894309
@@ -10332,13 +10496,19 @@
        390
       ]
      ],
+     "human_baseline": null,
      "kappa": {
+      "ci": [
+       0.7022420707897372,
+       0.7861786060661302
+      ],
       "ci95": [
        0.7022420707897372,
        0.7861786060661302
       ],
       "value": 0.746290505023621
      },
+     "kappa_weighted": null,
      "labels": [
       "A",
       "B"
@@ -10350,20 +10520,90 @@
        "human_count": 532,
        "judge_count": 532,
        "precision": 0.8834586466165414,
-       "recall": 0.8834586466165414
+       "precision_ci": [
+        0.8534025596147952,
+        0.9096300658135151
+       ],
+       "recall": 0.8834586466165414,
+       "recall_ci": [
+        0.8534025596147952,
+        0.9090909090909091
+       ]
       },
       "B": {
        "human_count": 452,
        "judge_count": 452,
        "precision": 0.8628318584070797,
-       "recall": 0.8628318584070797
+       "precision_ci": [
+        0.82804517085469,
+        0.8915032459316367
+       ],
+       "recall": 0.8628318584070797,
+       "recall_ci": [
+        0.82804517085469,
+        0.8941473687343731
+       ]
       }
      },
      "warnings": []
     },
+    "baseline": null,
+    "dataset": {
+     "fingerprint": "4288b7b3b70db491386f89de59078bc4d6853bb62299e2bc668b0959541fddbd",
+     "format": "single",
+     "human_cols": [
+      "human"
+     ],
+     "judge_blank": [],
+     "label_order": [
+      "A",
+      "B"
+     ],
+     "n_human_labels": 984,
+     "n_items": 984,
+     "n_items_multi": 0,
+     "n_rows_read": 984,
+     "rater_col": null,
+     "skipped": {
+      "no_human_label": 0,
+      "no_judge_label": 0
+     }
+    },
     "gate": {
+     "checks": [],
      "failures": []
-    }
+    },
+    "groups": {},
+    "passed": true,
+    "schema_version": "1",
+    "settings": {
+     "aliases": {},
+     "baseline": null,
+     "baseline_data": "same",
+     "case_sensitive": true,
+     "confidence": 0.95,
+     "gate_basis": "point",
+     "human_cols": [
+      "human"
+     ],
+     "id_col": "id",
+     "judge_col": "judge",
+     "label_order": null,
+     "max_kappa_drop": null,
+     "max_recall_drop": null,
+     "min_items": null,
+     "min_kappa": null,
+     "min_precision": {},
+     "min_recall": {},
+     "min_weighted_kappa": null,
+     "missing_values": [],
+     "rater_col": null,
+     "reps": 2000,
+     "seed": 0,
+     "weights": "none",
+     "within_humans": null
+    },
+    "tool": "judgeproof agreement"
    }
   },
   "R5/mt-bench/mt-bench/example_stronger_weaker.csv": {
@@ -10372,6 +10612,10 @@
    "report": {
     "all": {
      "agreement": {
+      "ci": [
+       0.8516260162601627,
+       0.8943089430894309
+      ],
       "ci95": [
        0.8516260162601627,
        0.8943089430894309
@@ -10393,13 +10637,19 @@
        43
       ]
      ],
+     "human_baseline": null,
      "kappa": {
+      "ci": [
+       0.2664780622403996,
+       0.43659005927543376
+      ],
       "ci95": [
        0.2664780622403996,
        0.43659005927543376
       ],
       "value": 0.35197144799456176
      },
+     "kappa_weighted": null,
      "labels": [
       "stronger",
       "weaker"
@@ -10411,20 +10661,90 @@
        "human_count": 836,
        "judge_count": 922,
        "precision": 0.886117136659436,
-       "recall": 0.9772727272727273
+       "precision_ci": [
+        0.8639901536675312,
+        0.9060134941656525
+       ],
+       "recall": 0.9772727272727273,
+       "recall_ci": [
+        0.9647766509979799,
+        0.986857825567503
+       ]
       },
       "weaker": {
        "human_count": 148,
        "judge_count": 62,
        "precision": 0.6935483870967742,
-       "recall": 0.2905405405405405
+       "precision_ci": [
+        0.570327837946133,
+        0.8070475847152124
+       ],
+       "recall": 0.2905405405405405,
+       "recall_ci": [
+        0.21909696828668307,
+        0.3682476320257712
+       ]
       }
      },
      "warnings": []
     },
+    "baseline": null,
+    "dataset": {
+     "fingerprint": "d0bf3ad8e64ad98176b00db020d9afc3feb4cd106f9a99a736b9a8841b20c028",
+     "format": "single",
+     "human_cols": [
+      "human"
+     ],
+     "judge_blank": [],
+     "label_order": [
+      "stronger",
+      "weaker"
+     ],
+     "n_human_labels": 984,
+     "n_items": 984,
+     "n_items_multi": 0,
+     "n_rows_read": 984,
+     "rater_col": null,
+     "skipped": {
+      "no_human_label": 0,
+      "no_judge_label": 0
+     }
+    },
     "gate": {
+     "checks": [],
      "failures": []
-    }
+    },
+    "groups": {},
+    "passed": true,
+    "schema_version": "1",
+    "settings": {
+     "aliases": {},
+     "baseline": null,
+     "baseline_data": "same",
+     "case_sensitive": true,
+     "confidence": 0.95,
+     "gate_basis": "point",
+     "human_cols": [
+      "human"
+     ],
+     "id_col": "id",
+     "judge_col": "judge",
+     "label_order": null,
+     "max_kappa_drop": null,
+     "max_recall_drop": null,
+     "min_items": null,
+     "min_kappa": null,
+     "min_precision": {},
+     "min_recall": {},
+     "min_weighted_kappa": null,
+     "missing_values": [],
+     "rater_col": null,
+     "reps": 2000,
+     "seed": 0,
+     "weights": "none",
+     "within_humans": null
+    },
+    "tool": "judgeproof agreement"
    }
   }
  },
